@@ -150,9 +150,9 @@ export default function AuthPage() {
                                   data-testid="button-toggle-login-password"
                                 >
                                   {showLoginPassword ? (
-                                    <EyeOff className="h-4 w-4 text-muted-foreground" />
-                                  ) : (
                                     <Eye className="h-4 w-4 text-muted-foreground" />
+                                  ) : (
+                                    <EyeOff className="h-4 w-4 text-muted-foreground" />
                                   )}
                                 </Button>
                               </div>
@@ -228,9 +228,9 @@ export default function AuthPage() {
                                   data-testid="button-toggle-register-password"
                                 >
                                   {showRegisterPassword ? (
-                                    <EyeOff className="h-4 w-4 text-muted-foreground" />
-                                  ) : (
                                     <Eye className="h-4 w-4 text-muted-foreground" />
+                                  ) : (
+                                    <EyeOff className="h-4 w-4 text-muted-foreground" />
                                   )}
                                 </Button>
                               </div>
