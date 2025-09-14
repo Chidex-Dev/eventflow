@@ -159,39 +159,50 @@ export default function Features() {
         </div>
 
         {/* Success Metrics */}
-        <div className="bg-card border border-card-border rounded-xl p-8">
-          <div className="flex flex-col lg:flex-row items-center justify-between space-y-6 lg:space-y-0">
-            <div>
-              <h3 className="text-xl font-semibold text-foreground mb-2">
+        <div className="relative bg-gradient-to-br from-primary/8 via-accent/5 to-chart-3/8 backdrop-blur-sm rounded-2xl p-10 border border-white/10 overflow-hidden">
+          {/* Background Pattern */}
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/5 to-transparent"></div>
+          
+          <div className="relative flex flex-col lg:flex-row items-center justify-between space-y-8 lg:space-y-0 lg:space-x-12">
+            {/* Header Content */}
+            <div className="text-center lg:text-left lg:flex-1">
+              <h3 className="text-2xl font-semibold text-foreground mb-3">
                 Celebrating Success Together
               </h3>
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-lg">
                 Join thousands of event planners creating magical moments with EventFlow
               </p>
             </div>
             
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-              <div data-testid="metric-events-planned">
-                <div className="text-2xl font-bold font-display text-primary flex items-center justify-center">
-                  <Heart className="w-5 h-5 mr-1" />
+            {/* Metrics Grid */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+              <div className="text-center p-4 rounded-xl bg-background/40 backdrop-blur-sm border border-white/10" data-testid="metric-events-planned">
+                <div className="text-2xl lg:text-3xl font-bold font-display text-primary flex items-center justify-center mb-1">
+                  <Heart className="w-5 h-5 lg:w-6 lg:h-6 mr-1" />
                   25,000+
                 </div>
-                <div className="text-sm text-muted-foreground">Events Planned</div>
+                <div className="text-xs lg:text-sm font-medium text-muted-foreground uppercase tracking-wider">Events Planned</div>
               </div>
-              <div data-testid="metric-happy-couples">
-                <div className="text-2xl font-bold font-display text-accent">15,000+</div>
-                <div className="text-sm text-muted-foreground">Happy Couples</div>
+              
+              <div className="text-center p-4 rounded-xl bg-background/40 backdrop-blur-sm border border-white/10" data-testid="metric-happy-couples">
+                <div className="text-2xl lg:text-3xl font-bold font-display text-accent mb-1">15,000+</div>
+                <div className="text-xs lg:text-sm font-medium text-muted-foreground uppercase tracking-wider">Happy Couples</div>
               </div>
-              <div data-testid="metric-photos-shared">
-                <div className="text-2xl font-bold font-display text-chart-3">2.1M+</div>
-                <div className="text-sm text-muted-foreground">Photos Shared</div>
+              
+              <div className="text-center p-4 rounded-xl bg-background/40 backdrop-blur-sm border border-white/10" data-testid="metric-photos-shared">
+                <div className="text-2xl lg:text-3xl font-bold font-display text-chart-3 mb-1">2.1M+</div>
+                <div className="text-xs lg:text-sm font-medium text-muted-foreground uppercase tracking-wider">Photos Shared</div>
               </div>
-              <div data-testid="metric-guest-satisfaction">
-                <div className="text-2xl font-bold font-display text-chart-2">98%</div>
-                <div className="text-sm text-muted-foreground">Guest Satisfaction</div>
+              
+              <div className="text-center p-4 rounded-xl bg-background/40 backdrop-blur-sm border border-white/10" data-testid="metric-guest-satisfaction">
+                <div className="text-2xl lg:text-3xl font-bold font-display text-chart-2 mb-1">98%</div>
+                <div className="text-xs lg:text-sm font-medium text-muted-foreground uppercase tracking-wider">Guest Satisfaction</div>
               </div>
             </div>
           </div>
+          
+          {/* Bottom accent gradient */}
+          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-primary/20 via-accent/20 to-chart-3/20 rounded-b-2xl"></div>
         </div>
       </div>
     </section>
