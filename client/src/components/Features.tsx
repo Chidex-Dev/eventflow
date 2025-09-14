@@ -82,47 +82,77 @@ export default function Features() {
         <div className="grid lg:grid-cols-3 gap-8 mb-16">
           {features.map((feature, index) => {
             const IconComponent = feature.icon;
+            // Create dynamic gradient colors based on index
+            const gradients = [
+              'from-primary/10 via-primary/5 to-transparent',
+              'from-accent/10 via-accent/5 to-transparent', 
+              'from-chart-3/10 via-chart-3/5 to-transparent',
+              'from-chart-2/10 via-chart-2/5 to-transparent',
+              'from-primary/8 via-accent/5 to-transparent',
+              'from-chart-3/8 via-primary/5 to-transparent'
+            ];
+            const iconColors = [
+              'text-primary',
+              'text-accent',
+              'text-chart-3', 
+              'text-chart-2',
+              'text-primary',
+              'text-chart-3'
+            ];
+            const iconBgColors = [
+              'bg-primary/15',
+              'bg-accent/15',
+              'bg-chart-3/15',
+              'bg-chart-2/15', 
+              'bg-primary/15',
+              'bg-chart-3/15'
+            ];
+            
             return (
               <div 
                 key={index} 
-                className="group relative bg-card border border-card-border rounded-lg p-6 hover-elevate transition-all duration-200"
+                className={`group relative bg-gradient-to-br ${gradients[index % gradients.length]} backdrop-blur-sm rounded-2xl p-8 hover-elevate transition-all duration-300 border border-white/10`}
                 data-testid={`feature-${index}`}
               >
-                {/* Status Indicator */}
-                <div className="flex items-center justify-between mb-4">
+                {/* Status Badge - Top Right */}
+                <div className="absolute top-6 right-6">
                   <Badge 
-                    variant="outline" 
-                    className="text-xs font-display font-medium bg-chart-2/10 text-chart-2 border-chart-2/20"
+                    variant="secondary" 
+                    className="text-xs font-display font-medium bg-background/80 backdrop-blur-sm border-0 shadow-sm"
                   >
                     {feature.status}
                   </Badge>
-                  <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
                 </div>
 
-                {/* Icon and Metric */}
-                <div className="flex items-center space-x-4 mb-4">
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                    <IconComponent className="w-6 h-6 text-primary" />
+                {/* Centered Icon */}
+                <div className="text-center mb-6">
+                  <div className={`w-20 h-20 ${iconBgColors[index % iconBgColors.length]} rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                    <IconComponent className={`w-10 h-10 ${iconColors[index % iconColors.length]}`} />
                   </div>
-                  <div>
-                    <div className="text-2xl font-bold font-display text-foreground">
+                  
+                  {/* Metric Display */}
+                  <div className="space-y-1">
+                    <div className="text-3xl font-bold font-display text-foreground">
                       {feature.metric}
                     </div>
-                    <div className="text-sm text-muted-foreground">
+                    <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
                       {feature.unit}
                     </div>
                   </div>
                 </div>
 
-                {/* Feature Name */}
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  {feature.label}
-                </h3>
+                {/* Feature Content */}
+                <div className="text-center space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">
+                    {feature.label}
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {feature.description}
+                  </p>
+                </div>
 
-                {/* Description */}
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {feature.description}
-                </p>
+                {/* Subtle bottom accent */}
+                <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${gradients[index % gradients.length]} rounded-b-2xl`}></div>
               </div>
             );
           })}
