@@ -110,35 +110,47 @@ export default function HowItWorks() {
                   </div>
 
                   {/* Success Metrics Card */}
-                  <div className="bg-card border border-card-border rounded-xl p-6 min-w-[280px]">
-                    <div className="flex items-center justify-between mb-4">
-                      <Badge 
-                        variant="secondary" 
-                        className={`font-display text-xs uppercase tracking-wider ${step.color}`}
-                      >
-                        {step.status}
-                      </Badge>
-                      <div className="w-2 h-2 bg-chart-2 rounded-full animate-pulse"></div>
-                    </div>
-                    
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm text-muted-foreground">Success Rate</span>
-                        <span className="text-sm font-display font-medium text-foreground">
-                          {index === 0 ? '100%' : index === 1 ? '95%' : index === 2 ? '98%' : '99%'}
-                        </span>
+                  <div className={`dark:${
+                    index === 0 ? 'gradient-border-primary' :
+                    index === 1 ? 'gradient-border-chart3' :
+                    index === 2 ? 'gradient-border-accent' :
+                    'gradient-border-chart2'
+                  } min-w-[280px]`}>
+                    <div className={`gradient-card ${
+                      index === 0 ? 'gradient-card-primary' :
+                      index === 1 ? 'gradient-card-chart3' :
+                      index === 2 ? 'gradient-card-accent' :
+                      'gradient-card-chart2'
+                    } bg-card border-0 rounded-xl p-6`}>
+                      <div className="flex items-center justify-between mb-4">
+                        <Badge 
+                          variant="secondary" 
+                          className={`font-display text-xs uppercase tracking-wider ${step.color}`}
+                        >
+                          {step.status}
+                        </Badge>
+                        <div className="w-2 h-2 bg-chart-2 rounded-full animate-pulse"></div>
                       </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm text-muted-foreground">Avg. Time</span>
-                        <span className="text-sm font-display font-medium text-foreground">
-                          {index === 0 ? '15 mins' : index === 1 ? '30 mins' : index === 2 ? 'Event day' : '1 week'}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm text-muted-foreground">Satisfaction</span>
-                        <span className={`text-sm font-display font-medium ${step.color}`}>
-                          {index === 0 ? '4.9/5' : index === 1 ? '4.8/5' : index === 2 ? '4.9/5' : '5.0/5'}
-                        </span>
+                      
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-muted-foreground">Success Rate</span>
+                          <span className="text-sm font-display font-medium text-foreground">
+                            {index === 0 ? '100%' : index === 1 ? '95%' : index === 2 ? '98%' : '99%'}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-muted-foreground">Avg. Time</span>
+                          <span className="text-sm font-display font-medium text-foreground">
+                            {index === 0 ? '15 mins' : index === 1 ? '30 mins' : index === 2 ? 'Event day' : '1 week'}
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-muted-foreground">Satisfaction</span>
+                          <span className={`text-sm font-display font-medium ${step.color}`}>
+                            {index === 0 ? '4.9/5' : index === 1 ? '4.8/5' : index === 2 ? '4.9/5' : '5.0/5'}
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -149,54 +161,56 @@ export default function HowItWorks() {
         </div>
 
         {/* Success Story Summary */}
-        <Card className="mt-16 hover-elevate transition-all duration-200">
-          <CardContent className="p-8 lg:p-12">
-            <div className="text-center mb-8">
-              <h3 className="text-2xl font-bold text-card-foreground mb-4">
-                Creating Magical Moments Together
-              </h3>
-              <p className="text-muted-foreground">
-                Join thousands of couples and event planners who've created unforgettable celebrations
-              </p>
-            </div>
-            
-            <div className="grid md:grid-cols-3 gap-8 text-center">
-              <div className="space-y-2" data-testid="metric-planning-success">
-                <div className="flex items-center justify-center space-x-2">
-                  <Heart className="w-5 h-5 text-chart-2" />
-                  <span className="text-3xl font-bold font-display text-foreground">98%</span>
-                </div>
-                <div className="text-sm text-muted-foreground">Planning Success Rate</div>
+        <div className="mt-16 dark:gradient-card-border">
+          <Card className="gradient-card hover-elevate transition-all duration-200 border-0">
+            <CardContent className="p-8 lg:p-12">
+              <div className="text-center mb-8">
+                <h3 className="text-2xl font-bold text-card-foreground mb-4">
+                  Creating Magical Moments Together
+                </h3>
+                <p className="text-muted-foreground">
+                  Join thousands of couples and event planners who've created unforgettable celebrations
+                </p>
               </div>
-              <div className="space-y-2" data-testid="metric-stress-reduction">
-                <div className="flex items-center justify-center space-x-2">
-                  <Users className="w-5 h-5 text-primary" />
-                  <span className="text-3xl font-bold font-display text-foreground">75%</span>
+              
+              <div className="grid md:grid-cols-3 gap-8 text-center">
+                <div className="space-y-2" data-testid="metric-planning-success">
+                  <div className="flex items-center justify-center space-x-2">
+                    <Heart className="w-5 h-5 text-chart-2" />
+                    <span className="text-3xl font-bold font-display text-foreground">98%</span>
+                  </div>
+                  <div className="text-sm text-muted-foreground">Planning Success Rate</div>
                 </div>
-                <div className="text-sm text-muted-foreground">Less Planning Stress</div>
-              </div>
-              <div className="space-y-2" data-testid="metric-memory-preservation">
-                <div className="flex items-center justify-center space-x-2">
-                  <Gift className="w-5 h-5 text-accent" />
-                  <span className="text-3xl font-bold font-display text-foreground">5x</span>
+                <div className="space-y-2" data-testid="metric-stress-reduction">
+                  <div className="flex items-center justify-center space-x-2">
+                    <Users className="w-5 h-5 text-primary" />
+                    <span className="text-3xl font-bold font-display text-foreground">75%</span>
+                  </div>
+                  <div className="text-sm text-muted-foreground">Less Planning Stress</div>
                 </div>
-                <div className="text-sm text-muted-foreground">More Memories Preserved</div>
+                <div className="space-y-2" data-testid="metric-memory-preservation">
+                  <div className="flex items-center justify-center space-x-2">
+                    <Gift className="w-5 h-5 text-accent" />
+                    <span className="text-3xl font-bold font-display text-foreground">5x</span>
+                  </div>
+                  <div className="text-sm text-muted-foreground">More Memories Preserved</div>
+                </div>
               </div>
-            </div>
 
-            <div className="text-center mt-8">
-              <Button 
-                size="lg" 
-                className="text-base px-8 py-3 h-auto font-medium group"
-                data-testid="button-start-planning"
-                onClick={() => console.log('Start Planning Your Event clicked')}
-              >
-                Start Planning Your Event
-                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+              <div className="text-center mt-8">
+                <Button 
+                  size="lg" 
+                  className="text-base px-8 py-3 h-auto font-medium group"
+                  data-testid="button-start-planning"
+                  onClick={() => console.log('Start Planning Your Event clicked')}
+                >
+                  Start Planning Your Event
+                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </section>
   );
