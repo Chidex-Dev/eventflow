@@ -1,109 +1,103 @@
-# EventFinito Replica Design Guidelines
+# EventFlow Design Guidelines
 
 ## Design Approach
-**Reference-Based Approach**: Drawing inspiration from modern event management platforms like Eventbrite, Airbnb Experiences, and premium SaaS tools. Focus on trust, professionalism, and celebration aesthetics.
+**Reference-Based Approach**: Drawing inspiration from modern productivity platforms like Linear, Notion, and Figma. Focus on efficiency, automation, and sleek technology aesthetics with geometric precision.
 
 ## Core Design Elements
 
 ### A. Color Palette
 **Primary Colors:**
-- Brand Primary: 259 94% 51% (vibrant purple for CTAs and brand elements)
-- Dark Primary: 259 30% 25% (deep purple for headers and important text)
+- Brand Primary: 200 100% 50% (vibrant cyan for CTAs and active states)
+- Tech Blue: 220 90% 56% (professional blue for secondary actions)
 
 **Supporting Colors:**
-- Background Light: 0 0% 98% (clean white background)
-- Background Dark: 220 13% 9% (rich dark mode background)
-- Success: 142 69% 58% (celebration green for positive actions)
-- Warning: 45 93% 47% (gold for premium features)
+- Background Light: 210 20% 98% (cool white with subtle blue undertone)
+- Background Dark: 222 84% 5% (deep tech black)
+- Surface: 215 25% 27% (elevated dark surfaces)
+- Success: 142 76% 36% (muted green for completed states)
+- Warning: 38 92% 50% (amber for alerts)
 
 **Gradients:**
-- Hero gradients: Subtle purple to pink (259 94% 51% to 320 85% 65%)
-- Card overlays: Dark gradients for text readability over celebration images
+- Tech gradients: Cool blue to teal (220 90% 56% to 200 100% 50%)
+- Data visualizations: Multi-step blue gradients for charts and progress
 
 ### B. Typography
-**Primary Font**: Inter (Google Fonts) - clean, professional, excellent readability
-**Accent Font**: Poppins (Google Fonts) - for headings and hero text
+**Primary Font**: Inter (Google Fonts) - geometric, technical precision
+**Display Font**: JetBrains Mono (Google Fonts) - for data labels and technical elements
 **Hierarchy:**
-- Hero headings: Poppins 600, 3xl-6xl
-- Section headings: Inter 600, xl-3xl
+- Hero headings: Inter 700, 4xl-6xl
+- Section headings: Inter 600, 2xl-4xl
 - Body text: Inter 400, base-lg
-- Captions: Inter 400, sm
+- Data labels: JetBrains Mono 500, sm-base
 
 ### C. Layout System
-**Tailwind Spacing Units**: Consistent use of 4, 6, 8, 12, 16, 24 units
-- Component padding: p-6, p-8
-- Section spacing: space-y-12, space-y-16
-- Container margins: mx-4, mx-6, mx-8
-- Grid gaps: gap-6, gap-8
+**Tailwind Spacing Units**: Geometric progression using 2, 4, 8, 16, 24, 32
+- Component padding: p-4, p-8
+- Section spacing: space-y-16, space-y-24
+- Asymmetric margins: ml-8, mr-16 for dynamic layouts
+- Grid systems: gap-4, gap-8
 
 ### D. Component Library
 
 **Navigation:**
-- Clean header with logo, navigation links, and prominent "Create Event" CTA
-- Sticky navigation with subtle shadow on scroll
-- Mobile hamburger menu with slide-out panel
+- Minimal header with logo, condensed navigation, and prominent workflow CTA
+- Sidebar navigation for dashboard views with collapsible sections
+- Breadcrumb navigation for multi-level workflows
 
 **Hero Section:**
-- Full-width celebration imagery with gradient overlay
-- Large heading with Poppins font
-- Two-CTA layout: primary "Start Planning" and secondary "Compare Plans"
-- Trust indicators below CTAs
+- Split asymmetric layout with large heading and dashboard preview
+- Geometric background patterns with subtle animations
+- Single primary CTA: "Start Automating"
+- Key metrics or efficiency stats below fold
 
-**Cards & Content:**
-- Elevated cards with subtle shadows and rounded corners
-- Feature cards with icons, headlines, and descriptions
-- Testimonial cards with user photos and quotes
-- Pricing cards with clear tier differentiation
+**Cards & Workflow Elements:**
+- Sharp-cornered cards with subtle borders
+- Dashboard widgets with real-time data visualization
+- Kanban-style workflow boards
+- Progress bars with geometric styling
+- Timeline components for event management
 
-**Interactive Elements:**
-- Floor plan designer with drag-and-drop tables
-- Photo upload areas with drag-and-drop styling
-- Progress indicators for multi-step processes
-- Real-time photo wall grid layout
-
-**Forms:**
-- Clean input styling with focus states
-- Multi-step event creation wizard
-- RSVP forms with guest information collection
-- File upload components with progress indicators
+**Data Visualization:**
+- Clean charts and graphs with blue color schemes
+- Real-time attendee dashboards
+- Budget tracking with visual indicators
+- Task completion metrics
 
 ### E. Visual Treatments
 
-**Celebration Theme:**
-- Use warm, joyful imagery throughout
-- Subtle confetti or celebration icon patterns
-- Gradient overlays on hero images for text readability
-- Rounded corners and soft shadows for friendly feel
+**Geometric & Technical:**
+- Sharp angles and clean lines throughout
+- Subtle grid patterns as background elements
+- Asymmetric layouts with intentional white space imbalance
+- High contrast between elements for clarity
 
-**Trust & Professionalism:**
-- Clean white space and organized layouts
-- Subtle borders and dividers
-- Professional headshots in testimonials
-- Clear pricing and feature presentation
+**Efficiency Focus:**
+- Streamlined forms with inline validation
+- Compact information density
+- Clear visual hierarchy for quick scanning
+- Minimal decorative elements
 
 ## Images
 
-**Hero Image**: Large celebration photo showing people at an elegant event (wedding, corporate party, or family gathering) - should convey joy and connection. Place as full-width background with gradient overlay.
+**Hero Section**: Large dashboard screenshot or abstract geometric visualization showing workflow automation - should convey efficiency and control. Use as split-screen element, not full-width background.
 
-**Feature Section Images**: 
-- Event planning dashboard screenshot/mockup
-- Mobile phone showing photo upload interface
-- Floor plan designer in action
-- Live photo wall display
+**Feature Demonstrations**: 
+- Clean dashboard interfaces showing analytics
+- Mobile app screenshots with dark UI
+- Workflow automation diagrams
+- Real-time collaboration interfaces
 
-**Testimonial Images**: Professional headshots of diverse event organizers and hosts
-
-**Background Elements**: Subtle celebration-themed patterns or icons as decorative elements in empty spaces
+**No Celebration Imagery**: Avoid traditional event photos; focus on interface screenshots, abstract tech visuals, and data visualizations.
 
 ## Key Design Principles
-1. **Trust First**: Clean, professional layouts that inspire confidence
-2. **Celebration Ready**: Warm colors and joyful imagery reflecting event happiness
-3. **Effortless Experience**: Intuitive navigation and clear user flows
-4. **Mobile Excellence**: Touch-friendly interactions and responsive layouts
-5. **Visual Hierarchy**: Clear content prioritization through typography and spacing
+1. **Efficiency First**: Every element serves a functional purpose
+2. **Data-Driven**: Visual hierarchy emphasizes metrics and insights
+3. **Geometric Precision**: Sharp, intentional layouts with mathematical spacing
+4. **Technology Forward**: Modern, sophisticated aesthetic appealing to tech-savvy users
+5. **High Contrast**: Strong visual separation for quick information processing
 
 ## Responsive Considerations
-- Mobile-first approach with touch-friendly button sizes
-- Collapsible navigation and condensed layouts on small screens
-- Optimized image loading and progressive enhancement
-- Simplified floor plan designer for mobile interactions
+- Desktop-first approach optimized for productivity workflows
+- Simplified mobile dashboards with essential metrics only
+- Touch-friendly controls for mobile task management
+- Condensed navigation preserving full functionality

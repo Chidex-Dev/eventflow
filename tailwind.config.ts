@@ -85,8 +85,9 @@ export default {
       fontFamily: {
         sans: ["Inter", "var(--font-sans)"],
         serif: ["var(--font-serif)"],
-        mono: ["var(--font-mono)"],
-        heading: ["Poppins", "Inter", "sans-serif"],
+        mono: ["JetBrains Mono", "var(--font-mono)"],
+        heading: ["Inter", "sans-serif"],
+        display: ["JetBrains Mono", "monospace"],
       },
       keyframes: {
         "accordion-down": {

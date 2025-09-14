@@ -13,10 +13,10 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
   const [location] = useLocation();
 
   const navigation = [
-    { name: 'Features', href: '/features' },
-    { name: 'How It Works', href: '/how-it-works' },
-    { name: 'Pricing', href: '/pricing' },
-    { name: 'Support', href: '/support' }
+    { name: 'Platform', href: '/platform' },
+    { name: 'Automation', href: '/automation' },
+    { name: 'Analytics', href: '/analytics' },
+    { name: 'Pricing', href: '/pricing' }
   ];
 
   return (
@@ -24,11 +24,12 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2" data-testid="link-home">
-            <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-lg">E</span>
+          <Link href="/" className="flex items-center space-x-3" data-testid="link-home">
+            <div className="relative">
+              <div className="w-7 h-7 bg-primary rotate-45 transform"></div>
+              <div className="absolute -top-1 -left-1 w-3 h-3 bg-accent rounded-full"></div>
             </div>
-            <span className="text-xl font-heading font-semibold text-foreground">EventFlow</span>
+            <span className="text-xl font-heading font-bold text-foreground tracking-tight">EventFlow</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -66,20 +67,20 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
               variant="ghost"
               size="sm"
               data-testid="button-signin"
-              className="hidden sm:inline-flex"
+              className="hidden sm:inline-flex font-medium"
               onClick={() => console.log('Sign in clicked')}
             >
-              Sign In
+              Login
             </Button>
 
             {/* Create Event CTA */}
             <Button
               size="sm"
               data-testid="button-create-event"
-              onClick={() => console.log('Create event clicked')}
-              className="hidden sm:inline-flex"
+              onClick={() => console.log('Start automating clicked')}
+              className="hidden sm:inline-flex font-medium bg-primary hover:bg-primary/90"
             >
-              Create Event
+              Start Automating
             </Button>
 
             {/* Mobile Menu Toggle */}
@@ -121,14 +122,14 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
                   data-testid="mobile-button-signin"
                   onClick={() => console.log('Sign in clicked')}
                 >
-                  Sign In
+                  Login
                 </Button>
                 <Button
                   className="w-full"
                   data-testid="mobile-button-create-event"
-                  onClick={() => console.log('Create event clicked')}
+                  onClick={() => console.log('Start automating clicked')}
                 >
-                  Create Event
+                  Start Automating
                 </Button>
               </div>
             </div>
