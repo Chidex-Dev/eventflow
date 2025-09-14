@@ -4,11 +4,18 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import CustomerInfoDialog from '@/components/CustomerInfoDialog';
+import StripeCheckout from '@/components/StripeCheckout';
 
 export default function Pricing() {
   const [isAnnual, setIsAnnual] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<typeof pricingTiers[0] | null>(null);
+  const [customerInfo, setCustomerInfo] = useState<{email: string, name: string} | null>(null);
+  const [showCustomerDialog, setShowCustomerDialog] = useState(false);
+  const [showCheckout, setShowCheckout] = useState(false);
 
   const pricingTiers = [
     {
@@ -122,16 +129,39 @@ export default function Pricing() {
   const handleSubscribe = (tier: typeof pricingTiers[0]) => {
     if (tier.name === "Enterprise Events") {
       console.log('Contact sales clicked for enterprise');
+      // TODO: Open contact form or redirect to sales page
       return;
     }
     
     if (tier.monthlyPrice === 0) {
       console.log('Free plan signup clicked');
+      // TODO: Direct signup flow for free plan
       return;
     }
 
-    console.log(`Subscribe clicked for ${tier.name}, annual: ${isAnnual}`);
-    // Stripe integration will be added here
+    // For paid plans, start the checkout flow
+    setSelectedPlan(tier);
+    setShowCustomerDialog(true);
+  };
+
+  const handleCustomerInfoSubmit = (info: {email: string, name: string}) => {
+    setCustomerInfo(info);
+    setShowCustomerDialog(false);
+    setShowCheckout(true);
+  };
+
+  const handleCheckoutSuccess = () => {
+    setShowCheckout(false);
+    setSelectedPlan(null);
+    setCustomerInfo(null);
+    console.log('Subscription successful!');
+    // TODO: Redirect to dashboard or success page
+  };
+
+  const handleCheckoutCancel = () => {
+    setShowCheckout(false);
+    setSelectedPlan(null);
+    setCustomerInfo(null);
   };
 
   return (
@@ -193,6 +223,8 @@ export default function Pricing() {
                 const displayPrice = typeof price === 'number' ? `$${price}` : price;
                 const period = typeof price === 'number' && price > 0 ? (isAnnual ? '/year' : '/month') : '';
                 
+                // Server now controls price mapping for security
+
                 return (
                   <Card 
                     key={tier.name} 
@@ -331,6 +363,40 @@ export default function Pricing() {
       </main>
 
       <Footer />
+
+      {/* Customer Info Dialog */}
+      {selectedPlan && (
+        <CustomerInfoDialog
+          isOpen={showCustomerDialog}
+          onClose={() => setShowCustomerDialog(false)}
+          onSubmit={handleCustomerInfoSubmit}
+          plan={{
+            name: selectedPlan.name,
+            price: isAnnual ? selectedPlan.annualPrice : selectedPlan.monthlyPrice,
+            isAnnual: isAnnual,
+            features: selectedPlan.features
+          }}
+        />
+      )}
+
+      {/* Stripe Checkout Dialog */}
+      {selectedPlan && customerInfo && (
+        <Dialog open={showCheckout} onOpenChange={setShowCheckout}>
+          <DialogContent className="sm:max-w-md">
+            <StripeCheckout
+              plan={{
+                name: selectedPlan.name,
+                priceId: "", // No longer needed - server controls price mapping
+                price: isAnnual ? selectedPlan.annualPrice as number : selectedPlan.monthlyPrice as number,
+                isAnnual: isAnnual
+              }}
+              customerInfo={customerInfo}
+              onSuccess={handleCheckoutSuccess}
+              onCancel={handleCheckoutCancel}
+            />
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   );
 }
