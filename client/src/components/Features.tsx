@@ -1,58 +1,64 @@
 import { Badge } from '@/components/ui/badge';
 import { 
-  Database, 
-  Workflow, 
-  BarChart3, 
-  Cpu, 
-  Network, 
-  Shield,
+  Users, 
+  Camera, 
+  LayoutTemplate, 
+  Calendar, 
+  DollarSign, 
+  UserCheck,
   ArrowUpRight,
-  Zap
+  Heart
 } from 'lucide-react';
 
 export default function Features() {
-  const capabilities = [
+  const features = [
     {
-      icon: Database,
-      label: 'Real-time Sync',
-      metric: '99.9%',
-      description: 'Instant data synchronization across all devices and platforms with conflict-free merging.',
-      status: 'Optimized'
+      icon: Users,
+      label: 'Guest Management',
+      metric: '500+',
+      unit: 'Guests',
+      description: 'Effortlessly manage RSVPs, dietary preferences, and seating arrangements. Send beautiful invites and track responses in real-time.',
+      status: 'Essential'
     },
     {
-      icon: Workflow,
-      label: 'Smart Automation', 
-      metric: '3.2s',
-      description: 'Intelligent workflow automation that adapts to your event patterns and guest behavior.',
-      status: 'Active'
+      icon: Camera,
+      label: 'Photo Collection', 
+      metric: '10K+',
+      unit: 'Memories',
+      description: 'Let guests share photos instantly during your event. Create beautiful albums automatically with live photo streams and QR code sharing.',
+      status: 'Popular'
     },
     {
-      icon: BarChart3,
-      label: 'Advanced Analytics',
-      metric: '247',
-      description: 'Deep insights into attendee engagement, event performance, and optimization opportunities.',
-      status: 'Processing'
+      icon: LayoutTemplate,
+      label: 'Floor Plans & Seating',
+      metric: '50+',
+      unit: 'Layouts',
+      description: 'Design stunning floor plans and optimize seating arrangements. Drag-and-drop tools make venue planning stress-free.',
+      status: 'Creative'
     },
     {
-      icon: Cpu,
-      label: 'Edge Computing',
-      metric: '12ms',
-      description: 'Lightning-fast processing with edge nodes for sub-20ms response times globally.',
-      status: 'Global'
-    },
-    {
-      icon: Network,
-      label: 'Multi-platform Sync',
+      icon: Calendar,
+      label: 'Timeline Management',
       metric: '100%',
-      description: 'Seamless integration across mobile, web, and IoT devices with universal compatibility.',
-      status: 'Connected'
+      unit: 'On Schedule',
+      description: 'Keep every detail organized with smart timelines. Coordinate vendors, schedule tasks, and never miss an important moment.',
+      status: 'Organized'
     },
     {
-      icon: Shield,
-      label: 'Enterprise Security',
-      metric: 'SOC2',
-      description: 'Bank-grade encryption, compliance frameworks, and zero-trust architecture.',
-      status: 'Certified'
+      icon: DollarSign,
+      label: 'Budget Tracking',
+      metric: '15%',
+      unit: 'Savings',
+      description: 'Stay within budget with smart expense tracking. Monitor costs, compare vendors, and find the best deals for your celebration.',
+      status: 'Smart'
+    },
+    {
+      icon: UserCheck,
+      label: 'Vendor Coordination',
+      metric: '200+',
+      unit: 'Partners',
+      description: 'Connect with trusted vendors in your area. Share timelines, manage contracts, and coordinate seamlessly for flawless events.',
+      status: 'Connected'
     }
   ];
 
@@ -62,25 +68,25 @@ export default function Features() {
         {/* Header */}
         <div className="text-center max-w-4xl mx-auto mb-20">
           <Badge variant="secondary" className="font-display text-xs uppercase tracking-wider mb-6">
-            Platform Capabilities
+            Event Planning Made Easy
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-foreground mb-6">
-            Built for Scale, Optimized for Performance
+            Everything you need for unforgettable events
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Enterprise-grade infrastructure meets intuitive design. Monitor, automate, and optimize every aspect of your event workflow with real-time insights.
+            From intimate gatherings to grand celebrations, EventFlow provides all the tools you need to plan, manage, and celebrate life's most precious moments without the stress.
           </p>
         </div>
 
-        {/* Capabilities Grid */}
+        {/* Features Grid */}
         <div className="grid lg:grid-cols-3 gap-8 mb-16">
-          {capabilities.map((capability, index) => {
-            const IconComponent = capability.icon;
+          {features.map((feature, index) => {
+            const IconComponent = feature.icon;
             return (
               <div 
                 key={index} 
                 className="group relative bg-card border border-card-border rounded-lg p-6 hover-elevate transition-all duration-200"
-                data-testid={`capability-${index}`}
+                data-testid={`feature-${index}`}
               >
                 {/* Status Indicator */}
                 <div className="flex items-center justify-between mb-4">
@@ -88,7 +94,7 @@ export default function Features() {
                     variant="outline" 
                     className="text-xs font-display font-medium bg-chart-2/10 text-chart-2 border-chart-2/20"
                   >
-                    {capability.status}
+                    {feature.status}
                   </Badge>
                   <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
                 </div>
@@ -100,54 +106,59 @@ export default function Features() {
                   </div>
                   <div>
                     <div className="text-2xl font-bold font-display text-foreground">
-                      {capability.metric}
+                      {feature.metric}
                     </div>
                     <div className="text-sm text-muted-foreground">
-                      {capability.label}
+                      {feature.unit}
                     </div>
                   </div>
                 </div>
 
+                {/* Feature Name */}
+                <h3 className="text-lg font-semibold text-foreground mb-2">
+                  {feature.label}
+                </h3>
+
                 {/* Description */}
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  {capability.description}
+                  {feature.description}
                 </p>
               </div>
             );
           })}
         </div>
 
-        {/* Performance Metrics */}
+        {/* Success Metrics */}
         <div className="bg-card border border-card-border rounded-xl p-8">
           <div className="flex flex-col lg:flex-row items-center justify-between space-y-6 lg:space-y-0">
             <div>
               <h3 className="text-xl font-semibold text-foreground mb-2">
-                Live Performance Metrics
+                Celebrating Success Together
               </h3>
               <p className="text-muted-foreground">
-                Real-time system performance across global infrastructure
+                Join thousands of event planners creating magical moments with EventFlow
               </p>
             </div>
             
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-              <div>
+              <div data-testid="metric-events-planned">
                 <div className="text-2xl font-bold font-display text-primary flex items-center justify-center">
-                  <Zap className="w-5 h-5 mr-1" />
-                  99.98%
+                  <Heart className="w-5 h-5 mr-1" />
+                  25,000+
                 </div>
-                <div className="text-sm text-muted-foreground">Uptime</div>
+                <div className="text-sm text-muted-foreground">Events Planned</div>
               </div>
-              <div>
-                <div className="text-2xl font-bold font-display text-accent">847K</div>
-                <div className="text-sm text-muted-foreground">Events Processed</div>
+              <div data-testid="metric-happy-couples">
+                <div className="text-2xl font-bold font-display text-accent">15,000+</div>
+                <div className="text-sm text-muted-foreground">Happy Couples</div>
               </div>
-              <div>
-                <div className="text-2xl font-bold font-display text-chart-3">15ms</div>
-                <div className="text-sm text-muted-foreground">Avg Latency</div>
+              <div data-testid="metric-photos-shared">
+                <div className="text-2xl font-bold font-display text-chart-3">2.1M+</div>
+                <div className="text-sm text-muted-foreground">Photos Shared</div>
               </div>
-              <div>
-                <div className="text-2xl font-bold font-display text-chart-2">2.1M</div>
-                <div className="text-sm text-muted-foreground">API Calls/Day</div>
+              <div data-testid="metric-guest-satisfaction">
+                <div className="text-2xl font-bold font-display text-chart-2">98%</div>
+                <div className="text-sm text-muted-foreground">Guest Satisfaction</div>
               </div>
             </div>
           </div>
