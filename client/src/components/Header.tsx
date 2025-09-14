@@ -28,7 +28,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
             <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
               <span className="text-primary-foreground font-bold text-lg">E</span>
             </div>
-            <span className="text-xl font-heading font-semibold text-foreground">EventFinito</span>
+            <span className="text-xl font-heading font-semibold text-foreground">EventFlow</span>
           </Link>
 
           {/* Desktop Navigation */}

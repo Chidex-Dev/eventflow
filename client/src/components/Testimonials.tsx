@@ -8,21 +8,21 @@ export default function Testimonials() {
   // todo: remove mock functionality - this is demo data for prototype
   const testimonials = [
     {
-      content: "EventFinito was perfect for our family reunion! The unlimited photo and video uploads meant everyone could share their memories. The content moderation system kept everything family-friendly, and organizing the seating chart was so simple.",
+      content: "EventFlow was perfect for our family reunion! The unlimited photo and video uploads meant everyone could share their memories. The content moderation system kept everything family-friendly, and organizing the seating chart was so simple.",
       author: "Jennifer Chen",
       initials: "JC",
       image: femaleTestimonial,
       role: "Family Event Organizer"
     },
     {
-      content: "As an event planner, EventFinito has transformed my business. The guest table assignment feature and floor plan management tools are incredible. My clients love the print marketplace for creating keepsakes, and the automated SMS notifications keep everyone informed.",
+      content: "As an event planner, EventFlow has transformed my business. The guest table assignment feature and floor plan management tools are incredible. My clients love the print marketplace for creating keepsakes, and the automated SMS notifications keep everyone informed.",
       author: "Michael Rodriguez", 
       initials: "MR",
       image: maleTestimonial,
       role: "Professional Event Planner"
     },
     {
-      content: "EventFinito made organizing our wedding so much easier! The RSVP management system kept track of all our guests automatically, and the SMS invitations saved us so much time. Our guests loved uploading their photos to our private gallery!",
+      content: "EventFlow made organizing our wedding so much easier! The RSVP management system kept track of all our guests automatically, and the SMS invitations saved us so much time. Our guests loved uploading their photos to our private gallery!",
       author: "Sarah Johnson",
       initials: "SJ",
       image: femaleTestimonial, // Reusing for prototype
@@ -42,7 +42,7 @@ export default function Testimonials() {
             What our users are saying
           </p>
           <p className="text-base text-muted-foreground">
-            Hear from event hosts who've used EventFinito to capture and share their special moments.
+            Hear from event hosts who've used EventFlow to capture and share their special moments.
           </p>
         </div>
 

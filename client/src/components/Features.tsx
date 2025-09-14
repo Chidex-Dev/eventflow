@@ -57,10 +57,10 @@ export default function Features() {
             Trusted Platform
           </h2>
           <p className="text-lg text-muted-foreground mb-4">
-            <strong className="text-foreground">Guests love EventFinito.</strong> Over 10,000 events
+            <strong className="text-foreground">Guests love EventFlow.</strong> Over 10,000 events
           </p>
           <p className="text-lg text-muted-foreground">
-            rely on EventFinito to capture their important moments.
+            rely on EventFlow to capture their important moments.
           </p>
         </div>
 

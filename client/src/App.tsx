@@ -19,7 +19,7 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider defaultTheme="light" storageKey="eventfinito-ui-theme">
+      <ThemeProvider defaultTheme="light" storageKey="eventflow-ui-theme">
         <TooltipProvider>
           <Toaster />
           <Router />

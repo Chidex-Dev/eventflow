@@ -10,12 +10,12 @@ export default function FAQ() {
   // todo: remove mock functionality - this is demo data for prototype
   const faqs = [
     {
-      question: "How does EventFinito work?",
-      answer: "EventFinito is a complete event management platform that lets you create events, collect photos from guests, manage RSVPs, and design floor plans. Simply create your event, share the link with guests, and they can upload photos and RSVP without needing to download any apps or create accounts."
+      question: "How does EventFlow work?",
+      answer: "EventFlow is a complete event management platform that lets you create events, collect photos from guests, manage RSVPs, and design floor plans. Simply create your event, share the link with guests, and they can upload photos and RSVP without needing to download any apps or create accounts."
     },
     {
       question: "Do guests need accounts to upload photos or RSVP?",
-      answer: "No! One of EventFinito's key features is that guests don't need to create accounts or download apps. They can upload photos, RSVP, and interact with your event simply by visiting the shared link from any web browser on their phone, tablet, or computer."
+      answer: "No! One of EventFlow's key features is that guests don't need to create accounts or download apps. They can upload photos, RSVP, and interact with your event simply by visiting the shared link from any web browser on their phone, tablet, or computer."
     },
     {
       question: "What's included in the pricing plans?",
@@ -23,7 +23,7 @@ export default function FAQ() {
     },
     {
       question: "Can I manage RSVPs and guest communications?",
-      answer: "Yes! EventFinito includes comprehensive RSVP management with automated tracking, guest list organization, and SMS notification capabilities. You can send invitations, reminders, and updates directly through the platform."
+      answer: "Yes! EventFlow includes comprehensive RSVP management with automated tracking, guest list organization, and SMS notification capabilities. You can send invitations, reminders, and updates directly through the platform."
     },
     {
       question: "What print customization options are available?",
@@ -35,7 +35,7 @@ export default function FAQ() {
     },
     {
       question: "Can I control privacy and content moderation?",
-      answer: "Absolutely! EventFinito includes robust privacy controls and content moderation tools. You can set events to private, require approval for uploads, and review all content before it goes live. Our moderation dashboard makes it easy to manage everything in real-time."
+      answer: "Absolutely! EventFlow includes robust privacy controls and content moderation tools. You can set events to private, require approval for uploads, and review all content before it goes live. Our moderation dashboard makes it easy to manage everything in real-time."
     },
     {
       question: "What collaboration features are available?",
@@ -59,7 +59,7 @@ export default function FAQ() {
             Frequently Asked Questions
           </p>
           <p className="text-base text-muted-foreground">
-            Everything you need to know about EventFinito and how it can help make your events memorable.
+            Everything you need to know about EventFlow and how it can help make your events memorable.
           </p>
         </div>
 

@@ -59,7 +59,7 @@ export default function HowItWorks() {
             Simple Three-Step Process
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-foreground mb-4">
-            How EventFinito Works
+            How EventFlow Works
           </h2>
           <p className="text-lg text-muted-foreground">
             Complete event management platform from planning to execution, with guest communication, media collection, and professional print services.

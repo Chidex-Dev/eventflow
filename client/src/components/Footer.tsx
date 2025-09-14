@@ -90,7 +90,7 @@ export default function Footer() {
               <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
                 <span className="text-primary-foreground font-bold text-lg">E</span>
               </div>
-              <span className="text-xl font-heading font-semibold text-foreground">EventFinito</span>
+              <span className="text-xl font-heading font-semibold text-foreground">EventFlow</span>
             </div>
             <p className="text-muted-foreground mb-6 leading-relaxed">
               The complete event management platform that makes creating, managing, and sharing events effortless for hosts and guests alike.
@@ -100,7 +100,7 @@ export default function Footer() {
             <div className="space-y-2 text-sm text-muted-foreground">
               <div className="flex items-center space-x-2">
                 <Mail className="w-4 h-4" />
-                <span>hello@eventfinito.com</span>
+                <span>hello@eventflow.com</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Phone className="w-4 h-4" />
@@ -193,7 +193,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             {/* Copyright */}
             <div className="text-sm text-muted-foreground">
-              © 2024 EventFinito. All rights reserved.
+              © 2024 EventFlow. All rights reserved.
             </div>
 
             {/* Social Links */}
