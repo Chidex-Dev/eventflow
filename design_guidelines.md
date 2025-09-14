@@ -1,103 +1,105 @@
 # EventFlow Design Guidelines
 
 ## Design Approach
-**Reference-Based Approach**: Drawing inspiration from modern productivity platforms like Linear, Notion, and Figma. Focus on efficiency, automation, and sleek technology aesthetics with geometric precision.
+**Celebration-Focused Approach**: Drawing inspiration from EventFinito but with enhanced vibrancy and warmth. Focus on making event planning joyful, effortless, and inspiring for event planners while maintaining professional polish.
 
 ## Core Design Elements
 
 ### A. Color Palette
 **Primary Colors:**
-- Brand Primary: 200 100% 50% (vibrant cyan for CTAs and active states)
-- Tech Blue: 220 90% 56% (professional blue for secondary actions)
+- Brand Primary: 340 82% 60% (warm rose for celebration and warmth)
+- Saffron Accent: 38 92% 56% (energetic orange for highlights and joy)
 
 **Supporting Colors:**
-- Background Light: 210 20% 98% (cool white with subtle blue undertone)
-- Background Dark: 222 84% 5% (deep tech black)
-- Surface: 215 25% 27% (elevated dark surfaces)
-- Success: 142 76% 36% (muted green for completed states)
-- Warning: 38 92% 50% (amber for alerts)
+- Background Light: 20 40% 98% (warm cream with peachy undertone)
+- Background Dark: 222 84% 5% (elegant deep charcoal)
+- Lavender Secondary: 265 70% 90% (soft purple for gentle accents)
+- Emerald Success: 145 65% 40% (natural green for completion)
+- Coral Accent: 10 85% 60% (vibrant coral for energy)
 
-**Gradients:**
-- Tech gradients: Cool blue to teal (220 90% 56% to 200 100% 50%)
-- Data visualizations: Multi-step blue gradients for charts and progress
+**Celebration Palette:**
+- Rose to saffron gradients for CTAs and hero sections
+- Soft lavender backgrounds for gentle card elevations
+- Warm coral and sky blue for feature highlights
 
 ### B. Typography
-**Primary Font**: Inter (Google Fonts) - geometric, technical precision
-**Display Font**: JetBrains Mono (Google Fonts) - for data labels and technical elements
+**Primary Font**: Inter (Google Fonts) - friendly, readable, and approachable
+**Display Font**: Inter (Google Fonts) - maintaining consistency across all text
 **Hierarchy:**
-- Hero headings: Inter 700, 4xl-6xl
-- Section headings: Inter 600, 2xl-4xl
-- Body text: Inter 400, base-lg
-- Data labels: JetBrains Mono 500, sm-base
+- Hero headings: Inter 700, 4xl-6xl (warm, inviting language)
+- Section headings: Inter 600, 2xl-4xl (celebration-focused)
+- Body text: Inter 400, base-lg (clear, friendly tone)
+- Button labels: Inter 500, sm-base (action-oriented)
 
 ### C. Layout System
-**Tailwind Spacing Units**: Geometric progression using 2, 4, 8, 16, 24, 32
-- Component padding: p-4, p-8
-- Section spacing: space-y-16, space-y-24
-- Asymmetric margins: ml-8, mr-16 for dynamic layouts
-- Grid systems: gap-4, gap-8
+**Tailwind Spacing Units**: Generous, comfortable spacing using 4, 8, 12, 16, 24, 32
+- Component padding: p-6, p-8 (breathing room for content)
+- Section spacing: space-y-16, space-y-20 (generous white space)
+- Balanced margins: mx-auto, balanced layouts for harmony
+- Grid systems: gap-6, gap-8 (comfortable content separation)
 
 ### D. Component Library
 
 **Navigation:**
-- Minimal header with logo, condensed navigation, and prominent workflow CTA
-- Sidebar navigation for dashboard views with collapsible sections
-- Breadcrumb navigation for multi-level workflows
+- Welcoming header with celebration-themed logo and event planner navigation
+- Clear navigation: Features, Templates, Gallery, Pricing
+- Prominent "Create Your Event" CTA
 
 **Hero Section:**
-- Split asymmetric layout with large heading and dashboard preview
-- Geometric background patterns with subtle animations
-- Single primary CTA: "Start Automating"
-- Key metrics or efficiency stats below fold
+- Full-width event celebration imagery with dark wash overlay
+- Warm, inspiring headlines about effortless event planning
+- Dual CTAs: "Create Your Event" and "Browse Templates"
+- Social proof and celebration statistics
 
-**Cards & Workflow Elements:**
-- Sharp-cornered cards with subtle borders
-- Dashboard widgets with real-time data visualization
-- Kanban-style workflow boards
-- Progress bars with geometric styling
-- Timeline components for event management
+**Cards & Event Elements:**
+- Soft-rounded cards with gentle shadows for warmth
+- Feature cards highlighting event planner benefits
+- Photo galleries showcasing successful events
+- Progress indicators for event planning steps
+- Timeline components for event day coordination
 
-**Data Visualization:**
-- Clean charts and graphs with blue color schemes
-- Real-time attendee dashboards
-- Budget tracking with visual indicators
-- Task completion metrics
+**Event Planning Focus:**
+- Guest list management interfaces
+- RSVP tracking with beautiful visualizations
+- Photo collection galleries with live feeds
+- Seating chart designers with drag-and-drop
+- Budget trackers with celebration spending categories
 
 ### E. Visual Treatments
 
-**Geometric & Technical:**
-- Sharp angles and clean lines throughout
-- Subtle grid patterns as background elements
-- Asymmetric layouts with intentional white space imbalance
-- High contrast between elements for clarity
+**Warm & Celebratory:**
+- Soft rounded corners and gentle curves throughout
+- Subtle confetti or celebration-themed background elements
+- Balanced, harmonious layouts with generous white space
+- Warm lighting and inviting contrast for comfort
 
-**Efficiency Focus:**
-- Streamlined forms with inline validation
-- Compact information density
-- Clear visual hierarchy for quick scanning
-- Minimal decorative elements
+**Event Planning Focus:**
+- Easy-to-use forms with helpful guidance
+- Comfortable information density with breathing room
+- Clear visual hierarchy emphasizing event planning tasks
+- Delightful micro-interactions and celebrations
 
 ## Images
 
-**Hero Section**: Large dashboard screenshot or abstract geometric visualization showing workflow automation - should convey efficiency and control. Use as split-screen element, not full-width background.
+**Hero Section**: Full-width celebration imagery (weddings, parties, corporate events) with dark wash overlay to ensure text readability. Should convey joy, success, and beautiful moments.
 
 **Feature Demonstrations**: 
-- Clean dashboard interfaces showing analytics
-- Mobile app screenshots with dark UI
-- Workflow automation diagrams
-- Real-time collaboration interfaces
+- Real event photos showing happy guests and beautiful setups
+- Mobile screenshots of photo sharing and RSVP features
+- Floor plan designers with elegant table arrangements
+- Live photo walls displaying guest contributions
 
-**No Celebration Imagery**: Avoid traditional event photos; focus on interface screenshots, abstract tech visuals, and data visualizations.
+**Celebration Imagery**: Embrace traditional event photos, guest interactions, beautiful venues, and moments of joy to inspire event planners.
 
 ## Key Design Principles
-1. **Efficiency First**: Every element serves a functional purpose
-2. **Data-Driven**: Visual hierarchy emphasizes metrics and insights
-3. **Geometric Precision**: Sharp, intentional layouts with mathematical spacing
-4. **Technology Forward**: Modern, sophisticated aesthetic appealing to tech-savvy users
-5. **High Contrast**: Strong visual separation for quick information processing
+1. **Joy First**: Every element should feel delightful and inspiring
+2. **Event-Focused**: Visual hierarchy emphasizes event planning tasks and guest experience
+3. **Warm Precision**: Clean, intentional layouts with warm, inviting aesthetics
+4. **Planner-Forward**: Modern, approachable design appealing to event professionals
+5. **Celebratory Contrast**: Warm colors with sufficient contrast for accessibility
 
 ## Responsive Considerations
-- Desktop-first approach optimized for productivity workflows
-- Simplified mobile dashboards with essential metrics only
-- Touch-friendly controls for mobile task management
-- Condensed navigation preserving full functionality
+- Mobile-first approach for event planners on-the-go
+- Touch-friendly controls for venue visits and event day coordination
+- Guest-friendly mobile interfaces for photo sharing and RSVPs
+- Easy navigation preserving warmth across all screen sizes
