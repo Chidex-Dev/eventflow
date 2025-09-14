@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Menu, X, Moon, Sun, Sparkles, Camera } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
@@ -11,6 +11,7 @@ interface HeaderProps {
 export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [location, setLocation] = useLocation();
+  const [isHowItWorksActive, setIsHowItWorksActive] = useState(false);
 
   const navigation = [
     { name: 'Home', href: '/' },
@@ -19,6 +20,40 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
     { name: 'Gallery', href: '/gallery' },
     { name: 'Pricing', href: '/pricing' }
   ];
+
+  // Check if How It Works section is in view
+  useEffect(() => {
+    const checkHowItWorksSection = () => {
+      const element = document.getElementById('how-it-works');
+      if (element && location === '/') {
+        const rect = element.getBoundingClientRect();
+        const headerHeight = 64; // Header height
+        const sectionHeight = rect.height;
+        const visibleHeight = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, headerHeight);
+        const visibilityPercentage = visibleHeight / sectionHeight;
+        
+        // Consider section active if at least 30% is visible
+        setIsHowItWorksActive(visibilityPercentage > 0.3);
+      } else {
+        setIsHowItWorksActive(false);
+      }
+    };
+
+    // Check on scroll and resize
+    const handleScroll = () => checkHowItWorksSection();
+    const handleResize = () => checkHowItWorksSection();
+    
+    // Initial check
+    checkHowItWorksSection();
+    
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleResize);
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [location]);
 
   const handleHowItWorksClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -71,7 +106,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
                   onClick={handleHowItWorksClick}
                   data-testid={`link-${item.name.toLowerCase().replace(' ', '-')}`}
                   className={`text-sm font-medium transition-colors hover:text-primary ${
-                    location === '/' ? 'text-primary' : 'text-muted-foreground'
+                    isHowItWorksActive ? 'text-primary' : 'text-muted-foreground'
                   }`}
                 >
                   {item.name}
@@ -150,7 +185,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
                     onClick={handleHowItWorksClick}
                     data-testid={`mobile-link-${item.name.toLowerCase().replace(' ', '-')}`}
                     className={`block w-full text-left px-3 py-2 text-base font-medium rounded-md transition-colors ${
-                      location === '/' 
+                      isHowItWorksActive 
                         ? 'text-primary bg-primary/10' 
                         : 'text-muted-foreground hover:text-primary hover:bg-muted'
                     }`}
