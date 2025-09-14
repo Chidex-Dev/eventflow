@@ -7,43 +7,42 @@ import {
 } from '@/components/ui/accordion';
 
 export default function FAQ() {
-  // todo: remove mock functionality - this is demo data for prototype
   const faqs = [
     {
-      question: "How does EventFlow work?",
-      answer: "EventFlow is a complete event management platform that lets you create events, collect photos from guests, manage RSVPs, and design floor plans. Simply create your event, share the link with guests, and they can upload photos and RSVP without needing to download any apps or create accounts."
+      question: "How far in advance should I start planning my event with EventFlow?",
+      answer: "We recommend starting 6-8 weeks before your event for weddings and large celebrations, or 3-4 weeks for smaller gatherings. This gives you plenty of time to customize your event page, send invitations, collect RSVPs, and coordinate with vendors using our timeline management tools."
     },
     {
-      question: "Do guests need accounts to upload photos or RSVP?",
-      answer: "No! One of EventFlow's key features is that guests don't need to create accounts or download apps. They can upload photos, RSVP, and interact with your event simply by visiting the shared link from any web browser on their phone, tablet, or computer."
+      question: "Can I customize my event's branding and appearance?",
+      answer: "Absolutely! EventFlow offers extensive customization options including custom color schemes, uploaded logos, personalized event websites, and branded invitation templates. You can match your event's aesthetic perfectly and create a cohesive experience for your guests."
     },
     {
-      question: "What's included in the pricing plans?",
-      answer: "Our plans include event creation, guest photo uploads, RSVP management, floor plan design tools, content moderation, and basic SMS notifications. Premium plans add features like unlimited storage, advanced print materials, bulk downloads, and priority support."
+      question: "What happens if I need to change event details after sending invitations?",
+      answer: "No problem! You can update event details anytime, and we'll automatically notify all your guests of the changes via email or SMS. Our system tracks who has seen the updates, so you'll know if anyone needs a personal follow-up."
     },
     {
-      question: "Can I manage RSVPs and guest communications?",
-      answer: "Yes! EventFlow includes comprehensive RSVP management with automated tracking, guest list organization, and SMS notification capabilities. You can send invitations, reminders, and updates directly through the platform."
+      question: "Is EventFlow accessible for guests with disabilities?",
+      answer: "Yes, we prioritize accessibility in our design. Our platform works with screen readers, supports keyboard navigation, offers high-contrast viewing options, and includes alternative text for images. We're committed to ensuring all your guests can participate fully."
     },
     {
-      question: "What print customization options are available?",
-      answer: "Our print marketplace offers custom welcome signs, menu cards, table numbers, place cards, and photo books. All items feature our built-in design editor with professional templates, and we handle printing and delivery."
+      question: "How secure is my event data and guest information?",
+      answer: "We take security seriously with enterprise-grade encryption, secure data centers, regular backups, and GDPR compliance. Your guest lists, photos, and event details are protected with bank-level security, and you maintain full control over data sharing and deletion."
     },
     {
-      question: "How does the Live Photo Wall work?",
-      answer: "The Live Photo Wall displays uploaded photos in real-time during your event. As guests upload photos, they automatically appear on the wall, creating an engaging slideshow that can be displayed on screens or projectors at your venue."
+      question: "Can EventFlow integrate with my existing planning tools?",
+      answer: "Yes! We offer integrations with popular calendar apps, email platforms, and wedding planning tools. You can sync your timeline with Google Calendar, export guest lists to your preferred CRM, and connect with vendor management systems."
     },
     {
-      question: "Can I control privacy and content moderation?",
-      answer: "Absolutely! EventFlow includes robust privacy controls and content moderation tools. You can set events to private, require approval for uploads, and review all content before it goes live. Our moderation dashboard makes it easy to manage everything in real-time."
+      question: "What support is available on my actual event day?",
+      answer: "Our premium plans include dedicated event day support with a direct hotline, real-time troubleshooting, and technical assistance for any issues. We're here to ensure your event runs smoothly from start to finish."
     },
     {
-      question: "What collaboration features are available?",
-      answer: "You can invite collaborators to help manage your event with different permission levels. Team members can help with guest management, photo moderation, floor plan design, and communication without needing full admin access."
+      question: "How do I handle plus-ones and complex guest arrangements?",
+      answer: "EventFlow makes complex guest management simple! You can set up household invitations, manage plus-one allowances, track dietary restrictions, assign table seating, and handle special accommodation requests all in one organized dashboard."
     },
     {
-      question: "How do automated messages work?",
-      answer: "Our SMS system can automatically send invitations, RSVP reminders, event updates, and thank you messages. You can customize message timing, content, and recipient groups, ensuring your guests stay informed throughout the event planning process."
+      question: "What happens to my photos and memories after the event?",
+      answer: "All your event photos and data remain accessible in your EventFlow account indefinitely. You can create beautiful digital albums, order professional photo books, download high-resolution images, and share memories with guests long after your celebration ends."
     }
   ];
 
@@ -59,7 +58,7 @@ export default function FAQ() {
             Frequently Asked Questions
           </p>
           <p className="text-base text-muted-foreground">
-            Everything you need to know about EventFlow and how it can help make your events memorable.
+            Get answers to common questions about planning celebrations with EventFlow and making your special moments unforgettable.
           </p>
         </div>
 
@@ -96,7 +95,7 @@ export default function FAQ() {
             Still have questions?
           </h3>
           <p className="text-muted-foreground mb-6">
-            Our support team is here to help you make your event unforgettable.
+            Our event planning experts are ready to help bring your celebration dreams to life.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button 
