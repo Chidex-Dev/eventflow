@@ -111,26 +111,6 @@ export default function Hero() {
         ))}
       </div>
 
-      {/* Carousel Navigation */}
-      <Button
-        variant="secondary"
-        size="icon"
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 bg-background/20 backdrop-blur-sm hover:bg-background/30 border-background/30"
-        onClick={prevSlide}
-        data-testid="hero-carousel-prev"
-      >
-        <ChevronLeft className="w-5 h-5 text-white" />
-      </Button>
-      
-      <Button
-        variant="secondary"
-        size="icon"
-        className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 bg-background/20 backdrop-blur-sm hover:bg-background/30 border-background/30"
-        onClick={nextSlide}
-        data-testid="hero-carousel-next"
-      >
-        <ChevronRight className="w-5 h-5 text-white" />
-      </Button>
 
       <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center min-h-[700px] py-20">
