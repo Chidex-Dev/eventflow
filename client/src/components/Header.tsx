@@ -13,6 +13,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
   const [location, setLocation] = useLocation();
 
   const navigation = [
+    { name: 'Home', href: '/' },
     { name: 'How It Works', href: '/#how-it-works' },
     { name: 'Templates', href: '/templates' },
     { name: 'Gallery', href: '/gallery' },
