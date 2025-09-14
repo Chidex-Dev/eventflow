@@ -68,79 +68,122 @@ export default function HowItWorks() {
         </div>
 
         {/* Journey Timeline */}
-        <div className="space-y-16">
+        <div className="space-y-12">
           {plannerJourney.map((step, index) => {
             const IconComponent = step.icon;
+            // Dynamic gradient themes for each step
+            const gradients = [
+              'from-primary/10 via-primary/5 to-transparent',
+              'from-chart-3/10 via-chart-3/5 to-transparent', 
+              'from-accent/10 via-accent/5 to-transparent',
+              'from-chart-2/10 via-chart-2/5 to-transparent'
+            ];
+            const iconBgColors = [
+              'bg-primary/15',
+              'bg-chart-3/15',
+              'bg-accent/15',
+              'bg-chart-2/15'
+            ];
+            const iconColors = [
+              'text-primary',
+              'text-chart-3',
+              'text-accent', 
+              'text-chart-2'
+            ];
+            
             return (
               <div key={index} className="relative" data-testid={`journey-step-${index + 1}`}>
-                <div className={`flex flex-col lg:flex-row items-start lg:items-center space-y-6 lg:space-y-0 lg:space-x-12 ${index % 2 === 1 ? 'lg:flex-row-reverse lg:space-x-reverse' : ''}`}>
-                  {/* Step Info */}
-                  <div className="flex-1 max-w-2xl">
-                    <div className="flex items-center space-x-4 mb-4">
-                      <div className={`w-16 h-16 rounded-xl bg-card border border-card-border flex items-center justify-center ${step.color}`}>
-                        <IconComponent className="w-8 h-8" />
-                      </div>
-                      <div>
-                        <Badge variant="outline" className="mb-2 font-display text-xs">
-                          {step.phase}
-                        </Badge>
-                        <h3 className="text-2xl font-bold text-foreground">
-                          {step.title}
-                        </h3>
-                      </div>
-                    </div>
-                    
-                    <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-                      {step.description}
-                    </p>
-
-                    <div className="grid grid-cols-3 gap-4">
-                      {step.highlights.map((highlight, highlightIndex) => (
-                        <div 
-                          key={highlightIndex}
-                          className="bg-background border border-border rounded-lg p-4 text-center"
-                        >
-                          <div className="text-sm font-display font-medium text-foreground">
-                            {highlight}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                <div className={`group relative bg-gradient-to-br ${gradients[index % gradients.length]} backdrop-blur-sm rounded-2xl p-8 border border-white/10 hover-elevate transition-all duration-300`}>
+                  {/* Step Number Badge - Top Left */}
+                  <div className="absolute top-6 left-6">
+                    <Badge 
+                      variant="secondary" 
+                      className="text-xs font-display font-medium bg-background/80 backdrop-blur-sm border-0 shadow-sm px-3 py-1"
+                    >
+                      {step.phase}
+                    </Badge>
                   </div>
 
-                  {/* Success Metrics Card */}
-                  <div className="bg-card border border-card-border rounded-xl p-6 min-w-[280px]">
-                    <div className="flex items-center justify-between mb-4">
+                  {/* Status Badge - Top Right */}
+                  <div className="absolute top-6 right-6">
+                    <div className="flex items-center space-x-2">
                       <Badge 
-                        variant="secondary" 
-                        className={`font-display text-xs uppercase tracking-wider ${step.color}`}
+                        variant="outline" 
+                        className={`text-xs font-display font-medium bg-background/60 backdrop-blur-sm border-white/20 ${step.color}`}
                       >
                         {step.status}
                       </Badge>
                       <div className="w-2 h-2 bg-chart-2 rounded-full animate-pulse"></div>
                     </div>
-                    
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm text-muted-foreground">Success Rate</span>
-                        <span className="text-sm font-display font-medium text-foreground">
-                          {index === 0 ? '100%' : index === 1 ? '95%' : index === 2 ? '98%' : '99%'}
-                        </span>
+                  </div>
+
+                  {/* Main Content Grid */}
+                  <div className="grid lg:grid-cols-3 gap-8 mt-8">
+                    {/* Step Content */}
+                    <div className="lg:col-span-2 space-y-6">
+                      {/* Icon and Title */}
+                      <div className="flex items-center space-x-6">
+                        <div className={`w-20 h-20 ${iconBgColors[index % iconBgColors.length]} rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform duration-300`}>
+                          <IconComponent className={`w-10 h-10 ${iconColors[index % iconColors.length]}`} />
+                        </div>
+                        <div>
+                          <h3 className="text-2xl lg:text-3xl font-bold text-foreground mb-2">
+                            {step.title}
+                          </h3>
+                          <p className="text-lg text-muted-foreground leading-relaxed">
+                            {step.description}
+                          </p>
+                        </div>
                       </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm text-muted-foreground">Avg. Time</span>
-                        <span className="text-sm font-display font-medium text-foreground">
-                          {index === 0 ? '15 mins' : index === 1 ? '30 mins' : index === 2 ? 'Event day' : '1 week'}
-                        </span>
+
+                      {/* Feature Highlights */}
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        {step.highlights.map((highlight, highlightIndex) => (
+                          <div 
+                            key={highlightIndex}
+                            className="bg-background/60 backdrop-blur-sm border border-white/20 rounded-xl p-4 text-center hover:bg-background/80 transition-colors"
+                          >
+                            <div className="text-sm font-display font-medium text-foreground">
+                              {highlight}
+                            </div>
+                          </div>
+                        ))}
                       </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm text-muted-foreground">Satisfaction</span>
-                        <span className="text-sm font-display font-medium text-chart-2">
-                          {index === 0 ? '4.9/5' : index === 1 ? '4.8/5' : index === 2 ? '4.9/5' : '5.0/5'}
-                        </span>
+                    </div>
+
+                    {/* Success Metrics */}
+                    <div className="lg:col-span-1">
+                      <div className="bg-background/40 backdrop-blur-sm border border-white/20 rounded-xl p-6 space-y-4">
+                        <h4 className="text-lg font-semibold text-foreground mb-4 text-center">Performance Metrics</h4>
+                        
+                        <div className="space-y-4">
+                          <div className="text-center p-3 rounded-lg bg-background/40 border border-white/10">
+                            <div className="text-2xl font-bold font-display text-foreground mb-1">
+                              {index === 0 ? '100%' : index === 1 ? '95%' : index === 2 ? '98%' : '99%'}
+                            </div>
+                            <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Success Rate</div>
+                          </div>
+                          
+                          <div className="text-center p-3 rounded-lg bg-background/40 border border-white/10">
+                            <div className="text-2xl font-bold font-display text-foreground mb-1">
+                              {index === 0 ? '15 mins' : index === 1 ? '30 mins' : index === 2 ? 'Event day' : '1 week'}
+                            </div>
+                            <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Avg. Time</div>
+                          </div>
+                          
+                          <div className="text-center p-3 rounded-lg bg-background/40 border border-white/10">
+                            <div className={`text-2xl font-bold font-display mb-1 ${iconColors[index % iconColors.length]}`}>
+                              {index === 0 ? '4.9/5' : index === 1 ? '4.8/5' : index === 2 ? '4.9/5' : '5.0/5'}
+                            </div>
+                            <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Satisfaction</div>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
+                  
+                  {/* Bottom accent */}
+                  <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${gradients[index % gradients.length]} rounded-b-2xl`}></div>
                 </div>
               </div>
             );
