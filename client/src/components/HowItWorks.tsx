@@ -1,43 +1,53 @@
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { 
-  Settings, 
-  Zap, 
-  BarChart3, 
+  PlusCircle, 
+  Mail, 
+  Calendar, 
+  Camera,
   ArrowRight,
-  Clock,
-  Target,
-  TrendingUp
+  Heart,
+  Users,
+  Gift
 } from 'lucide-react';
 
 export default function HowItWorks() {
-  const workflow = [
+  const plannerJourney = [
     {
-      phase: 'Setup',
-      title: 'Configure & Deploy',
-      description: 'Initialize your event infrastructure with zero-config deployment. Our AI analyzes your requirements and auto-configures optimal settings.',
-      metrics: ['< 30s setup', 'Auto-scaling', 'Smart defaults'],
-      icon: Settings,
+      phase: 'Step 1',
+      title: 'Create Your Event',
+      description: 'Start with our beautiful templates or design from scratch. Set your date, venue, and guest list. Choose your celebration style and let your personality shine through.',
+      highlights: ['Beautiful templates', 'Custom design', 'Easy setup'],
+      icon: PlusCircle,
       color: 'text-primary',
-      status: 'Instant'
+      status: 'Getting Started'
     },
     {
-      phase: 'Execution',
-      title: 'Monitor & Optimize',
-      description: 'Real-time monitoring with intelligent automation. Machine learning algorithms optimize performance and predict potential issues.',
-      metrics: ['99.9% uptime', 'Auto-healing', 'Predictive scaling'],
-      icon: Zap,
+      phase: 'Step 2',
+      title: 'Invite Your Guests',
+      description: 'Send stunning digital invitations with RSVP tracking. Manage dietary preferences, plus-ones, and special requests all in one place. Watch responses come in real-time.',
+      highlights: ['Digital invites', 'RSVP tracking', 'Guest preferences'],
+      icon: Mail,
       color: 'text-chart-3',
-      status: 'Live'
+      status: 'Building Excitement'
     },
     {
-      phase: 'Analysis',
-      title: 'Analyze & Improve',
-      description: 'Comprehensive analytics dashboard with actionable insights. Export data, generate reports, and plan future optimizations.',
-      metrics: ['Real-time data', 'Custom reports', 'API access'],
-      icon: BarChart3,
+      phase: 'Step 3',
+      title: 'Run The Perfect Day',
+      description: 'Use your timeline to coordinate every moment. Share live updates with vendors, track photo collection, and ensure every detail goes smoothly while you enjoy the celebration.',
+      highlights: ['Live timeline', 'Vendor coordination', 'Photo collection'],
+      icon: Calendar,
       color: 'text-accent',
-      status: 'Continuous'
+      status: 'Celebrating'
+    },
+    {
+      phase: 'Step 4',
+      title: 'Share The Memories',
+      description: 'Automatically collect all photos from guests and vendors. Create beautiful albums, send thank you messages, and preserve every precious moment from your special day.',
+      highlights: ['Auto photo collection', 'Beautiful albums', 'Thank you notes'],
+      icon: Camera,
+      color: 'text-chart-2',
+      status: 'Treasuring Memories'
     }
   ];
 
@@ -47,91 +57,91 @@ export default function HowItWorks() {
         {/* Header */}
         <div className="text-center max-w-4xl mx-auto mb-20">
           <Badge variant="secondary" className="font-display text-xs uppercase tracking-wider mb-6">
-            Workflow Engine
+            How It Works
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-foreground mb-6">
-            Intelligent Event Automation
+            Plan your perfect celebration in 4 simple steps
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Advanced automation pipeline that learns from your patterns, optimizes in real-time, and scales automatically based on demand.
+            From the first idea to the last dance, EventFlow guides you through every step of creating unforgettable moments with the people you love most.
           </p>
         </div>
 
-        {/* Workflow Timeline */}
+        {/* Journey Timeline */}
         <div className="space-y-16">
-          {workflow.map((phase, index) => {
-            const IconComponent = phase.icon;
+          {plannerJourney.map((step, index) => {
+            const IconComponent = step.icon;
             return (
-              <div key={index} className="relative">
+              <div key={index} className="relative" data-testid={`journey-step-${index + 1}`}>
                 {/* Connector Line */}
-                {index < workflow.length - 1 && (
+                {index < plannerJourney.length - 1 && (
                   <div className="absolute left-8 top-16 w-0.5 h-32 bg-gradient-to-b from-primary/50 to-transparent" />
                 )}
 
                 <div className={`flex flex-col lg:flex-row items-start lg:items-center space-y-6 lg:space-y-0 lg:space-x-12 ${index % 2 === 1 ? 'lg:flex-row-reverse lg:space-x-reverse' : ''}`}>
-                  {/* Phase Info */}
+                  {/* Step Info */}
                   <div className="flex-1 max-w-2xl">
                     <div className="flex items-center space-x-4 mb-4">
-                      <div className={`w-16 h-16 rounded-xl bg-card border border-card-border flex items-center justify-center ${phase.color}`}>
+                      <div className={`w-16 h-16 rounded-xl bg-card border border-card-border flex items-center justify-center ${step.color}`}>
                         <IconComponent className="w-8 h-8" />
                       </div>
                       <div>
                         <Badge variant="outline" className="mb-2 font-display text-xs">
-                          {phase.phase}
+                          {step.phase}
                         </Badge>
                         <h3 className="text-2xl font-bold text-foreground">
-                          {phase.title}
+                          {step.title}
                         </h3>
                       </div>
                     </div>
                     
                     <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-                      {phase.description}
+                      {step.description}
                     </p>
 
                     <div className="grid grid-cols-3 gap-4">
-                      {phase.metrics.map((metric, metricIndex) => (
+                      {step.highlights.map((highlight, highlightIndex) => (
                         <div 
-                          key={metricIndex}
+                          key={highlightIndex}
                           className="bg-background border border-border rounded-lg p-4 text-center"
                         >
                           <div className="text-sm font-display font-medium text-foreground">
-                            {metric}
+                            {highlight}
                           </div>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  {/* Status Card */}
+                  {/* Success Metrics Card */}
                   <div className="bg-card border border-card-border rounded-xl p-6 min-w-[280px]">
                     <div className="flex items-center justify-between mb-4">
                       <Badge 
                         variant="secondary" 
-                        className={`font-display text-xs uppercase tracking-wider ${phase.color}`}
+                        className={`font-display text-xs uppercase tracking-wider ${step.color}`}
                       >
-                        {phase.status}
+                        {step.status}
                       </Badge>
                       <div className="w-2 h-2 bg-chart-2 rounded-full animate-pulse"></div>
                     </div>
                     
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-sm text-muted-foreground">Efficiency</span>
-                        <span className="text-sm font-display font-medium text-foreground">
-                          {index === 0 ? '98.7%' : index === 1 ? '99.2%' : '97.8%'}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm text-muted-foreground">Load Time</span>
-                        <span className="text-sm font-display font-medium text-foreground">
-                          {index === 0 ? '127ms' : index === 1 ? '89ms' : '234ms'}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between">
                         <span className="text-sm text-muted-foreground">Success Rate</span>
+                        <span className="text-sm font-display font-medium text-foreground">
+                          {index === 0 ? '100%' : index === 1 ? '95%' : index === 2 ? '98%' : '99%'}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-muted-foreground">Avg. Time</span>
+                        <span className="text-sm font-display font-medium text-foreground">
+                          {index === 0 ? '15 mins' : index === 1 ? '30 mins' : index === 2 ? 'Event day' : '1 week'}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-muted-foreground">Satisfaction</span>
                         <span className="text-sm font-display font-medium text-chart-2">
-                          {index === 0 ? '100%' : index === 1 ? '99.9%' : '99.7%'}
+                          {index === 0 ? '4.9/5' : index === 1 ? '4.8/5' : index === 2 ? '4.9/5' : '5.0/5'}
                         </span>
                       </div>
                     </div>
@@ -142,38 +152,38 @@ export default function HowItWorks() {
           })}
         </div>
 
-        {/* Performance Summary */}
+        {/* Success Story Summary */}
         <div className="mt-20 bg-gradient-to-r from-primary/5 via-accent/5 to-chart-3/5 rounded-2xl p-8 lg:p-12">
           <div className="text-center mb-8">
             <h3 className="text-2xl font-bold text-foreground mb-4">
-              Performance Optimization Results
+              Creating Magical Moments Together
             </h3>
             <p className="text-muted-foreground">
-              Real metrics from our automation pipeline across 50,000+ events
+              Join thousands of couples and event planners who've created unforgettable celebrations
             </p>
           </div>
           
           <div className="grid md:grid-cols-3 gap-8 text-center">
-            <div className="space-y-2">
+            <div className="space-y-2" data-testid="metric-planning-success">
               <div className="flex items-center justify-center space-x-2">
-                <TrendingUp className="w-5 h-5 text-chart-2" />
-                <span className="text-3xl font-bold font-display text-foreground">+234%</span>
+                <Heart className="w-5 h-5 text-chart-2" />
+                <span className="text-3xl font-bold font-display text-foreground">98%</span>
               </div>
-              <div className="text-sm text-muted-foreground">Efficiency Improvement</div>
+              <div className="text-sm text-muted-foreground">Planning Success Rate</div>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-2" data-testid="metric-stress-reduction">
               <div className="flex items-center justify-center space-x-2">
-                <Clock className="w-5 h-5 text-primary" />
-                <span className="text-3xl font-bold font-display text-foreground">-87%</span>
+                <Users className="w-5 h-5 text-primary" />
+                <span className="text-3xl font-bold font-display text-foreground">75%</span>
               </div>
-              <div className="text-sm text-muted-foreground">Setup Time Reduction</div>
+              <div className="text-sm text-muted-foreground">Less Planning Stress</div>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-2" data-testid="metric-memory-preservation">
               <div className="flex items-center justify-center space-x-2">
-                <Target className="w-5 h-5 text-accent" />
-                <span className="text-3xl font-bold font-display text-foreground">99.98%</span>
+                <Gift className="w-5 h-5 text-accent" />
+                <span className="text-3xl font-bold font-display text-foreground">5x</span>
               </div>
-              <div className="text-sm text-muted-foreground">Accuracy Rate</div>
+              <div className="text-sm text-muted-foreground">More Memories Preserved</div>
             </div>
           </div>
 
@@ -181,10 +191,10 @@ export default function HowItWorks() {
             <Button 
               size="lg" 
               className="text-base px-8 py-3 h-auto font-medium group"
-              data-testid="button-start-automating-now"
-              onClick={() => console.log('Start Automating Now clicked')}
+              data-testid="button-start-planning"
+              onClick={() => console.log('Start Planning Your Event clicked')}
             >
-              Start Automating Now
+              Start Planning Your Event
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
           </div>
