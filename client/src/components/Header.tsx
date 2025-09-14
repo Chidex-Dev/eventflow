@@ -117,6 +117,25 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
   const handleTestimonialsClick = handleSectionClick('testimonials');
   const handleFAQClick = handleSectionClick('faq');
 
+  const handleHomeClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    
+    // Navigate to homepage if we're not already there
+    if (location !== '/') {
+      setLocation('/');
+      // Wait for navigation to complete, then scroll to top
+      setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 100);
+    } else {
+      // We're already on homepage, just scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    // Close mobile menu if open
+    setIsMobileMenuOpen(false);
+  };
+
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -137,7 +156,16 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             {navigation.map((item) => (
-              item.name === 'How It Works' ? (
+              item.name === 'Home' ? (
+                <button
+                  key={item.name}
+                  onClick={handleHomeClick}
+                  data-testid={`link-${item.name.toLowerCase().replace(' ', '-')}`}
+                  className="text-sm font-medium transition-colors hover:text-primary text-muted-foreground"
+                >
+                  {item.name}
+                </button>
+              ) : item.name === 'How It Works' ? (
                 <button
                   key={item.name}
                   onClick={handleHowItWorksClick}
@@ -238,7 +266,16 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
           <div className="md:hidden border-t bg-background">
             <div className="px-2 pt-2 pb-3 space-y-1">
               {navigation.map((item) => (
-                item.name === 'How It Works' ? (
+                item.name === 'Home' ? (
+                  <button
+                    key={item.name}
+                    onClick={handleHomeClick}
+                    data-testid={`mobile-link-${item.name.toLowerCase().replace(' ', '-')}`}
+                    className="block w-full text-left px-3 py-2 text-base font-medium rounded-md transition-colors text-muted-foreground hover:text-primary hover:bg-muted"
+                  >
+                    {item.name}
+                  </button>
+                ) : item.name === 'How It Works' ? (
                   <button
                     key={item.name}
                     onClick={handleHowItWorksClick}
