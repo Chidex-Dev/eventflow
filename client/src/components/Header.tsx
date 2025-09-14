@@ -12,39 +12,72 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [location, setLocation] = useLocation();
   const [isHowItWorksActive, setIsHowItWorksActive] = useState(false);
+  const [isTestimonialsActive, setIsTestimonialsActive] = useState(false);
+  const [isFAQActive, setIsFAQActive] = useState(false);
 
   const navigation = [
     { name: 'Home', href: '/' },
     { name: 'How It Works', href: '/#how-it-works' },
-    { name: 'Templates', href: '/templates' },
-    { name: 'Gallery', href: '/gallery' },
+    { name: 'Testimonials', href: '/#testimonials' },
+    { name: 'FAQ', href: '/#faq' },
     { name: 'Pricing', href: '/pricing' }
   ];
 
-  // Check if How It Works section is in view
+  // Check if sections are in view
   useEffect(() => {
-    const checkHowItWorksSection = () => {
-      const element = document.getElementById('how-it-works');
-      if (element && location === '/') {
-        const rect = element.getBoundingClientRect();
-        const headerHeight = 64; // Header height
-        const sectionHeight = rect.height;
-        const visibleHeight = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, headerHeight);
-        const visibilityPercentage = visibleHeight / sectionHeight;
-        
-        // Consider section active if at least 30% is visible
-        setIsHowItWorksActive(visibilityPercentage > 0.3);
+    const checkSectionsInView = () => {
+      if (location === '/') {
+        // Check How It Works section
+        const howItWorksElement = document.getElementById('how-it-works');
+        if (howItWorksElement) {
+          const rect = howItWorksElement.getBoundingClientRect();
+          const headerHeight = 64;
+          const sectionHeight = rect.height;
+          const visibleHeight = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, headerHeight);
+          const visibilityPercentage = visibleHeight / sectionHeight;
+          setIsHowItWorksActive(visibilityPercentage > 0.3);
+        } else {
+          setIsHowItWorksActive(false);
+        }
+
+        // Check Testimonials section
+        const testimonialsElement = document.getElementById('testimonials');
+        if (testimonialsElement) {
+          const rect = testimonialsElement.getBoundingClientRect();
+          const headerHeight = 64;
+          const sectionHeight = rect.height;
+          const visibleHeight = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, headerHeight);
+          const visibilityPercentage = visibleHeight / sectionHeight;
+          setIsTestimonialsActive(visibilityPercentage > 0.3);
+        } else {
+          setIsTestimonialsActive(false);
+        }
+
+        // Check FAQ section
+        const faqElement = document.getElementById('faq');
+        if (faqElement) {
+          const rect = faqElement.getBoundingClientRect();
+          const headerHeight = 64;
+          const sectionHeight = rect.height;
+          const visibleHeight = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, headerHeight);
+          const visibilityPercentage = visibleHeight / sectionHeight;
+          setIsFAQActive(visibilityPercentage > 0.3);
+        } else {
+          setIsFAQActive(false);
+        }
       } else {
         setIsHowItWorksActive(false);
+        setIsTestimonialsActive(false);
+        setIsFAQActive(false);
       }
     };
 
     // Check on scroll and resize
-    const handleScroll = () => checkHowItWorksSection();
-    const handleResize = () => checkHowItWorksSection();
+    const handleScroll = () => checkSectionsInView();
+    const handleResize = () => checkSectionsInView();
     
     // Initial check
-    checkHowItWorksSection();
+    checkSectionsInView();
     
     window.addEventListener('scroll', handleScroll);
     window.addEventListener('resize', handleResize);
@@ -55,7 +88,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
     };
   }, [location]);
 
-  const handleHowItWorksClick = (e: React.MouseEvent) => {
+  const handleSectionClick = (sectionId: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     
     // If we're not on the homepage, navigate there first
@@ -63,14 +96,14 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
       setLocation('/');
       // Wait for navigation to complete, then scroll
       setTimeout(() => {
-        const element = document.getElementById('how-it-works');
+        const element = document.getElementById(sectionId);
         if (element) {
           element.scrollIntoView({ behavior: 'smooth' });
         }
       }, 100);
     } else {
       // We're already on homepage, just scroll
-      const element = document.getElementById('how-it-works');
+      const element = document.getElementById(sectionId);
       if (element) {
         element.scrollIntoView({ behavior: 'smooth' });
       }
@@ -79,6 +112,10 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
     // Close mobile menu if open
     setIsMobileMenuOpen(false);
   };
+
+  const handleHowItWorksClick = handleSectionClick('how-it-works');
+  const handleTestimonialsClick = handleSectionClick('testimonials');
+  const handleFAQClick = handleSectionClick('faq');
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
@@ -107,6 +144,28 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
                   data-testid={`link-${item.name.toLowerCase().replace(' ', '-')}`}
                   className={`text-sm font-medium transition-colors hover:text-primary ${
                     isHowItWorksActive ? 'text-primary' : 'text-muted-foreground'
+                  }`}
+                >
+                  {item.name}
+                </button>
+              ) : item.name === 'Testimonials' ? (
+                <button
+                  key={item.name}
+                  onClick={handleTestimonialsClick}
+                  data-testid={`link-${item.name.toLowerCase().replace(' ', '-')}`}
+                  className={`text-sm font-medium transition-colors hover:text-primary ${
+                    isTestimonialsActive ? 'text-primary' : 'text-muted-foreground'
+                  }`}
+                >
+                  {item.name}
+                </button>
+              ) : item.name === 'FAQ' ? (
+                <button
+                  key={item.name}
+                  onClick={handleFAQClick}
+                  data-testid={`link-${item.name.toLowerCase().replace(' ', '-')}`}
+                  className={`text-sm font-medium transition-colors hover:text-primary ${
+                    isFAQActive ? 'text-primary' : 'text-muted-foreground'
                   }`}
                 >
                   {item.name}
@@ -186,6 +245,32 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
                     data-testid={`mobile-link-${item.name.toLowerCase().replace(' ', '-')}`}
                     className={`block w-full text-left px-3 py-2 text-base font-medium rounded-md transition-colors ${
                       isHowItWorksActive 
+                        ? 'text-primary bg-primary/10' 
+                        : 'text-muted-foreground hover:text-primary hover:bg-muted'
+                    }`}
+                  >
+                    {item.name}
+                  </button>
+                ) : item.name === 'Testimonials' ? (
+                  <button
+                    key={item.name}
+                    onClick={handleTestimonialsClick}
+                    data-testid={`mobile-link-${item.name.toLowerCase().replace(' ', '-')}`}
+                    className={`block w-full text-left px-3 py-2 text-base font-medium rounded-md transition-colors ${
+                      isTestimonialsActive 
+                        ? 'text-primary bg-primary/10' 
+                        : 'text-muted-foreground hover:text-primary hover:bg-muted'
+                    }`}
+                  >
+                    {item.name}
+                  </button>
+                ) : item.name === 'FAQ' ? (
+                  <button
+                    key={item.name}
+                    onClick={handleFAQClick}
+                    data-testid={`mobile-link-${item.name.toLowerCase().replace(' ', '-')}`}
+                    className={`block w-full text-left px-3 py-2 text-base font-medium rounded-md transition-colors ${
+                      isFAQActive 
                         ? 'text-primary bg-primary/10' 
                         : 'text-muted-foreground hover:text-primary hover:bg-muted'
                     }`}

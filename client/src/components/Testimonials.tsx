@@ -31,7 +31,7 @@ export default function Testimonials() {
   ];
 
   return (
-    <section className="py-20 bg-muted/20">
+    <section id="testimonials" className="py-20 bg-muted/20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
