@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { insertUserSchema, type InsertUser } from "@shared/schema";
 import { useAuth } from "@/hooks/use-auth";
 import { Redirect, useLocation } from "wouter";
-import { Heart, Users, Camera, Calendar } from "lucide-react";
+import { Sparkles, Users, Camera, Calendar, Gift } from "lucide-react";
 
 const loginSchema = insertUserSchema.pick({ username: true, password: true });
 type LoginData = typeof loginSchema._output;
@@ -67,8 +67,15 @@ export default function AuthPage() {
         <div className="w-full max-w-md space-y-6">
           {/* Logo and Header */}
           <div className="text-center space-y-2">
-            <div className="flex items-center justify-center space-x-2 mb-4">
-              <Heart className="w-8 h-8 text-primary" />
+            <div className="flex items-center justify-center space-x-3 mb-4">
+              <div className="relative flex items-center">
+                <div className="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center">
+                  <Sparkles className="w-5 h-5 text-primary-foreground" />
+                </div>
+                <div className="absolute -top-1 -right-1 w-3 h-3">
+                  <Camera className="w-3 h-3 text-chart-2" />
+                </div>
+              </div>
               <span className="text-2xl font-bold text-foreground">EventFlow</span>
             </div>
             <h1 className="text-2xl font-bold text-foreground">
@@ -241,7 +248,7 @@ export default function AuthPage() {
               <div className="text-xs text-muted-foreground">Perfect scheduling</div>
             </div>
             <div className="text-center p-4 rounded-xl bg-background/40 backdrop-blur-sm border border-border">
-              <Heart className="w-8 h-8 text-chart-2 mx-auto mb-2" />
+              <Gift className="w-8 h-8 text-chart-2 mx-auto mb-2" />
               <div className="text-sm font-medium text-foreground">Memories</div>
               <div className="text-xs text-muted-foreground">Lasting celebrations</div>
             </div>
