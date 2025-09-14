@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import Stripe from "stripe";
 import { z } from "zod";
 import { storage } from "./storage";
+import { setupAuth } from "./auth";
 
 // Initialize Stripe lazily to avoid startup crashes in demo mode
 let stripe: Stripe | null = null;
@@ -65,6 +66,9 @@ const createPaymentIntentSchema = z.object({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Setup authentication routes: /api/register, /api/login, /api/logout, /api/user
+  setupAuth(app);
+
   // Stripe payment routes for EventFlow pricing plans
   
   // Create subscription for paid plans (Dream Event, Grand Celebration)

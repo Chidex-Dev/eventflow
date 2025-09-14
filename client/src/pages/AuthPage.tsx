@@ -1,0 +1,250 @@
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { insertUserSchema, type InsertUser } from "@shared/schema";
+import { useAuth } from "@/hooks/use-auth";
+import { Redirect } from "wouter";
+import { Heart, Users, Camera, Calendar } from "lucide-react";
+
+const loginSchema = insertUserSchema.pick({ username: true, password: true });
+type LoginData = typeof loginSchema._output;
+
+export default function AuthPage() {
+  const { user, loginMutation, registerMutation } = useAuth();
+  const [activeTab, setActiveTab] = useState("login");
+
+  // Redirect if already logged in
+  if (user) {
+    return <Redirect to="/" />;
+  }
+
+  const loginForm = useForm<LoginData>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: {
+      username: "",
+      password: "",
+    },
+  });
+
+  const registerForm = useForm<InsertUser>({
+    resolver: zodResolver(insertUserSchema),
+    defaultValues: {
+      username: "",
+      password: "",
+    },
+  });
+
+  const onLogin = (data: LoginData) => {
+    loginMutation.mutate(data);
+  };
+
+  const onRegister = (data: InsertUser) => {
+    registerMutation.mutate(data);
+  };
+
+  return (
+    <div className="min-h-screen flex">
+      {/* Left Column - Forms */}
+      <div className="flex-1 flex items-center justify-center p-8">
+        <div className="w-full max-w-md space-y-6">
+          {/* Logo and Header */}
+          <div className="text-center space-y-2">
+            <div className="flex items-center justify-center space-x-2 mb-4">
+              <Heart className="w-8 h-8 text-primary" />
+              <span className="text-2xl font-bold text-foreground">EventFlow</span>
+            </div>
+            <h1 className="text-2xl font-bold text-foreground">
+              {activeTab === "login" ? "Welcome back" : "Create your account"}
+            </h1>
+            <p className="text-muted-foreground">
+              {activeTab === "login" 
+                ? "Sign in to your EventFlow account to continue planning amazing events."
+                : "Join EventFlow to start creating unforgettable celebrations."}
+            </p>
+          </div>
+
+          {/* Auth Forms */}
+          <Tabs value={activeTab} onValueChange={setActiveTab}>
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="login" data-testid="tab-login">Sign In</TabsTrigger>
+              <TabsTrigger value="register" data-testid="tab-register">Sign Up</TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="login">
+              <Card>
+                <CardHeader className="space-y-1">
+                  <CardTitle>Sign in</CardTitle>
+                  <CardDescription>
+                    Enter your credentials to access your account
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <Form {...loginForm}>
+                    <form onSubmit={loginForm.handleSubmit(onLogin)} className="space-y-4">
+                      <FormField
+                        control={loginForm.control}
+                        name="username"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Username</FormLabel>
+                            <FormControl>
+                              <Input 
+                                placeholder="Enter your username" 
+                                data-testid="input-login-username"
+                                {...field} 
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={loginForm.control}
+                        name="password"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Password</FormLabel>
+                            <FormControl>
+                              <Input 
+                                type="password" 
+                                placeholder="Enter your password"
+                                data-testid="input-login-password"
+                                {...field} 
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <Button 
+                        type="submit" 
+                        className="w-full" 
+                        disabled={loginMutation.isPending}
+                        data-testid="button-login-submit"
+                      >
+                        {loginMutation.isPending ? "Signing in..." : "Sign In"}
+                      </Button>
+                    </form>
+                  </Form>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="register">
+              <Card>
+                <CardHeader className="space-y-1">
+                  <CardTitle>Create account</CardTitle>
+                  <CardDescription>
+                    Enter your details to create a new account
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <Form {...registerForm}>
+                    <form onSubmit={registerForm.handleSubmit(onRegister)} className="space-y-4">
+                      <FormField
+                        control={registerForm.control}
+                        name="username"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Username</FormLabel>
+                            <FormControl>
+                              <Input 
+                                placeholder="Choose a username" 
+                                data-testid="input-register-username"
+                                {...field} 
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={registerForm.control}
+                        name="password"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Password</FormLabel>
+                            <FormControl>
+                              <Input 
+                                type="password" 
+                                placeholder="Create a strong password"
+                                data-testid="input-register-password"
+                                {...field} 
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <Button 
+                        type="submit" 
+                        className="w-full" 
+                        disabled={registerMutation.isPending}
+                        data-testid="button-register-submit"
+                      >
+                        {registerMutation.isPending ? "Creating account..." : "Create Account"}
+                      </Button>
+                    </form>
+                  </Form>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+        </div>
+      </div>
+
+      {/* Right Column - Hero Section */}
+      <div className="flex-1 bg-gradient-to-br from-primary/10 via-accent/5 to-chart-3/10 flex items-center justify-center p-8">
+        <div className="max-w-md text-center space-y-8">
+          <div className="space-y-4">
+            <h2 className="text-3xl font-bold text-foreground">
+              Plan Events That Create Lasting Memories
+            </h2>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              From intimate gatherings to grand celebrations, EventFlow provides everything you need to create unforgettable moments.
+            </p>
+          </div>
+
+          {/* Feature Highlights */}
+          <div className="grid grid-cols-2 gap-4">
+            <div className="text-center p-4 rounded-xl bg-background/40 backdrop-blur-sm border border-border">
+              <Users className="w-8 h-8 text-primary mx-auto mb-2" />
+              <div className="text-sm font-medium text-foreground">Guest Management</div>
+              <div className="text-xs text-muted-foreground">Easy RSVP tracking</div>
+            </div>
+            <div className="text-center p-4 rounded-xl bg-background/40 backdrop-blur-sm border border-border">
+              <Camera className="w-8 h-8 text-accent mx-auto mb-2" />
+              <div className="text-sm font-medium text-foreground">Photo Sharing</div>
+              <div className="text-xs text-muted-foreground">Live memory capture</div>
+            </div>
+            <div className="text-center p-4 rounded-xl bg-background/40 backdrop-blur-sm border border-border">
+              <Calendar className="w-8 h-8 text-chart-3 mx-auto mb-2" />
+              <div className="text-sm font-medium text-foreground">Timeline</div>
+              <div className="text-xs text-muted-foreground">Perfect scheduling</div>
+            </div>
+            <div className="text-center p-4 rounded-xl bg-background/40 backdrop-blur-sm border border-border">
+              <Heart className="w-8 h-8 text-chart-2 mx-auto mb-2" />
+              <div className="text-sm font-medium text-foreground">Memories</div>
+              <div className="text-xs text-muted-foreground">Lasting celebrations</div>
+            </div>
+          </div>
+
+          {/* Success Metric */}
+          <div className="text-center">
+            <Badge variant="secondary" className="mb-2">
+              Trusted by Event Planners
+            </Badge>
+            <div className="text-2xl font-bold text-foreground">25,000+ Events Planned</div>
+            <div className="text-sm text-muted-foreground">Join the celebration community</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
