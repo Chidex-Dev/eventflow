@@ -73,11 +73,6 @@ export default function HowItWorks() {
             const IconComponent = step.icon;
             return (
               <div key={index} className="relative" data-testid={`journey-step-${index + 1}`}>
-                {/* Connector Line */}
-                {index < plannerJourney.length - 1 && (
-                  <div className="absolute left-8 top-16 w-0.5 h-32 bg-gradient-to-b from-primary/50 to-transparent" />
-                )}
-
                 <div className={`flex flex-col lg:flex-row items-start lg:items-center space-y-6 lg:space-y-0 lg:space-x-12 ${index % 2 === 1 ? 'lg:flex-row-reverse lg:space-x-reverse' : ''}`}>
                   {/* Step Info */}
                   <div className="flex-1 max-w-2xl">
