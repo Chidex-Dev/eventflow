@@ -12,7 +12,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Redirect, useLocation } from "wouter";
 import { Sparkles, Users, Camera, Calendar, Gift } from "lucide-react";
 
-const loginSchema = insertUserSchema.pick({ username: true, password: true });
+const loginSchema = insertUserSchema.pick({ email: true, password: true });
 type LoginData = typeof loginSchema._output;
 
 export default function AuthPage() {
@@ -39,7 +39,7 @@ export default function AuthPage() {
   const loginForm = useForm<LoginData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      username: "",
+      email: "",
       password: "",
     },
   });
@@ -47,7 +47,7 @@ export default function AuthPage() {
   const registerForm = useForm<InsertUser>({
     resolver: zodResolver(insertUserSchema),
     defaultValues: {
-      username: "",
+      email: "",
       password: "",
     },
   });
@@ -108,14 +108,15 @@ export default function AuthPage() {
                     <form onSubmit={loginForm.handleSubmit(onLogin)} className="space-y-4">
                       <FormField
                         control={loginForm.control}
-                        name="username"
+                        name="email"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Username</FormLabel>
+                            <FormLabel>Email</FormLabel>
                             <FormControl>
                               <Input 
-                                placeholder="Enter your username" 
-                                data-testid="input-login-username"
+                                type="email"
+                                placeholder="Enter your email" 
+                                data-testid="input-login-email"
                                 {...field} 
                               />
                             </FormControl>
@@ -168,14 +169,15 @@ export default function AuthPage() {
                     <form onSubmit={registerForm.handleSubmit(onRegister)} className="space-y-4">
                       <FormField
                         control={registerForm.control}
-                        name="username"
+                        name="email"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Username</FormLabel>
+                            <FormLabel>Email</FormLabel>
                             <FormControl>
                               <Input 
-                                placeholder="Choose a username" 
-                                data-testid="input-register-username"
+                                type="email"
+                                placeholder="Enter your email" 
+                                data-testid="input-register-email"
                                 {...field} 
                               />
                             </FormControl>

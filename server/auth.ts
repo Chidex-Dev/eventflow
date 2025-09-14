@@ -47,9 +47,12 @@ export function setupAuth(app: Express) {
   app.use(passport.session());
 
   passport.use(
-    new LocalStrategy(async (username, password, done) => {
+    new LocalStrategy({
+      usernameField: 'email',
+      passwordField: 'password'
+    }, async (email, password, done) => {
       try {
-        const user = await storage.getUserByUsername(username);
+        const user = await storage.getUserByEmail(email);
         if (!user || !(await comparePasswords(password, user.password))) {
           return done(null, false);
         } else {
@@ -82,21 +85,21 @@ export function setupAuth(app: Express) {
         });
       }
 
-      const { username, password } = validationResult.data;
+      const { email, password } = validationResult.data;
 
-      const existingUser = await storage.getUserByUsername(username);
+      const existingUser = await storage.getUserByEmail(email);
       if (existingUser) {
-        return res.status(400).json({ error: "Username already exists" });
+        return res.status(400).json({ error: "Email already exists" });
       }
 
       const user = await storage.createUser({
-        username,
+        email,
         password: await hashPassword(password),
       });
 
       req.login(user, (err) => {
         if (err) return next(err);
-        res.status(201).json({ id: user.id, username: user.username });
+        res.status(201).json({ id: user.id, email: user.email });
       });
     } catch (error) {
       console.error('Registration error:', error);
@@ -110,14 +113,14 @@ export function setupAuth(app: Express) {
         return res.status(500).json({ error: "Authentication failed" });
       }
       if (!user) {
-        return res.status(401).json({ error: "Invalid username or password" });
+        return res.status(401).json({ error: "Invalid email or password" });
       }
       
       req.login(user, (err) => {
         if (err) {
           return res.status(500).json({ error: "Login failed" });
         }
-        res.status(200).json({ id: user.id, username: user.username });
+        res.status(200).json({ id: user.id, email: user.email });
       });
     })(req, res, next);
   });
@@ -132,6 +135,6 @@ export function setupAuth(app: Express) {
   app.get("/api/user", (req, res) => {
     if (!req.isAuthenticated()) return res.sendStatus(401);
     const user = req.user!;
-    res.json({ id: user.id, username: user.username });
+    res.json({ id: user.id, email: user.email });
   });
 }
