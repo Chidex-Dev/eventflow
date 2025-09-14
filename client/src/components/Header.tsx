@@ -10,7 +10,7 @@ interface HeaderProps {
 
 export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
 
   const navigation = [
     { name: 'How It Works', href: '/#how-it-works' },
@@ -18,6 +18,31 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
     { name: 'Gallery', href: '/gallery' },
     { name: 'Pricing', href: '/pricing' }
   ];
+
+  const handleHowItWorksClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    
+    // If we're not on the homepage, navigate there first
+    if (location !== '/') {
+      setLocation('/');
+      // Wait for navigation to complete, then scroll
+      setTimeout(() => {
+        const element = document.getElementById('how-it-works');
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    } else {
+      // We're already on homepage, just scroll
+      const element = document.getElementById('how-it-works');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+    
+    // Close mobile menu if open
+    setIsMobileMenuOpen(false);
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
@@ -39,17 +64,30 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             {navigation.map((item) => (
-              <Link 
-                key={item.name} 
-                href={item.href}
-                data-testid={`link-${item.name.toLowerCase().replace(' ', '-')}`}
-              >
-                <span className={`text-sm font-medium transition-colors hover:text-primary ${
-                  location === item.href ? 'text-primary' : 'text-muted-foreground'
-                }`}>
+              item.name === 'How It Works' ? (
+                <button
+                  key={item.name}
+                  onClick={handleHowItWorksClick}
+                  data-testid={`link-${item.name.toLowerCase().replace(' ', '-')}`}
+                  className={`text-sm font-medium transition-colors hover:text-primary ${
+                    location === '/' ? 'text-primary' : 'text-muted-foreground'
+                  }`}
+                >
                   {item.name}
-                </span>
-              </Link>
+                </button>
+              ) : (
+                <Link 
+                  key={item.name} 
+                  href={item.href}
+                  data-testid={`link-${item.name.toLowerCase().replace(' ', '-')}`}
+                >
+                  <span className={`text-sm font-medium transition-colors hover:text-primary ${
+                    location === item.href ? 'text-primary' : 'text-muted-foreground'
+                  }`}>
+                    {item.name}
+                  </span>
+                </Link>
+              )
             ))}
           </nav>
 
@@ -105,19 +143,34 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
           <div className="md:hidden border-t bg-background">
             <div className="px-2 pt-2 pb-3 space-y-1">
               {navigation.map((item) => (
-                <Link 
-                  key={item.name} 
-                  href={item.href}
-                  data-testid={`mobile-link-${item.name.toLowerCase().replace(' ', '-')}`}
-                >
-                  <div className={`block px-3 py-2 text-base font-medium rounded-md transition-colors ${
-                    location === item.href 
-                      ? 'text-primary bg-primary/10' 
-                      : 'text-muted-foreground hover:text-primary hover:bg-muted'
-                  }`}>
+                item.name === 'How It Works' ? (
+                  <button
+                    key={item.name}
+                    onClick={handleHowItWorksClick}
+                    data-testid={`mobile-link-${item.name.toLowerCase().replace(' ', '-')}`}
+                    className={`block w-full text-left px-3 py-2 text-base font-medium rounded-md transition-colors ${
+                      location === '/' 
+                        ? 'text-primary bg-primary/10' 
+                        : 'text-muted-foreground hover:text-primary hover:bg-muted'
+                    }`}
+                  >
                     {item.name}
-                  </div>
-                </Link>
+                  </button>
+                ) : (
+                  <Link 
+                    key={item.name} 
+                    href={item.href}
+                    data-testid={`mobile-link-${item.name.toLowerCase().replace(' ', '-')}`}
+                  >
+                    <div className={`block px-3 py-2 text-base font-medium rounded-md transition-colors ${
+                      location === item.href 
+                        ? 'text-primary bg-primary/10' 
+                        : 'text-muted-foreground hover:text-primary hover:bg-muted'
+                    }`}>
+                      {item.name}
+                    </div>
+                  </Link>
+                )
               ))}
               <div className="pt-4 space-y-2">
                 <Button
