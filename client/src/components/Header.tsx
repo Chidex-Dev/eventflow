@@ -233,7 +233,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
               size="sm"
               data-testid="button-signin"
               className="hidden sm:inline-flex font-medium"
-              onClick={() => console.log('Sign in clicked')}
+              onClick={() => setLocation('/auth?tab=login')}
             >
               Login
             </Button>
@@ -242,7 +242,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
             <Button
               size="sm"
               data-testid="button-create-event"
-              onClick={() => console.log('Create your event clicked')}
+              onClick={() => setLocation('/auth?tab=register')}
               className="hidden sm:inline-flex font-medium"
             >
               Create Your Event
@@ -335,14 +335,20 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
                   variant="ghost"
                   className="w-full justify-start"
                   data-testid="mobile-button-signin"
-                  onClick={() => console.log('Sign in clicked')}
+                  onClick={() => {
+                    setLocation('/auth?tab=login');
+                    setIsMobileMenuOpen(false);
+                  }}
                 >
                   Login
                 </Button>
                 <Button
                   className="w-full"
                   data-testid="mobile-button-create-event"
-                  onClick={() => console.log('Create your event clicked')}
+                  onClick={() => {
+                    setLocation('/auth?tab=register');
+                    setIsMobileMenuOpen(false);
+                  }}
                 >
                   Create Your Event
                 </Button>

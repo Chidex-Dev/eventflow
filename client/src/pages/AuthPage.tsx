@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { insertUserSchema, type InsertUser } from "@shared/schema";
 import { useAuth } from "@/hooks/use-auth";
-import { Redirect } from "wouter";
+import { Redirect, useLocation } from "wouter";
 import { Heart, Users, Camera, Calendar } from "lucide-react";
 
 const loginSchema = insertUserSchema.pick({ username: true, password: true });
@@ -17,7 +17,19 @@ type LoginData = typeof loginSchema._output;
 
 export default function AuthPage() {
   const { user, loginMutation, registerMutation } = useAuth();
+  const [location] = useLocation();
   const [activeTab, setActiveTab] = useState("login");
+
+  // Set initial tab based on URL parameter
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const tabParam = urlParams.get('tab');
+    if (tabParam === 'register') {
+      setActiveTab('register');
+    } else {
+      setActiveTab('login');
+    }
+  }, [location]);
 
   // Redirect if already logged in
   if (user) {
