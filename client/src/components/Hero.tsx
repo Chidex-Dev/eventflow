@@ -1,150 +1,118 @@
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { 
-  Activity, 
-  BarChart3, 
-  Clock, 
-  Zap,
+  Heart, 
+  Users, 
+  Camera, 
+  Calendar,
   ArrowRight,
-  CheckCircle2
+  CheckCircle2,
+  Star
 } from 'lucide-react';
-import dashboardImage from '@assets/generated_images/Event_dashboard_mockup_1fbf728f.png';
+import heroImage from '@assets/generated_images/Wedding_celebration_hero_image_981870bd.png';
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-background">
-      {/* Geometric Background Pattern */}
+    <section className="relative overflow-hidden">
+      {/* Hero Background Image with Dark Wash */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute top-20 left-10 w-32 h-32 bg-primary/5 transform rotate-45"></div>
-        <div className="absolute top-40 right-20 w-24 h-24 bg-accent/5 rounded-full"></div>
-        <div className="absolute bottom-32 left-1/4 w-16 h-16 bg-chart-2/5 transform rotate-12"></div>
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5" />
+        <img 
+          src={heroImage} 
+          alt="Beautiful wedding celebration with happy guests"
+          className="w-full h-full object-cover"
+        />
+        {/* Dark wash overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-black/30" />
       </div>
 
       <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-16 items-center min-h-[600px] py-20">
-          {/* Left Content */}
-          <div className="space-y-8">
+        <div className="flex items-center min-h-[700px] py-20">
+          {/* Centered Content */}
+          <div className="max-w-4xl space-y-8">
             {/* Status Badge */}
-            <Badge variant="secondary" className="font-display text-xs uppercase tracking-wider">
-              <Activity className="w-3 h-3 mr-2" />
-              Live • Processing 2.4K events
+            <Badge variant="secondary" className="bg-background/20 backdrop-blur-sm border-background/30 text-white">
+              <Heart className="w-3 h-3 mr-2" />
+              Live • 15,000+ celebrations this month
             </Badge>
 
             {/* Headline */}
             <div className="space-y-6">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight">
-                Automate Your
-                <span className="block text-primary">Event Workflows</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-heading font-bold text-white leading-tight">
+                Plan unforgettable events,
+                <span className="block bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                  effortlessly.
+                </span>
               </h1>
               
-              <p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
-                Transform complex event management into streamlined automation. Real-time analytics, intelligent guest handling, and zero-friction collaboration.
+              <p className="text-xl text-white/90 max-w-2xl leading-relaxed">
+                From intimate gatherings to grand celebrations, EventFlow helps you create magical moments your guests will treasure forever. No stress, just joy.
               </p>
             </div>
 
-            {/* Key Features */}
-            <div className="grid grid-cols-2 gap-4 text-sm">
-              <div className="flex items-center space-x-2">
-                <CheckCircle2 className="w-4 h-4 text-chart-2" />
-                <span className="text-muted-foreground">Zero setup time</span>
+            {/* Key Benefits */}
+            <div className="grid sm:grid-cols-2 gap-4 text-base">
+              <div className="flex items-center space-x-3">
+                <CheckCircle2 className="w-5 h-5 text-chart-2" />
+                <span className="text-white/90">Guest list & RSVP management</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <CheckCircle2 className="w-4 h-4 text-chart-2" />
-                <span className="text-muted-foreground">Real-time sync</span>
+              <div className="flex items-center space-x-3">
+                <CheckCircle2 className="w-5 h-5 text-chart-2" />
+                <span className="text-white/90">Live photo sharing & collection</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <CheckCircle2 className="w-4 h-4 text-chart-2" />
-                <span className="text-muted-foreground">Smart automation</span>
+              <div className="flex items-center space-x-3">
+                <CheckCircle2 className="w-5 h-5 text-chart-2" />
+                <span className="text-white/90">Beautiful seating & floor plans</span>
               </div>
-              <div className="flex items-center space-x-2">
-                <CheckCircle2 className="w-4 h-4 text-chart-2" />
-                <span className="text-muted-foreground">Advanced analytics</span>
+              <div className="flex items-center space-x-3">
+                <CheckCircle2 className="w-5 h-5 text-chart-2" />
+                <span className="text-white/90">Timeline & vendor coordination</span>
               </div>
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col sm:flex-row gap-4">
               <Button 
                 size="lg" 
-                className="text-base px-8 py-3 h-auto font-medium group"
-                data-testid="button-start-automating"
-                onClick={() => console.log('Start automating clicked')}
+                className="text-lg px-8 py-4 h-auto font-semibold group bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg"
+                data-testid="button-create-event"
+                onClick={() => console.log('Create your event clicked')}
               >
-                Start Automating
-                <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                Create Your Event
+                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
               <Button 
                 variant="outline" 
                 size="lg" 
-                className="text-base px-8 py-3 h-auto font-medium"
-                data-testid="button-view-demo"
-                onClick={() => console.log('View demo clicked')}
+                className="text-lg px-8 py-4 h-auto font-semibold bg-background/20 backdrop-blur-sm border-background/30 text-white hover:bg-background/30"
+                data-testid="button-browse-templates"
+                onClick={() => console.log('Browse templates clicked')}
               >
-                View Demo
+                Browse Templates
               </Button>
             </div>
 
-            {/* Metrics */}
-            <div className="flex items-center space-x-8 text-sm font-display">
-              <div>
-                <div className="text-lg font-bold text-foreground">98.7%</div>
-                <div className="text-muted-foreground">Uptime</div>
-              </div>
-              <div>
-                <div className="text-lg font-bold text-foreground">&lt; 200ms</div>
-                <div className="text-muted-foreground">Response</div>
-              </div>
-              <div>
-                <div className="text-lg font-bold text-foreground">10K+</div>
-                <div className="text-muted-foreground">Events/mo</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Content - Dashboard Preview */}
-          <div className="relative lg:ml-8">
-            {/* Dashboard Container */}
-            <div className="relative bg-card border border-card-border rounded-xl overflow-hidden shadow-xl">
-              <img 
-                src={dashboardImage} 
-                alt="EventFlow dashboard interface"
-                className="w-full h-auto"
-              />
-              
-              {/* Live Data Overlays */}
-              <div className="absolute top-4 right-4 bg-background/90 backdrop-blur-sm rounded-lg px-3 py-2 border border-border">
-                <div className="flex items-center space-x-2">
-                  <div className="w-2 h-2 bg-chart-2 rounded-full animate-pulse"></div>
-                  <span className="text-xs font-display font-medium">Live</span>
+            {/* Success Statistics */}
+            <div className="flex items-center space-x-8 text-base">
+              <div className="flex items-center space-x-2">
+                <Star className="w-5 h-5 text-accent" />
+                <div>
+                  <div className="text-xl font-bold text-white">50,000+</div>
+                  <div className="text-white/80 text-sm">Successful Events</div>
                 </div>
               </div>
-              
-              <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm rounded-lg px-4 py-3 border border-border">
-                <div className="flex items-center space-x-4 text-sm">
-                  <div className="flex items-center space-x-2">
-                    <BarChart3 className="w-4 h-4 text-primary" />
-                    <span className="font-display font-medium" data-testid="text-dashboard-events">247</span>
-                    <span className="text-muted-foreground">Active Events</span>
-                  </div>
+              <div className="flex items-center space-x-2">
+                <Camera className="w-5 h-5 text-chart-5" />
+                <div>
+                  <div className="text-xl font-bold text-white">2.5M+</div>
+                  <div className="text-white/80 text-sm">Photos Collected</div>
                 </div>
               </div>
-            </div>
-
-            {/* Floating Metrics */}
-            <div className="absolute -top-4 -left-8 bg-primary text-primary-foreground rounded-lg px-4 py-2 shadow-lg">
               <div className="flex items-center space-x-2">
-                <Zap className="w-4 h-4" />
-                <span className="font-display font-semibold">+23%</span>
-                <span className="text-sm">Efficiency</span>
-              </div>
-            </div>
-
-            <div className="absolute -bottom-6 -right-6 bg-accent text-accent-foreground rounded-lg px-4 py-2 shadow-lg">
-              <div className="flex items-center space-x-2">
-                <Clock className="w-4 h-4" />
-                <span className="font-display font-semibold">47s</span>
-                <span className="text-sm">Avg Response</span>
+                <Users className="w-5 h-5 text-chart-2" />
+                <div>
+                  <div className="text-xl font-bold text-white">1M+</div>
+                  <div className="text-white/80 text-sm">Happy Guests</div>
+                </div>
               </div>
             </div>
           </div>
