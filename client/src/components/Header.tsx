@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Menu, X, Moon, Sun } from 'lucide-react';
+import { Menu, X, Moon, Sun, Sparkles, Camera } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 
 interface HeaderProps {
@@ -13,9 +13,9 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
   const [location] = useLocation();
 
   const navigation = [
-    { name: 'Platform', href: '/platform' },
-    { name: 'Automation', href: '/automation' },
-    { name: 'Analytics', href: '/analytics' },
+    { name: 'Features', href: '/features' },
+    { name: 'Templates', href: '/templates' },
+    { name: 'Gallery', href: '/gallery' },
     { name: 'Pricing', href: '/pricing' }
   ];
 
@@ -25,9 +25,13 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-3" data-testid="link-home">
-            <div className="relative">
-              <div className="w-7 h-7 bg-primary rotate-45 transform"></div>
-              <div className="absolute -top-1 -left-1 w-3 h-3 bg-accent rounded-full"></div>
+            <div className="relative flex items-center">
+              <div className="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center">
+                <Sparkles className="w-5 h-5 text-primary-foreground" />
+              </div>
+              <div className="absolute -top-1 -right-1 w-3 h-3">
+                <Camera className="w-3 h-3 text-chart-2" />
+              </div>
             </div>
             <span className="text-xl font-heading font-bold text-foreground tracking-tight">EventFlow</span>
           </Link>
@@ -77,10 +81,10 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
             <Button
               size="sm"
               data-testid="button-create-event"
-              onClick={() => console.log('Start automating clicked')}
-              className="hidden sm:inline-flex font-medium bg-primary hover:bg-primary/90"
+              onClick={() => console.log('Create your event clicked')}
+              className="hidden sm:inline-flex font-medium"
             >
-              Start Automating
+              Create Your Event
             </Button>
 
             {/* Mobile Menu Toggle */}
@@ -127,9 +131,9 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
                 <Button
                   className="w-full"
                   data-testid="mobile-button-create-event"
-                  onClick={() => console.log('Start automating clicked')}
+                  onClick={() => console.log('Create your event clicked')}
                 >
-                  Start Automating
+                  Create Your Event
                 </Button>
               </div>
             </div>
