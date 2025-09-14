@@ -118,7 +118,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
                   data-testid={`link-${item.name.toLowerCase().replace(' ', '-')}`}
                 >
                   <span className={`text-sm font-medium transition-colors hover:text-primary ${
-                    location === item.href ? 'text-primary' : 'text-muted-foreground'
+                    location === item.href && item.name !== 'Home' ? 'text-primary' : 'text-muted-foreground'
                   }`}>
                     {item.name}
                   </span>
@@ -199,7 +199,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
                     data-testid={`mobile-link-${item.name.toLowerCase().replace(' ', '-')}`}
                   >
                     <div className={`block px-3 py-2 text-base font-medium rounded-md transition-colors ${
-                      location === item.href 
+                      location === item.href && item.name !== 'Home' 
                         ? 'text-primary bg-primary/10' 
                         : 'text-muted-foreground hover:text-primary hover:bg-muted'
                     }`}>
