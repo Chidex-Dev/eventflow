@@ -1,6 +1,5 @@
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
-import EventCarousel from '@/components/EventCarousel';
 import Features from '@/components/Features';
 import HowItWorks from '@/components/HowItWorks';
 import FloorPlanDesigner from '@/components/FloorPlanDesigner';
@@ -25,7 +24,6 @@ export default function Home() {
       />
       <main>
         <Hero />
-        <EventCarousel />
         <Features />
         <HowItWorks />
         <FloorPlanDesigner />
