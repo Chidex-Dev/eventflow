@@ -131,31 +131,30 @@ export default function AuthPage() {
                         name="password"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Password</FormLabel>
+                            <div className="flex items-center justify-between">
+                              <FormLabel>Password</FormLabel>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                className="h-auto p-1 hover:bg-transparent"
+                                onClick={() => setShowLoginPassword(!showLoginPassword)}
+                                data-testid="button-toggle-login-password"
+                              >
+                                {showLoginPassword ? (
+                                  <Eye className="h-4 w-4 text-muted-foreground" />
+                                ) : (
+                                  <EyeOff className="h-4 w-4 text-muted-foreground" />
+                                )}
+                              </Button>
+                            </div>
                             <FormControl>
-                              <div className="relative">
-                                <Input 
-                                  type={showLoginPassword ? "text" : "password"} 
-                                  placeholder="Enter your password"
-                                  className="pr-12"
-                                  data-testid="input-login-password"
-                                  {...field} 
-                                />
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="icon"
-                                  className="absolute right-3 top-1/2 -translate-y-1/2 z-10 hover:bg-transparent"
-                                  onClick={() => setShowLoginPassword(!showLoginPassword)}
-                                  data-testid="button-toggle-login-password"
-                                >
-                                  {showLoginPassword ? (
-                                    <Eye className="h-4 w-4 text-muted-foreground" />
-                                  ) : (
-                                    <EyeOff className="h-4 w-4 text-muted-foreground" />
-                                  )}
-                                </Button>
-                              </div>
+                              <Input 
+                                type={showLoginPassword ? "text" : "password"} 
+                                placeholder="Enter your password"
+                                data-testid="input-login-password"
+                                {...field} 
+                              />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -209,31 +208,30 @@ export default function AuthPage() {
                         name="password"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Password</FormLabel>
+                            <div className="flex items-center justify-between">
+                              <FormLabel>Password</FormLabel>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="sm"
+                                className="h-auto p-1 hover:bg-transparent"
+                                onClick={() => setShowRegisterPassword(!showRegisterPassword)}
+                                data-testid="button-toggle-register-password"
+                              >
+                                {showRegisterPassword ? (
+                                  <Eye className="h-4 w-4 text-muted-foreground" />
+                                ) : (
+                                  <EyeOff className="h-4 w-4 text-muted-foreground" />
+                                )}
+                              </Button>
+                            </div>
                             <FormControl>
-                              <div className="relative">
-                                <Input 
-                                  type={showRegisterPassword ? "text" : "password"} 
-                                  placeholder="Create a strong password"
-                                  className="pr-12"
-                                  data-testid="input-register-password"
-                                  {...field} 
-                                />
-                                <Button
-                                  type="button"
-                                  variant="ghost"
-                                  size="icon"
-                                  className="absolute right-3 top-1/2 -translate-y-1/2 z-10 hover:bg-transparent"
-                                  onClick={() => setShowRegisterPassword(!showRegisterPassword)}
-                                  data-testid="button-toggle-register-password"
-                                >
-                                  {showRegisterPassword ? (
-                                    <Eye className="h-4 w-4 text-muted-foreground" />
-                                  ) : (
-                                    <EyeOff className="h-4 w-4 text-muted-foreground" />
-                                  )}
-                                </Button>
-                              </div>
+                              <Input 
+                                type={showRegisterPassword ? "text" : "password"} 
+                                placeholder="Create a strong password"
+                                data-testid="input-register-password"
+                                {...field} 
+                              />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
