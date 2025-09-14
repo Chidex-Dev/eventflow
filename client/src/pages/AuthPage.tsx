@@ -137,15 +137,15 @@ export default function AuthPage() {
                                 <Input 
                                   type={showLoginPassword ? "text" : "password"} 
                                   placeholder="Enter your password"
-                                  className="pr-10"
+                                  className="pr-12"
                                   data-testid="input-login-password"
                                   {...field} 
                                 />
                                 <Button
                                   type="button"
                                   variant="ghost"
-                                  size="sm"
-                                  className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 p-0 hover:bg-transparent"
+                                  size="icon"
+                                  className="absolute right-3 top-1/2 -translate-y-1/2 z-10 hover:bg-transparent"
                                   onClick={() => setShowLoginPassword(!showLoginPassword)}
                                   data-testid="button-toggle-login-password"
                                 >
@@ -215,15 +215,15 @@ export default function AuthPage() {
                                 <Input 
                                   type={showRegisterPassword ? "text" : "password"} 
                                   placeholder="Create a strong password"
-                                  className="pr-10"
+                                  className="pr-12"
                                   data-testid="input-register-password"
                                   {...field} 
                                 />
                                 <Button
                                   type="button"
                                   variant="ghost"
-                                  size="sm"
-                                  className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 p-0 hover:bg-transparent"
+                                  size="icon"
+                                  className="absolute right-3 top-1/2 -translate-y-1/2 z-10 hover:bg-transparent"
                                   onClick={() => setShowRegisterPassword(!showRegisterPassword)}
                                   data-testid="button-toggle-register-password"
                                 >
