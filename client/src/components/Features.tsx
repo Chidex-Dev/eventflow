@@ -91,118 +91,98 @@ export default function Features() {
               'text-primary',
               'text-chart-3'
             ];
-            const gradientVariants = [
-              'gradient-card-primary',
-              'gradient-card-accent',
-              'gradient-card-chart3',
-              'gradient-card-chart2',
-              'gradient-card-primary',
-              'gradient-card-chart3'
-            ];
-            const borderVariants = [
-              'gradient-border-primary',
-              'gradient-border-accent',
-              'gradient-border-chart3',
-              'gradient-border-chart2',
-              'gradient-border-primary',
-              'gradient-border-chart3'
-            ];
             
             return (
-              <div 
-                key={index}
-                className={`dark:${borderVariants[index % borderVariants.length]}`}
+              <Card 
+                key={index} 
+                className="hover-elevate transition-all duration-200"
                 data-testid={`feature-${index}`}
               >
-                <Card className={`gradient-card ${gradientVariants[index % gradientVariants.length]} hover-elevate transition-all duration-200 border-0`}>
-                  <CardContent className="p-8">
-                    {/* Status Badge */}
-                    <div className="flex justify-end mb-4">
-                      <Badge 
-                        variant="secondary" 
-                        className="text-xs font-display font-medium"
-                      >
-                        {feature.status}
-                      </Badge>
-                    </div>
+                <CardContent className="p-8">
+                  {/* Status Badge */}
+                  <div className="flex justify-end mb-4">
+                    <Badge 
+                      variant="secondary" 
+                      className="text-xs font-display font-medium"
+                    >
+                      {feature.status}
+                    </Badge>
+                  </div>
 
-                    {/* Centered Icon */}
-                    <div className="text-center mb-6">
-                      <div className="w-16 h-16 bg-muted/30 rounded-xl flex items-center justify-center mx-auto mb-4">
-                        <IconComponent className={`w-8 h-8 ${iconColors[index % iconColors.length]}`} />
+                  {/* Centered Icon */}
+                  <div className="text-center mb-6">
+                    <div className="w-16 h-16 bg-muted/30 rounded-xl flex items-center justify-center mx-auto mb-4">
+                      <IconComponent className={`w-8 h-8 ${iconColors[index % iconColors.length]}`} />
+                    </div>
+                    
+                    {/* Metric Display */}
+                    <div className="space-y-1">
+                      <div className="text-3xl font-bold font-display text-foreground">
+                        {feature.metric}
                       </div>
-                      
-                      {/* Metric Display */}
-                      <div className="space-y-1">
-                        <div className="text-3xl font-bold font-display text-foreground">
-                          {feature.metric}
-                        </div>
-                        <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-                          {feature.unit}
-                        </div>
+                      <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
+                        {feature.unit}
                       </div>
                     </div>
+                  </div>
 
-                    {/* Feature Content */}
-                    <div className="text-center space-y-3">
-                      <h3 className="text-xl font-semibold text-card-foreground">
-                        {feature.label}
-                      </h3>
-                      <p className="text-muted-foreground leading-relaxed">
-                        {feature.description}
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
+                  {/* Feature Content */}
+                  <div className="text-center space-y-3">
+                    <h3 className="text-xl font-semibold text-card-foreground">
+                      {feature.label}
+                    </h3>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {feature.description}
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
             );
           })}
         </div>
 
         {/* Success Metrics */}
-        <div className="dark:gradient-card-border">
-          <Card className="gradient-card hover-elevate transition-all duration-200 border-0">
-            <CardContent className="p-10">
-              <div className="flex flex-col lg:flex-row items-center justify-between space-y-8 lg:space-y-0 lg:space-x-12">
-                {/* Header Content */}
-                <div className="text-center lg:text-left lg:flex-1">
-                  <h3 className="text-2xl font-semibold text-card-foreground mb-3">
-                    Celebrating Success Together
-                  </h3>
-                  <p className="text-muted-foreground text-lg">
-                    Join thousands of event planners creating magical moments with EventFlow
-                  </p>
+        <Card className="hover-elevate transition-all duration-200">
+          <CardContent className="p-10">
+            <div className="flex flex-col lg:flex-row items-center justify-between space-y-8 lg:space-y-0 lg:space-x-12">
+              {/* Header Content */}
+              <div className="text-center lg:text-left lg:flex-1">
+                <h3 className="text-2xl font-semibold text-card-foreground mb-3">
+                  Celebrating Success Together
+                </h3>
+                <p className="text-muted-foreground text-lg">
+                  Join thousands of event planners creating magical moments with EventFlow
+                </p>
+              </div>
+              
+              {/* Metrics Grid */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <div className="text-center" data-testid="metric-events-planned">
+                  <div className="text-2xl lg:text-3xl font-bold font-display text-primary flex items-center justify-center mb-1">
+                    <Heart className="w-5 h-5 lg:w-6 lg:h-6 mr-1" />
+                    25,000+
+                  </div>
+                  <div className="text-xs lg:text-sm font-medium text-muted-foreground uppercase tracking-wider">Events Planned</div>
                 </div>
                 
-                {/* Metrics Grid */}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-                  <div className="text-center" data-testid="metric-events-planned">
-                    <div className="text-2xl lg:text-3xl font-bold font-display text-primary flex items-center justify-center mb-1">
-                      <Heart className="w-5 h-5 lg:w-6 lg:h-6 mr-1" />
-                      25,000+
-                    </div>
-                    <div className="text-xs lg:text-sm font-medium text-muted-foreground uppercase tracking-wider">Events Planned</div>
-                  </div>
-                  
-                  <div className="text-center" data-testid="metric-happy-couples">
-                    <div className="text-2xl lg:text-3xl font-bold font-display text-accent mb-1">15,000+</div>
-                    <div className="text-xs lg:text-sm font-medium text-muted-foreground uppercase tracking-wider">Happy Couples</div>
-                  </div>
-                  
-                  <div className="text-center" data-testid="metric-photos-shared">
-                    <div className="text-2xl lg:text-3xl font-bold font-display text-chart-3 mb-1">2.1M+</div>
-                    <div className="text-xs lg:text-sm font-medium text-muted-foreground uppercase tracking-wider">Photos Shared</div>
-                  </div>
-                  
-                  <div className="text-center" data-testid="metric-guest-satisfaction">
-                    <div className="text-2xl lg:text-3xl font-bold font-display text-chart-2 mb-1">98%</div>
-                    <div className="text-xs lg:text-sm font-medium text-muted-foreground uppercase tracking-wider">Guest Satisfaction</div>
-                  </div>
+                <div className="text-center" data-testid="metric-happy-couples">
+                  <div className="text-2xl lg:text-3xl font-bold font-display text-accent mb-1">15,000+</div>
+                  <div className="text-xs lg:text-sm font-medium text-muted-foreground uppercase tracking-wider">Happy Couples</div>
+                </div>
+                
+                <div className="text-center" data-testid="metric-photos-shared">
+                  <div className="text-2xl lg:text-3xl font-bold font-display text-chart-3 mb-1">2.1M+</div>
+                  <div className="text-xs lg:text-sm font-medium text-muted-foreground uppercase tracking-wider">Photos Shared</div>
+                </div>
+                
+                <div className="text-center" data-testid="metric-guest-satisfaction">
+                  <div className="text-2xl lg:text-3xl font-bold font-display text-chart-2 mb-1">98%</div>
+                  <div className="text-xs lg:text-sm font-medium text-muted-foreground uppercase tracking-wider">Guest Satisfaction</div>
                 </div>
               </div>
-            </CardContent>
-          </Card>
-        </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </section>
   );
