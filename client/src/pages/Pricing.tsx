@@ -9,13 +9,20 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CustomerInfoDialog from '@/components/CustomerInfoDialog';
 import StripeCheckout from '@/components/StripeCheckout';
+import { useTheme } from '@/components/ThemeProvider';
 
 export default function Pricing() {
+  const { theme, setTheme } = useTheme();
   const [isAnnual, setIsAnnual] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<typeof pricingTiers[0] | null>(null);
   const [customerInfo, setCustomerInfo] = useState<{email: string, name: string} | null>(null);
   const [showCustomerDialog, setShowCustomerDialog] = useState(false);
   const [showCheckout, setShowCheckout] = useState(false);
+
+  const handleToggleTheme = () => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+  };
 
   const pricingTiers = [
     {
@@ -166,7 +173,10 @@ export default function Pricing() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      <Header 
+        isDark={theme === 'dark'} 
+        onToggleTheme={handleToggleTheme} 
+      />
       
       <main className="pt-20">
         {/* Hero Section */}
