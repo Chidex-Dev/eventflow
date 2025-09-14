@@ -52,7 +52,7 @@ export default function HowItWorks() {
   ];
 
   return (
-    <section className="py-24 bg-card/30">
+    <section id="how-it-works" className="py-24 bg-card/30">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-4xl mx-auto mb-20">
