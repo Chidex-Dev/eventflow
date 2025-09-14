@@ -1,49 +1,50 @@
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { 
-  Github, 
-  Twitter, 
-  Linkedin, 
+  Instagram, 
+  Facebook,
+  Heart,
   Mail,
   ExternalLink,
-  Cpu,
+  Camera,
   ArrowRight,
-  Globe,
-  Shield
+  Star,
+  Users
 } from 'lucide-react';
+import { SiPinterest } from 'react-icons/si';
 
 export default function Footer() {
   const footerLinks = {
-    platform: [
-      { name: 'API Reference', href: '/api' },
-      { name: 'SDKs & Libraries', href: '/sdks' },
-      { name: 'Integration Hub', href: '/integrations' },
-      { name: 'Status Page', href: '/status', external: true }
+    planning: [
+      { name: 'Wedding Planning', href: '/weddings' },
+      { name: 'Corporate Events', href: '/corporate' },
+      { name: 'Birthday Parties', href: '/birthdays' },
+      { name: 'Anniversary Celebrations', href: '/anniversaries' }
     ],
-    solutions: [
-      { name: 'Enterprise', href: '/enterprise' },
-      { name: 'Automation', href: '/automation' },
-      { name: 'Analytics', href: '/analytics' },
-      { name: 'Migration', href: '/migration' }
+    inspiration: [
+      { name: 'Event Templates', href: '/templates' },
+      { name: 'Photo Gallery', href: '/gallery' },
+      { name: 'Real Weddings', href: '/real-weddings' },
+      { name: 'Venue Ideas', href: '/venues' }
     ],
-    developers: [
-      { name: 'Documentation', href: '/docs' },
-      { name: 'Code Examples', href: '/examples' },
-      { name: 'Webhooks', href: '/webhooks' },
-      { name: 'CLI Tools', href: '/cli' }
+    resources: [
+      { name: 'Planning Guides', href: '/guides' },
+      { name: 'Budget Calculator', href: '/budget' },
+      { name: 'Seating Planner', href: '/seating' },
+      { name: 'Vendor Directory', href: '/vendors' }
     ],
-    company: [
-      { name: 'Security', href: '/security' },
-      { name: 'Privacy', href: '/privacy' },
-      { name: 'Terms', href: '/terms' },
-      { name: 'Careers', href: '/careers' }
+    support: [
+      { name: 'Help Center', href: '/help' },
+      { name: 'Contact Us', href: '/contact' },
+      { name: 'Privacy Policy', href: '/privacy' },
+      { name: 'Terms of Service', href: '/terms' }
     ]
   };
 
   const socialLinks = [
-    { name: 'GitHub', icon: Github, href: '#' },
-    { name: 'Twitter', icon: Twitter, href: '#' },
-    { name: 'LinkedIn', icon: Linkedin, href: '#' }
+    { name: 'Instagram', icon: Instagram, href: '#', color: 'hover:text-pink-500' },
+    { name: 'Pinterest', icon: SiPinterest, href: '#', color: 'hover:text-red-500' },
+    { name: 'Facebook', icon: Facebook, href: '#', color: 'hover:text-blue-500' }
   ];
 
   return (
@@ -56,52 +57,52 @@ export default function Footer() {
               {/* Left Content */}
               <div>
                 <Badge variant="secondary" className="font-display text-xs uppercase tracking-wider mb-6">
-                  Developer Platform
+                  Start Planning Today
                 </Badge>
                 <h2 className="text-3xl sm:text-4xl font-heading font-bold text-foreground mb-6">
-                  Build With EventFlow
+                  Ready to Create Magic?
                 </h2>
                 <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                  Join thousands of developers using our platform to create scalable event management solutions. Get started with our comprehensive API and developer tools.
+                  Join thousands of couples and event planners who trust EventFlow to bring their dream celebrations to life. Start planning your unforgettable event today.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Button 
                     size="lg"
-                    data-testid="button-footer-start-building"
-                    onClick={() => console.log('Start Building clicked')}
+                    data-testid="button-footer-start-planning"
+                    onClick={() => console.log('Start Planning clicked')}
                     className="group"
                   >
-                    Start Building
+                    Start Planning Your Event
                     <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                   </Button>
                   <Button 
                     variant="outline" 
                     size="lg"
-                    data-testid="button-footer-view-docs"
-                    onClick={() => console.log('View Documentation clicked')}
+                    data-testid="button-footer-browse-templates"
+                    onClick={() => console.log('Browse Templates clicked')}
                   >
-                    View Documentation
+                    Browse Templates
                   </Button>
                 </div>
               </div>
 
-              {/* Right Stats */}
+              {/* Right Success Stats */}
               <div className="grid grid-cols-2 gap-6">
-                <div className="bg-background border border-border rounded-lg p-6 text-center">
-                  <div className="text-2xl font-bold font-display text-primary">99.99%</div>
-                  <div className="text-sm text-muted-foreground">API Uptime</div>
+                <div className="bg-background border border-border rounded-lg p-6 text-center" data-testid="stat-events-planned">
+                  <div className="text-2xl font-bold font-display text-primary">25,000+</div>
+                  <div className="text-sm text-muted-foreground">Events Planned</div>
                 </div>
-                <div className="bg-background border border-border rounded-lg p-6 text-center">
-                  <div className="text-2xl font-bold font-display text-accent">&lt; 50ms</div>
-                  <div className="text-sm text-muted-foreground">Response Time</div>
+                <div className="bg-background border border-border rounded-lg p-6 text-center" data-testid="stat-happy-couples">
+                  <div className="text-2xl font-bold font-display text-accent">15,000+</div>
+                  <div className="text-sm text-muted-foreground">Happy Couples</div>
                 </div>
-                <div className="bg-background border border-border rounded-lg p-6 text-center">
-                  <div className="text-2xl font-bold font-display text-chart-2">2.4M+</div>
-                  <div className="text-sm text-muted-foreground">API Calls/Day</div>
+                <div className="bg-background border border-border rounded-lg p-6 text-center" data-testid="stat-photos-collected">
+                  <div className="text-2xl font-bold font-display text-chart-2">2.1M+</div>
+                  <div className="text-sm text-muted-foreground">Photos Collected</div>
                 </div>
-                <div className="bg-background border border-border rounded-lg p-6 text-center">
-                  <div className="text-2xl font-bold font-display text-chart-3">150+</div>
-                  <div className="text-sm text-muted-foreground">Integrations</div>
+                <div className="bg-background border border-border rounded-lg p-6 text-center" data-testid="stat-satisfaction">
+                  <div className="text-2xl font-bold font-display text-chart-3">98%</div>
+                  <div className="text-sm text-muted-foreground">Satisfaction Rate</div>
                 </div>
               </div>
             </div>
@@ -116,79 +117,83 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-3 lg:col-span-2">
             <div className="flex items-center space-x-3 mb-6">
               <div className="relative">
-                <div className="w-7 h-7 bg-primary rotate-45 transform"></div>
-                <div className="absolute -top-1 -left-1 w-3 h-3 bg-accent rounded-full"></div>
+                <div className="w-7 h-7 bg-primary rounded-lg flex items-center justify-center">
+                  <Camera className="w-4 h-4 text-primary-foreground" />
+                </div>
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-accent rounded-full flex items-center justify-center">
+                  <Heart className="w-2 h-2 text-accent-foreground" />
+                </div>
               </div>
               <span className="text-xl font-heading font-bold text-foreground tracking-tight">EventFlow</span>
             </div>
             <p className="text-muted-foreground mb-6 leading-relaxed">
-              Enterprise-grade event automation platform. Built for developers, trusted by teams worldwide for scalable event management solutions.
+              Your partner in creating unforgettable celebrations. From intimate gatherings to grand events, we help you plan, manage, and treasure every precious moment.
             </p>
             
-            {/* Status Indicators */}
+            {/* Success Indicators */}
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
                 <div className="w-2 h-2 bg-chart-2 rounded-full animate-pulse"></div>
-                <span className="text-sm font-display text-muted-foreground">All systems operational</span>
+                <span className="text-sm font-display text-muted-foreground">Planning events worldwide</span>
               </div>
               <div className="flex items-center space-x-2">
-                <Globe className="w-4 h-4 text-muted-foreground" />
-                <span className="text-sm text-muted-foreground">Global infrastructure</span>
+                <Star className="w-4 h-4 text-muted-foreground" />
+                <span className="text-sm text-muted-foreground">Trusted by 25,000+ planners</span>
               </div>
               <div className="flex items-center space-x-2">
-                <Shield className="w-4 h-4 text-muted-foreground" />
-                <span className="text-sm text-muted-foreground">SOC 2 Type II certified</span>
+                <Users className="w-4 h-4 text-muted-foreground" />
+                <span className="text-sm text-muted-foreground">1M+ happy guests</span>
               </div>
             </div>
           </div>
 
-          {/* Platform Links */}
+          {/* Event Planning Links */}
           <div>
-            <h3 className="font-semibold text-foreground mb-4 font-display">Platform</h3>
+            <h3 className="font-semibold text-foreground mb-4 font-display">Event Planning</h3>
             <ul className="space-y-2">
-              {footerLinks.platform.map((link) => (
+              {footerLinks.planning.map((link) => (
+                <li key={link.name}>
+                  <a 
+                    href={link.href}
+                    className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                    data-testid={`link-planning-${link.name.toLowerCase().replace(/[\s&]/g, '-')}`}
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Inspiration Links */}
+          <div>
+            <h3 className="font-semibold text-foreground mb-4 font-display">Inspiration</h3>
+            <ul className="space-y-2">
+              {footerLinks.inspiration.map((link) => (
                 <li key={link.name} className="flex items-center">
                   <a 
                     href={link.href}
                     className="text-muted-foreground hover:text-primary transition-colors text-sm"
-                    data-testid={`link-platform-${link.name.toLowerCase().replace(/[\s&]/g, '-')}`}
+                    data-testid={`link-inspiration-${link.name.toLowerCase().replace(/[\s&]/g, '-')}`}
                   >
                     {link.name}
                   </a>
-                  {link.external && <ExternalLink className="w-3 h-3 ml-1 text-muted-foreground" />}
+                  {link.name === 'Real Weddings' && <ExternalLink className="w-3 h-3 ml-1 text-muted-foreground" />}
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Solutions Links */}
+          {/* Resources Links */}
           <div>
-            <h3 className="font-semibold text-foreground mb-4 font-display">Solutions</h3>
+            <h3 className="font-semibold text-foreground mb-4 font-display">Resources</h3>
             <ul className="space-y-2">
-              {footerLinks.solutions.map((link) => (
+              {footerLinks.resources.map((link) => (
                 <li key={link.name}>
                   <a 
                     href={link.href}
                     className="text-muted-foreground hover:text-primary transition-colors text-sm"
-                    data-testid={`link-solutions-${link.name.toLowerCase().replace(' ', '-')}`}
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Developers Links */}
-          <div>
-            <h3 className="font-semibold text-foreground mb-4 font-display">Developers</h3>
-            <ul className="space-y-2">
-              {footerLinks.developers.map((link) => (
-                <li key={link.name}>
-                  <a 
-                    href={link.href}
-                    className="text-muted-foreground hover:text-primary transition-colors text-sm"
-                    data-testid={`link-developers-${link.name.toLowerCase().replace(' ', '-')}`}
+                    data-testid={`link-resources-${link.name.toLowerCase().replace(/[\s&]/g, '-')}`}
                   >
                     {link.name}
                   </a>
@@ -197,16 +202,16 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Company Links */}
+          {/* Support Links */}
           <div>
-            <h3 className="font-semibold text-foreground mb-4 font-display">Company</h3>
+            <h3 className="font-semibold text-foreground mb-4 font-display">Support</h3>
             <ul className="space-y-2">
-              {footerLinks.company.map((link) => (
+              {footerLinks.support.map((link) => (
                 <li key={link.name}>
                   <a 
                     href={link.href}
                     className="text-muted-foreground hover:text-primary transition-colors text-sm"
-                    data-testid={`link-company-${link.name.toLowerCase().replace(' ', '-')}`}
+                    data-testid={`link-support-${link.name.toLowerCase().replace(/[\s&]/g, '-')}`}
                   >
                     {link.name}
                   </a>
@@ -221,17 +226,17 @@ export default function Footer() {
       <div className="border-t border-card-border bg-muted/30">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            {/* Copyright & Version */}
+            {/* Copyright & Trust Badge */}
             <div className="flex items-center space-x-4">
               <div className="text-sm text-muted-foreground font-display">
-                © 2024 EventFlow. All rights reserved.
+                © 2024 EventFlow. Made with ❤️ for celebrations everywhere.
               </div>
               <Badge variant="outline" className="font-display text-xs">
-                v2.4.1
+                Trusted Partner
               </Badge>
             </div>
 
-            {/* Social Links & Status */}
+            {/* Social Links & Celebration Status */}
             <div className="flex items-center space-x-6">
               <div className="flex items-center space-x-4">
                 {socialLinks.map((social) => {
@@ -240,7 +245,7 @@ export default function Footer() {
                     <a
                       key={social.name}
                       href={social.href}
-                      className="text-muted-foreground hover:text-primary transition-colors"
+                      className={`text-muted-foreground ${social.color} transition-colors`}
                       data-testid={`link-social-${social.name.toLowerCase()}`}
                       onClick={(e) => {
                         e.preventDefault();
@@ -254,8 +259,8 @@ export default function Footer() {
               </div>
               
               <div className="flex items-center space-x-2 text-xs text-muted-foreground">
-                <Cpu className="w-3 h-3" />
-                <span className="font-display">Powered by EventFlow Engine</span>
+                <Heart className="w-3 h-3" />
+                <span className="font-display">Creating celebrations since 2020</span>
               </div>
             </div>
           </div>
