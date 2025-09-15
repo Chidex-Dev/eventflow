@@ -240,14 +240,14 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
               <>
                 {/* Account Link */}
                 <Button
-                  variant="ghost"
+                  variant="default"
                   size="sm"
                   data-testid="button-account"
                   className="hidden sm:inline-flex font-medium"
                   onClick={() => setLocation('/account')}
                 >
                   <User className="w-4 h-4 mr-2" />
-                  Account
+                  My Account
                 </Button>
 
                 {/* Logout */}
@@ -375,7 +375,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
                   <>
                     {/* Mobile Account Link */}
                     <Button
-                      variant="ghost"
+                      variant="default"
                       className="w-full justify-start"
                       data-testid="mobile-button-account"
                       onClick={() => {
@@ -384,7 +384,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
                       }}
                     >
                       <User className="w-4 h-4 mr-2" />
-                      Account
+                      My Account
                     </Button>
                     
                     {/* Mobile Logout */}
