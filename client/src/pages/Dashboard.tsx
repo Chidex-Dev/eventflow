@@ -10,7 +10,9 @@ import {
   Camera as CameraIcon,
   MapPin,
   Clock,
-  Plus
+  Plus,
+  Bell,
+  Image
 } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -74,6 +76,46 @@ export default function Dashboard() {
       guests: 35,
       location: "Garden Restaurant",
       daysUntil: Math.ceil((new Date("2026-01-15").getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
+    }
+  ];
+
+  // Recent activity data
+  const recentActivity = [
+    {
+      id: 1,
+      type: 'photo_upload',
+      guestName: 'Emma Johnson',
+      eventTitle: "Sarah's Birthday Party",
+      photoCount: 5,
+      timeAgo: '2 hours ago',
+      avatar: 'EJ'
+    },
+    {
+      id: 2,
+      type: 'photo_upload',
+      guestName: 'Michael Chen',
+      eventTitle: "Sarah's Birthday Party",
+      photoCount: 3,
+      timeAgo: '4 hours ago',
+      avatar: 'MC'
+    },
+    {
+      id: 3,
+      type: 'photo_upload',
+      guestName: 'Sarah Williams',
+      eventTitle: "Company Annual Gathering",
+      photoCount: 8,
+      timeAgo: '1 day ago',
+      avatar: 'SW'
+    },
+    {
+      id: 4,
+      type: 'photo_upload',
+      guestName: 'David Rodriguez',
+      eventTitle: "Company Annual Gathering",
+      photoCount: 2,
+      timeAgo: '2 days ago',
+      avatar: 'DR'
     }
   ];
 
@@ -270,6 +312,64 @@ export default function Dashboard() {
                   </p>
                   <Button data-testid="button-create-new-event">
                     Get Started
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+
+          {/* Recent Activity */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-semibold tracking-tight text-foreground" data-testid="text-recent-activity-title">
+                Recent Activity
+              </h2>
+              <Badge variant="outline" data-testid="badge-activity-count">
+                {recentActivity.length} notifications
+              </Badge>
+            </div>
+
+            <div className="space-y-3">
+              {recentActivity.map((activity) => (
+                <Card key={activity.id} className="hover-elevate" data-testid={`card-activity-${activity.id}`}>
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-4">
+                      {/* Avatar */}
+                      <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <span className="text-sm font-medium text-primary" data-testid={`text-avatar-${activity.id}`}>
+                          {activity.avatar}
+                        </span>
+                      </div>
+                      
+                      {/* Content */}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <Image className="h-4 w-4 text-chart-2" />
+                          <p className="text-sm font-medium text-foreground" data-testid={`text-activity-description-${activity.id}`}>
+                            <span className="font-semibold">{activity.guestName}</span> uploaded {activity.photoCount} photo{activity.photoCount > 1 ? 's' : ''} to
+                            <span className="font-semibold text-primary"> {activity.eventTitle}</span>
+                          </p>
+                        </div>
+                        <p className="text-xs text-muted-foreground" data-testid={`text-activity-time-${activity.id}`}>
+                          {activity.timeAgo}
+                        </p>
+                      </div>
+
+                      {/* Action */}
+                      <Button variant="outline" size="sm" data-testid={`button-view-photos-${activity.id}`}>
+                        View Photos
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+              
+              {/* View All Activity */}
+              <Card className="hover-elevate border-dashed" data-testid="card-view-all-activity">
+                <CardContent className="flex items-center justify-center py-6">
+                  <Button variant="ghost" className="flex items-center gap-2" data-testid="button-view-all-activity">
+                    <Bell className="h-4 w-4" />
+                    View All Activity
                   </Button>
                 </CardContent>
               </Card>
