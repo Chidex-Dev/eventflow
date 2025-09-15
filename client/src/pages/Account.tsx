@@ -135,12 +135,12 @@ export default function Account() {
                         Joined
                       </Label>
                       <div className="flex items-center gap-2">
+                        <span className="text-sm text-muted-foreground">
+                          Member since
+                        </span>
                         <Badge variant="secondary" className="bg-muted text-foreground">
                           September 15, 2025
                         </Badge>
-                        <span className="text-sm text-muted-foreground">
-                          Member since registration
-                        </span>
                       </div>
                     </div>
 
