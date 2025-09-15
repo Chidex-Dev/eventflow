@@ -1,9 +1,13 @@
-import { type User, type InsertUser, type PasswordResetToken, type InsertPasswordResetToken } from "@shared/schema";
+import { type User, type InsertUser, type PasswordResetToken, type InsertPasswordResetToken, users, passwordResetTokens } from "@shared/schema";
 import { randomUUID } from "crypto";
 import session, { Store } from "express-session";
 import createMemoryStore from "memorystore";
+import { db } from "./db";
+import { eq, lt } from "drizzle-orm";
+import ConnectPgSimple from "connect-pg-simple";
 
 const MemoryStore = createMemoryStore(session);
+const PgSession = ConnectPgSimple(session);
 
 // modify the interface with any CRUD methods
 // you might need
@@ -18,6 +22,82 @@ export interface IStorage {
   deletePasswordResetToken(token: string): Promise<void>;
   deleteExpiredPasswordResetTokens(): Promise<void>;
   sessionStore: Store;
+}
+
+export class DatabaseStorage implements IStorage {
+  sessionStore: Store;
+
+  constructor() {
+    this.sessionStore = new PgSession({
+      conString: process.env.DATABASE_URL,
+      tableName: 'session',
+      createTableIfMissing: true,
+    });
+  }
+
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
+  }
+
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user || undefined;
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
+    return user;
+  }
+
+  async updateUserPassword(userId: string, hashedPassword: string): Promise<void> {
+    await db
+      .update(users)
+      .set({ password: hashedPassword })
+      .where(eq(users.id, userId));
+  }
+
+  async createPasswordResetToken(insertToken: InsertPasswordResetToken): Promise<PasswordResetToken> {
+    const [token] = await db
+      .insert(passwordResetTokens)
+      .values(insertToken)
+      .returning();
+    return token;
+  }
+
+  async getPasswordResetToken(token: string): Promise<PasswordResetToken | undefined> {
+    const [resetToken] = await db
+      .select()
+      .from(passwordResetTokens)
+      .where(eq(passwordResetTokens.token, token));
+      
+    if (resetToken && resetToken.expiresAt > new Date()) {
+      return resetToken;
+    }
+    
+    // Clean up expired token
+    if (resetToken) {
+      await this.deletePasswordResetToken(token);
+    }
+    
+    return undefined;
+  }
+
+  async deletePasswordResetToken(token: string): Promise<void> {
+    await db
+      .delete(passwordResetTokens)
+      .where(eq(passwordResetTokens.token, token));
+  }
+
+  async deleteExpiredPasswordResetTokens(): Promise<void> {
+    const now = new Date();
+    await db
+      .delete(passwordResetTokens)
+      .where(lt(passwordResetTokens.expiresAt, now));
+  }
 }
 
 export class MemStorage implements IStorage {
@@ -93,4 +173,8 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+// Use DatabaseStorage for persistent data storage
+export const storage = new DatabaseStorage();
+
+// Keep MemStorage available for development/testing
+export const memStorage = new MemStorage();
