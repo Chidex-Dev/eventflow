@@ -85,13 +85,19 @@ export default function Dashboard() {
       <div className="container mx-auto px-6 py-8 max-w-6xl">
         <div className="space-y-8">
           {/* Welcome Header */}
-          <div className="space-y-2">
-            <h1 className="text-3xl font-bold tracking-tight text-foreground" data-testid="text-dashboard-title">
-              Welcome back, {user.email.split('@')[0]}!
-            </h1>
-            <p className="text-muted-foreground" data-testid="text-dashboard-subtitle">
-              Manage your events and create unforgettable memories
-            </p>
+          <div className="flex items-center justify-between">
+            <div className="space-y-2">
+              <h1 className="text-3xl font-bold tracking-tight text-foreground" data-testid="text-dashboard-title">
+                Welcome back, {user.email.split('@')[0]}!
+              </h1>
+              <p className="text-muted-foreground" data-testid="text-dashboard-subtitle">
+                Manage your events and create unforgettable memories
+              </p>
+            </div>
+            <Button data-testid="button-create-event" className="flex items-center gap-2">
+              <Plus className="h-4 w-4" />
+              Create New Event
+            </Button>
           </div>
 
           {/* Quick Stats */}
@@ -195,14 +201,10 @@ export default function Dashboard() {
 
           {/* Recent Events */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div>
               <h2 className="text-2xl font-semibold tracking-tight text-foreground" data-testid="text-recent-events-title">
                 Your Events
               </h2>
-              <Button data-testid="button-create-event" className="flex items-center gap-2">
-                <Plus className="h-4 w-4" />
-                Create New Event
-              </Button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
