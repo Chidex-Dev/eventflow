@@ -20,6 +20,7 @@ import {
   EyeOff
 } from 'lucide-react';
 import ForgotPasswordDialog from '@/components/ForgotPasswordDialog';
+import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 export default function Account() {
@@ -33,32 +34,7 @@ export default function Account() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <div className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto px-6 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <div className="relative flex items-center">
-                <div className="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center">
-                  <Sparkles className="w-5 h-5 text-primary-foreground" />
-                </div>
-                <div className="absolute -top-1 -right-1 w-3 h-3">
-                  <Camera className="w-3 h-3 text-chart-2" />
-                </div>
-              </div>
-              <span className="text-2xl font-bold text-foreground">EventFlow</span>
-            </div>
-            <Button 
-              variant="outline" 
-              onClick={() => logoutMutation.mutate()}
-              disabled={logoutMutation.isPending}
-              data-testid="button-logout"
-            >
-              {logoutMutation.isPending ? "Signing out..." : "Sign Out"}
-            </Button>
-          </div>
-        </div>
-      </div>
+      <Header />
 
       {/* Content */}
       <div className="container mx-auto px-6 py-8 max-w-6xl">
