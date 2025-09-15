@@ -20,7 +20,7 @@ import {
   Eye,
   EyeOff
 } from 'lucide-react';
-import ForgotPasswordDialog from '@/components/ForgotPasswordDialog';
+import ChangePasswordDialog from '@/components/ChangePasswordDialog';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
@@ -28,7 +28,7 @@ export default function Account() {
   const { user, logoutMutation } = useAuth();
   const { theme, setTheme } = useTheme();
   const [activeTab, setActiveTab] = useState('profile');
-  const [showPasswordDialog, setShowPasswordDialog] = useState(false);
+  const [showChangePasswordDialog, setShowChangePasswordDialog] = useState(false);
 
   const handleToggleTheme = () => {
     const newTheme = theme === 'dark' ? 'light' : 'dark';
@@ -152,7 +152,7 @@ export default function Account() {
                       </Label>
                       <Button
                         variant="outline"
-                        onClick={() => setShowPasswordDialog(true)}
+                        onClick={() => setShowChangePasswordDialog(true)}
                         data-testid="button-change-password"
                       >
                         Change Password
@@ -258,9 +258,9 @@ export default function Account() {
       </div>
 
       {/* Change Password Dialog */}
-      <ForgotPasswordDialog 
-        isOpen={showPasswordDialog}
-        onClose={() => setShowPasswordDialog(false)}
+      <ChangePasswordDialog 
+        isOpen={showChangePasswordDialog}
+        onClose={() => setShowChangePasswordDialog(false)}
       />
       
       {/* Footer */}
