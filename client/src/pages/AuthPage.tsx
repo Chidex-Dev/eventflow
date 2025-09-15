@@ -52,7 +52,7 @@ export default function AuthPage() {
 
   // Redirect if already logged in - AFTER all hooks are called
   if (user) {
-    return <Redirect to="/" />;
+    return <Redirect to="/dashboard" />;
   }
 
   const onLogin = (data: LoginData) => {
