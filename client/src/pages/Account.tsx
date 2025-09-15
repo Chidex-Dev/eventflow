@@ -128,18 +128,18 @@ export default function Account() {
                       />
                     </div>
 
-                    {/* Account Status */}
+                    {/* Joined Date */}
                     <div className="space-y-2">
                       <Label className="flex items-center gap-2">
                         <Calendar className="w-4 h-4 text-muted-foreground" />
-                        Account Status
+                        Joined
                       </Label>
                       <div className="flex items-center gap-2">
-                        <Badge variant="default" className="bg-primary/10 text-primary border-primary/20">
-                          Active
+                        <Badge variant="secondary" className="bg-muted text-foreground">
+                          September 15, 2025
                         </Badge>
                         <span className="text-sm text-muted-foreground">
-                          Account in good standing
+                          Member since registration
                         </span>
                       </div>
                     </div>
