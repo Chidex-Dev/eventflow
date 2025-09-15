@@ -177,7 +177,7 @@ export default function AuthPage() {
                   <div className="space-y-3 text-center">
                     <button
                       type="button"
-                      className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      className="text-sm text-primary hover:text-primary/80 font-medium transition-colors"
                       onClick={() => setShowForgotPasswordDialog(true)}
                       data-testid="button-forgot-password"
                     >
