@@ -7,14 +7,13 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { insertUserSchema, type InsertUser } from "@shared/schema";
+import { insertUserSchema, type InsertUser, loginSchema, type LoginData } from "@shared/schema";
 import { useAuth } from "@/hooks/use-auth";
 import { Redirect, useLocation } from "wouter";
 import { Sparkles, Users, Camera, Calendar, Gift, Eye, EyeOff } from "lucide-react";
 import ForgotPasswordDialog from "@/components/ForgotPasswordDialog";
 
-const loginSchema = insertUserSchema.pick({ email: true, password: true });
-type LoginData = typeof loginSchema._output;
+// Using loginSchema from shared/schema.ts for consistent validation
 
 export default function AuthPage() {
   const { user, loginMutation, registerMutation } = useAuth();

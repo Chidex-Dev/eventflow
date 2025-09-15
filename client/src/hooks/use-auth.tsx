@@ -4,7 +4,7 @@ import {
   useMutation,
   UseMutationResult,
 } from "@tanstack/react-query";
-import { insertUserSchema, User as SelectUser, InsertUser } from "@shared/schema";
+import { insertUserSchema, User as SelectUser, InsertUser, type LoginData } from "@shared/schema";
 import { getQueryFn, apiRequest, queryClient } from "../lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
@@ -17,7 +17,7 @@ type AuthContextType = {
   registerMutation: UseMutationResult<SelectUser, Error, InsertUser>;
 };
 
-type LoginData = Pick<InsertUser, "email" | "password">;
+// Using LoginData type from shared/schema.ts
 
 export const AuthContext = createContext<AuthContextType | null>(null);
 
@@ -46,9 +46,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
     },
     onError: (error: Error) => {
+      const errorMessage = error.message.includes("Invalid email or password") 
+        ? "The email or password you entered is incorrect. Please try again."
+        : error.message;
       toast({
-        title: "Login failed",
-        description: error.message,
+        title: "Sign in failed",
+        description: errorMessage,
         variant: "destructive",
       });
     },
@@ -67,9 +70,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
     },
     onError: (error: Error) => {
+      const errorMessage = error.message.includes("Email already exists") 
+        ? "This email is already registered with us. Please try signing in instead."
+        : error.message.includes("Invalid request data") 
+        ? "Please check your email format and ensure your password is at least 6 characters."
+        : error.message;
       toast({
-        title: "Registration failed",
-        description: error.message,
+        title: "Sign up failed",
+        description: errorMessage,
         variant: "destructive",
       });
     },

@@ -19,6 +19,9 @@ export const passwordResetTokens = pgTable("password_reset_tokens", {
 export const insertUserSchema = createInsertSchema(users).pick({
   email: true,
   password: true,
+}).extend({
+  email: z.string().email("Please enter a valid email address"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
 export const insertPasswordResetTokenSchema = createInsertSchema(passwordResetTokens).pick({
@@ -29,6 +32,11 @@ export const insertPasswordResetTokenSchema = createInsertSchema(passwordResetTo
 
 export const forgotPasswordSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
+});
+
+export const loginSchema = z.object({
+  email: z.string().email("Please enter a valid email address"),
+  password: z.string().min(1, "Password is required"),
 });
 
 export const resetPasswordSchema = z.object({
@@ -42,3 +50,4 @@ export type InsertPasswordResetToken = z.infer<typeof insertPasswordResetTokenSc
 export type PasswordResetToken = typeof passwordResetTokens.$inferSelect;
 export type ForgotPasswordData = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordData = z.infer<typeof resetPasswordSchema>;
+export type LoginData = z.infer<typeof loginSchema>;
