@@ -35,11 +35,6 @@ export default function AuthPage() {
     }
   }, [location]);
 
-  // Redirect if already logged in
-  if (user) {
-    return <Redirect to="/" />;
-  }
-
   const loginForm = useForm<LoginData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -55,6 +50,11 @@ export default function AuthPage() {
       password: "",
     },
   });
+
+  // Redirect if already logged in - AFTER all hooks are called
+  if (user) {
+    return <Redirect to="/" />;
+  }
 
   const onLogin = (data: LoginData) => {
     loginMutation.mutate(data);
