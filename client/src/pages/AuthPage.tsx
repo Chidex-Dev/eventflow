@@ -273,6 +273,21 @@ export default function AuthPage() {
                       </Button>
                     </form>
                   </Form>
+                  
+                  {/* Additional Links */}
+                  <div className="text-center mt-4">
+                    <p className="text-sm text-muted-foreground">
+                      Already have an account?{" "}
+                      <button
+                        type="button"
+                        className="text-sm text-primary hover:text-primary/80 font-medium transition-colors"
+                        onClick={() => setActiveTab("login")}
+                        data-testid="link-sign-in"
+                      >
+                        Sign in
+                      </button>
+                    </p>
+                  </div>
                 </CardContent>
               </Card>
             </TabsContent>
