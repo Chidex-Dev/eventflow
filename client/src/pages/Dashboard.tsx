@@ -201,10 +201,13 @@ export default function Dashboard() {
 
           {/* Completed Events */}
           <div className="space-y-4">
-            <div>
+            <div className="flex items-center justify-between">
               <h2 className="text-2xl font-semibold tracking-tight text-foreground" data-testid="text-completed-events-title">
                 Completed Events
               </h2>
+              <Badge variant="outline" data-testid="badge-completed-count">
+                {events.length} events
+              </Badge>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
