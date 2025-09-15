@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Menu, X, Moon, Sun, Sparkles, Camera } from 'lucide-react';
+import { Menu, X, Moon, Sun, Sparkles, Camera, User, LogOut } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
+import { useAuth } from '@/hooks/use-auth';
 
 interface HeaderProps {
   isDark?: boolean;
@@ -14,6 +15,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
   const [isHowItWorksActive, setIsHowItWorksActive] = useState(false);
   const [isTestimonialsActive, setIsTestimonialsActive] = useState(false);
   const [isFAQActive, setIsFAQActive] = useState(false);
+  const { user, logoutMutation } = useAuth();
 
   const navigation = [
     { name: 'Home', href: '/' },
@@ -227,26 +229,58 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </Button>
 
-            {/* Sign In - Desktop */}
-            <Button
-              variant="ghost"
-              size="sm"
-              data-testid="button-signin"
-              className="hidden sm:inline-flex font-medium"
-              onClick={() => setLocation('/auth?tab=login')}
-            >
-              Login
-            </Button>
+            {/* Authentication Actions - Desktop */}
+            {user ? (
+              <>
+                {/* Account Link */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  data-testid="button-account"
+                  className="hidden sm:inline-flex font-medium"
+                  onClick={() => setLocation('/account')}
+                >
+                  <User className="w-4 h-4 mr-2" />
+                  Account
+                </Button>
 
-            {/* Create Event CTA */}
-            <Button
-              size="sm"
-              data-testid="button-create-event"
-              onClick={() => setLocation('/auth?tab=register')}
-              className="hidden sm:inline-flex font-medium"
-            >
-              Create Your Event
-            </Button>
+                {/* Logout */}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  data-testid="button-logout"
+                  className="hidden sm:inline-flex font-medium"
+                  onClick={() => logoutMutation.mutate()}
+                  disabled={logoutMutation.isPending}
+                >
+                  <LogOut className="w-4 h-4 mr-2" />
+                  {logoutMutation.isPending ? "Signing out..." : "Sign Out"}
+                </Button>
+              </>
+            ) : (
+              <>
+                {/* Sign In - Desktop */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  data-testid="button-signin"
+                  className="hidden sm:inline-flex font-medium"
+                  onClick={() => setLocation('/auth?tab=login')}
+                >
+                  Login
+                </Button>
+
+                {/* Create Event CTA */}
+                <Button
+                  size="sm"
+                  data-testid="button-create-event"
+                  onClick={() => setLocation('/auth?tab=register')}
+                  className="hidden sm:inline-flex font-medium"
+                >
+                  Create Your Event
+                </Button>
+              </>
+            )}
 
             {/* Mobile Menu Toggle */}
             <Button
@@ -331,27 +365,65 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
                 )
               ))}
               <div className="pt-4 space-y-2">
-                <Button
-                  variant="ghost"
-                  className="w-full justify-start"
-                  data-testid="mobile-button-signin"
-                  onClick={() => {
-                    setLocation('/auth?tab=login');
-                    setIsMobileMenuOpen(false);
-                  }}
-                >
-                  Login
-                </Button>
-                <Button
-                  className="w-full"
-                  data-testid="mobile-button-create-event"
-                  onClick={() => {
-                    setLocation('/auth?tab=register');
-                    setIsMobileMenuOpen(false);
-                  }}
-                >
-                  Create Your Event
-                </Button>
+                {user ? (
+                  <>
+                    {/* Mobile Account Link */}
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start"
+                      data-testid="mobile-button-account"
+                      onClick={() => {
+                        setLocation('/account');
+                        setIsMobileMenuOpen(false);
+                      }}
+                    >
+                      <User className="w-4 h-4 mr-2" />
+                      Account
+                    </Button>
+                    
+                    {/* Mobile Logout */}
+                    <Button
+                      variant="outline"
+                      className="w-full justify-start"
+                      data-testid="mobile-button-logout"
+                      onClick={() => {
+                        logoutMutation.mutate();
+                        setIsMobileMenuOpen(false);
+                      }}
+                      disabled={logoutMutation.isPending}
+                    >
+                      <LogOut className="w-4 h-4 mr-2" />
+                      {logoutMutation.isPending ? "Signing out..." : "Sign Out"}
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    {/* Mobile Sign In */}
+                    <Button
+                      variant="ghost"
+                      className="w-full justify-start"
+                      data-testid="mobile-button-signin"
+                      onClick={() => {
+                        setLocation('/auth?tab=login');
+                        setIsMobileMenuOpen(false);
+                      }}
+                    >
+                      Login
+                    </Button>
+                    
+                    {/* Mobile Create Event */}
+                    <Button
+                      className="w-full"
+                      data-testid="mobile-button-create-event"
+                      onClick={() => {
+                        setLocation('/auth?tab=register');
+                        setIsMobileMenuOpen(false);
+                      }}
+                    >
+                      Create Your Event
+                    </Button>
+                  </>
+                )}
               </div>
             </div>
           </div>
