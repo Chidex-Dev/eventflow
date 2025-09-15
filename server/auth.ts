@@ -69,9 +69,15 @@ export function setupAuth(app: Express) {
   passport.deserializeUser(async (id: string, done) => {
     try {
       const user = await storage.getUser(id);
+      if (!user) {
+        // User was deleted, return false to indicate no user found
+        return done(null, false);
+      }
       done(null, user);
     } catch (error) {
-      done(error);
+      console.warn('Failed to deserialize user:', error.message);
+      // Don't throw errors, just indicate no user found
+      done(null, false);
     }
   });
 
