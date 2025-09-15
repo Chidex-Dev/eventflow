@@ -21,7 +21,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
   const navigation = user ? [
     { name: 'Home', href: '/' },
     { name: 'Dashboard', href: '/dashboard' },
-    { name: 'Referrals', href: '/#testimonials' }, // Reusing testimonials section for referrals
+    { name: 'Referrals', href: '/referrals' },
     { name: 'Pricing', href: '/pricing' }
   ] : [
     { name: 'Home', href: '/' },
@@ -184,7 +184,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
                 >
                   {item.name}
                 </button>
-              ) : (item.name === 'Testimonials' || item.name === 'Referrals') ? (
+              ) : item.name === 'Testimonials' ? (
                 <button
                   key={item.name}
                   onClick={handleTestimonialsClick}

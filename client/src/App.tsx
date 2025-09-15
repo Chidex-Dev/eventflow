@@ -12,6 +12,7 @@ import AuthPage from "@/pages/AuthPage";
 import ResetPassword from "@/pages/ResetPassword";
 import Account from "@/pages/Account";
 import Dashboard from "@/pages/Dashboard";
+import Referrals from "@/pages/Referrals";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/reset-password" component={ResetPassword} />
       <ProtectedRoute path="/account" component={Account} />
       <ProtectedRoute path="/dashboard" component={Dashboard} />
+      <ProtectedRoute path="/referrals" component={Referrals} />
       <Route component={NotFound} />
     </Switch>
   );
