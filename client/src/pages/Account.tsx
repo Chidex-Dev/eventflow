@@ -27,7 +27,7 @@ export default function Account() {
   const [showPasswordDialog, setShowPasswordDialog] = useState(false);
 
   if (!user) {
-    return null; // This should be handled by ProtectedRoute
+    return <div>Loading...</div>; // This should be handled by ProtectedRoute, but provide fallback
   }
 
   return (

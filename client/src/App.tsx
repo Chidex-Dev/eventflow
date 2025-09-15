@@ -10,6 +10,7 @@ import Home from "@/pages/Home";
 import Pricing from "@/pages/Pricing";
 import AuthPage from "@/pages/AuthPage";
 import ResetPassword from "@/pages/ResetPassword";
+import Account from "@/pages/Account";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -19,6 +20,7 @@ function Router() {
       <Route path="/pricing" component={Pricing} />
       <Route path="/auth" component={AuthPage} />
       <Route path="/reset-password" component={ResetPassword} />
+      <ProtectedRoute path="/account" component={Account} />
       <Route component={NotFound} />
     </Switch>
   );
