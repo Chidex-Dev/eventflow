@@ -31,98 +31,14 @@ export default function Dashboard() {
     return <div>Loading...</div>; // This should be handled by ProtectedRoute, but provide fallback
   }
 
-  // Mock event data for the dashboard
-  const events = [
-    {
-      id: 1,
-      title: "Sarah's Birthday Party",
-      date: "2025-10-15",
-      guests: 25,
-      photos: 43,
-      status: "active",
-      location: "Central Park"
-    },
-    {
-      id: 2,
-      title: "Company Annual Gathering",
-      date: "2025-11-20",
-      guests: 120,
-      photos: 0,
-      status: "planning",
-      location: "Conference Center"
-    }
-  ];
+  // Mock event data for the dashboard - temporarily empty to show empty states
+  const events: any[] = [];
 
-  // Upcoming events data
-  const upcomingEvents = [
-    {
-      id: 3,
-      title: "Holiday Christmas Party",
-      date: "2025-12-24",
-      time: "7:00 PM",
-      guests: 50,
-      location: "Community Hall",
-      daysUntil: Math.ceil((new Date("2025-12-24").getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
-    },
-    {
-      id: 4,
-      title: "New Year's Celebration",
-      date: "2025-12-31",
-      time: "10:00 PM",
-      guests: 80,
-      location: "Rooftop Venue",
-      daysUntil: Math.ceil((new Date("2025-12-31").getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
-    },
-    {
-      id: 5,
-      title: "Wedding Anniversary",
-      date: "2026-01-15",
-      time: "6:00 PM",
-      guests: 35,
-      location: "Garden Restaurant",
-      daysUntil: Math.ceil((new Date("2026-01-15").getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
-    }
-  ];
+  // Upcoming events data - temporarily empty to show empty states
+  const upcomingEvents: any[] = [];
 
-  // Recent activity data
-  const recentActivity = [
-    {
-      id: 1,
-      type: 'photo_upload',
-      guestName: 'Emma Johnson',
-      eventTitle: "Sarah's Birthday Party",
-      photoCount: 5,
-      timeAgo: '2 hours ago',
-      avatar: 'EJ'
-    },
-    {
-      id: 2,
-      type: 'photo_upload',
-      guestName: 'Michael Chen',
-      eventTitle: "Sarah's Birthday Party",
-      photoCount: 3,
-      timeAgo: '4 hours ago',
-      avatar: 'MC'
-    },
-    {
-      id: 3,
-      type: 'photo_upload',
-      guestName: 'Sarah Williams',
-      eventTitle: "Company Annual Gathering",
-      photoCount: 8,
-      timeAgo: '1 day ago',
-      avatar: 'SW'
-    },
-    {
-      id: 4,
-      type: 'photo_upload',
-      guestName: 'David Rodriguez',
-      eventTitle: "Company Annual Gathering",
-      photoCount: 2,
-      timeAgo: '2 days ago',
-      avatar: 'DR'
-    }
-  ];
+  // Recent activity data - temporarily empty to show empty states
+  const recentActivity: any[] = [];
 
   return (
     <div className="min-h-screen bg-background">
@@ -208,7 +124,7 @@ export default function Dashboard() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {upcomingEvents.map((event) => (
+              {upcomingEvents.length > 0 ? upcomingEvents.map((event) => (
                 <Card key={event.id} className="hover-elevate" data-testid={`card-upcoming-event-${event.id}`}>
                   <CardHeader className="pb-3">
                     <div className="flex items-center justify-between mb-2">
@@ -245,7 +161,27 @@ export default function Dashboard() {
                     </Button>
                   </CardContent>
                 </Card>
-              ))}
+              )) : (
+                <div className="col-span-full">
+                  <Card className="border-dashed" data-testid="card-no-upcoming-events">
+                    <CardContent className="flex flex-col items-center justify-center py-12">
+                      <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mb-4">
+                        <Calendar className="h-8 w-8 text-muted-foreground" />
+                      </div>
+                      <h3 className="text-lg font-semibold mb-2" data-testid="text-no-upcoming-events-title">
+                        No Upcoming Events
+                      </h3>
+                      <p className="text-sm text-muted-foreground text-center mb-4">
+                        You don't have any upcoming events yet. Create your first event to get started!
+                      </p>
+                      <Button data-testid="button-create-first-upcoming-event">
+                        <Plus className="h-4 w-4 mr-2" />
+                        Create Your First Event
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+              )}
             </div>
           </div>
 
@@ -261,7 +197,7 @@ export default function Dashboard() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {events.map((event) => (
+              {events.length > 0 ? events.map((event) => (
                 <Card key={event.id} className="hover-elevate" data-testid={`card-event-${event.id}`}>
                   <CardHeader>
                     <div className="flex items-center justify-between">
@@ -304,25 +240,47 @@ export default function Dashboard() {
                     </div>
                   </CardContent>
                 </Card>
-              ))}
+              )) : (
+                <div className="col-span-full">
+                  <Card className="border-dashed" data-testid="card-no-completed-events">
+                    <CardContent className="flex flex-col items-center justify-center py-12">
+                      <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mb-4">
+                        <Clock className="h-8 w-8 text-muted-foreground" />
+                      </div>
+                      <h3 className="text-lg font-semibold mb-2" data-testid="text-no-completed-events-title">
+                        No Completed Events Yet
+                      </h3>
+                      <p className="text-sm text-muted-foreground text-center mb-4">
+                        Your completed events will appear here once you've hosted your celebrations.
+                      </p>
+                      <Button data-testid="button-create-first-completed-event">
+                        <Plus className="h-4 w-4 mr-2" />
+                        Create Your First Event
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+              )}
               
-              {/* Create New Event Card */}
-              <Card className="hover-elevate border-dashed" data-testid="card-create-new-event">
-                <CardContent className="flex flex-col items-center justify-center py-12">
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
-                    <Plus className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="text-lg font-semibold mb-2" data-testid="text-create-event-title">
-                    Create New Event
-                  </h3>
-                  <p className="text-sm text-muted-foreground text-center mb-4">
-                    Start planning your next celebration
-                  </p>
-                  <Button data-testid="button-create-new-event">
-                    Get Started
-                  </Button>
-                </CardContent>
-              </Card>
+              {/* Create New Event Card - Only show when there are events */}
+              {events.length > 0 && (
+                <Card className="hover-elevate border-dashed" data-testid="card-create-new-event">
+                  <CardContent className="flex flex-col items-center justify-center py-12">
+                    <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                      <Plus className="h-6 w-6 text-primary" />
+                    </div>
+                    <h3 className="text-lg font-semibold mb-2" data-testid="text-create-event-title">
+                      Create New Event
+                    </h3>
+                    <p className="text-sm text-muted-foreground text-center mb-4">
+                      Start planning your next celebration
+                    </p>
+                    <Button data-testid="button-create-new-event">
+                      Get Started
+                    </Button>
+                  </CardContent>
+                </Card>
+              )}
             </div>
           </div>
 
@@ -343,7 +301,7 @@ export default function Dashboard() {
             </div>
 
             <div className="space-y-3">
-              {recentActivity.map((activity) => (
+              {recentActivity.length > 0 ? recentActivity.map((activity) => (
                 <Card key={activity.id} className="hover-elevate" data-testid={`card-activity-${activity.id}`}>
                   <CardContent className="p-4">
                     <div className="flex items-center gap-4">
@@ -375,17 +333,37 @@ export default function Dashboard() {
                     </div>
                   </CardContent>
                 </Card>
-              ))}
+              )) : (
+                <Card className="border-dashed" data-testid="card-no-recent-activity">
+                  <CardContent className="flex flex-col items-center justify-center py-12">
+                    <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mb-4">
+                      <Bell className="h-8 w-8 text-muted-foreground" />
+                    </div>
+                    <h3 className="text-lg font-semibold mb-2" data-testid="text-no-recent-activity-title">
+                      No Recent Activity
+                    </h3>
+                    <p className="text-sm text-muted-foreground text-center mb-4">
+                      Guest activity like photo uploads will appear here once your events start happening.
+                    </p>
+                    <Button variant="outline" data-testid="button-create-event-for-activity">
+                      <Plus className="h-4 w-4 mr-2" />
+                      Create an Event
+                    </Button>
+                  </CardContent>
+                </Card>
+              )}
               
-              {/* View All Activity */}
-              <Card className="hover-elevate border-dashed" data-testid="card-view-all-activity">
-                <CardContent className="flex items-center justify-center py-6">
-                  <Button variant="ghost" className="flex items-center gap-2" data-testid="button-view-all-activity">
-                    <Bell className="h-4 w-4" />
-                    View All Activity
-                  </Button>
-                </CardContent>
-              </Card>
+              {/* View All Activity - Only show when there is activity */}
+              {recentActivity.length > 0 && (
+                <Card className="hover-elevate border-dashed" data-testid="card-view-all-activity">
+                  <CardContent className="flex items-center justify-center py-6">
+                    <Button variant="ghost" className="flex items-center gap-2" data-testid="button-view-all-activity">
+                      <Bell className="h-4 w-4" />
+                      View All Activity
+                    </Button>
+                  </CardContent>
+                </Card>
+              )}
             </div>
           </div>
         </div>
