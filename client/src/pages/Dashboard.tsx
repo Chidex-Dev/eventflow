@@ -46,6 +46,37 @@ export default function Dashboard() {
     }
   ];
 
+  // Upcoming events data
+  const upcomingEvents = [
+    {
+      id: 3,
+      title: "Holiday Christmas Party",
+      date: "2025-12-24",
+      time: "7:00 PM",
+      guests: 50,
+      location: "Community Hall",
+      daysUntil: Math.ceil((new Date("2025-12-24").getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
+    },
+    {
+      id: 4,
+      title: "New Year's Celebration",
+      date: "2025-12-31",
+      time: "10:00 PM",
+      guests: 80,
+      location: "Rooftop Venue",
+      daysUntil: Math.ceil((new Date("2025-12-31").getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
+    },
+    {
+      id: 5,
+      title: "Wedding Anniversary",
+      date: "2026-01-15",
+      time: "6:00 PM",
+      guests: 35,
+      location: "Garden Restaurant",
+      daysUntil: Math.ceil((new Date("2026-01-15").getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
+    }
+  ];
+
   return (
     <div className="min-h-screen bg-background">
       <Header isDark={isDark} onToggleTheme={() => setIsDark(!isDark)} />
@@ -107,6 +138,59 @@ export default function Dashboard() {
                 </p>
               </CardContent>
             </Card>
+          </div>
+
+          {/* Upcoming Events */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-semibold tracking-tight text-foreground" data-testid="text-upcoming-events-title">
+                Upcoming Events
+              </h2>
+              <Badge variant="outline" data-testid="badge-upcoming-count">
+                {upcomingEvents.length} events
+              </Badge>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {upcomingEvents.map((event) => (
+                <Card key={event.id} className="hover-elevate" data-testid={`card-upcoming-event-${event.id}`}>
+                  <CardHeader className="pb-3">
+                    <div className="flex items-center justify-between mb-2">
+                      <Badge variant="secondary" className="text-xs" data-testid={`badge-days-until-${event.id}`}>
+                        {event.daysUntil} days
+                      </Badge>
+                      <span className="text-xs text-muted-foreground" data-testid={`text-event-time-${event.id}`}>
+                        {event.time}
+                      </span>
+                    </div>
+                    <CardTitle className="text-base leading-tight" data-testid={`text-upcoming-event-title-${event.id}`}>
+                      {event.title}
+                    </CardTitle>
+                    <CardDescription className="text-sm">
+                      <div className="flex items-center gap-1 mb-1" data-testid={`text-upcoming-event-date-${event.id}`}>
+                        <Calendar className="h-3 w-3" />
+                        {new Date(event.date).toLocaleDateString()}
+                      </div>
+                      <div className="flex items-center gap-1" data-testid={`text-upcoming-event-location-${event.id}`}>
+                        <MapPin className="h-3 w-3" />
+                        {event.location}
+                      </div>
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="pt-0">
+                    <div className="flex items-center justify-between text-sm text-muted-foreground mb-3">
+                      <span className="flex items-center gap-1" data-testid={`text-upcoming-event-guests-${event.id}`}>
+                        <Users className="h-3 w-3" />
+                        {event.guests} guests
+                      </span>
+                    </div>
+                    <Button variant="outline" size="sm" className="w-full" data-testid={`button-view-upcoming-event-${event.id}`}>
+                      View Details
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
 
           {/* Recent Events */}
