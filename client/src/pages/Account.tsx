@@ -197,14 +197,91 @@ export default function Account() {
                     Customize your EventFlow experience
                   </CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <div className="text-center py-12 space-y-4">
-                    <Settings className="w-12 h-12 text-muted-foreground mx-auto" />
-                    <h3 className="text-lg font-medium text-foreground">Settings Coming Soon</h3>
-                    <p className="text-muted-foreground max-w-md mx-auto">
-                      We're working on bringing you more customization options for your 
-                      EventFlow experience.
-                    </p>
+                <CardContent className="space-y-6">
+                  {/* Password Settings */}
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <h3 className="text-lg font-medium text-foreground">Password</h3>
+                      <p className="text-sm text-muted-foreground">
+                        Update your password to keep your account secure
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-between p-4 border rounded-lg">
+                      <div className="space-y-1">
+                        <p className="text-sm font-medium text-foreground">Password</p>
+                        <p className="text-xs text-muted-foreground">
+                          Last updated: Recently
+                        </p>
+                      </div>
+                      <Button
+                        variant="outline"
+                        onClick={() => setShowChangePasswordDialog(true)}
+                        data-testid="button-settings-change-password"
+                      >
+                        <Shield className="h-4 w-4 mr-2" />
+                        Change Password
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Notifications Settings */}
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <h3 className="text-lg font-medium text-foreground">Notifications</h3>
+                      <p className="text-sm text-muted-foreground">
+                        Manage how you receive notifications
+                      </p>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-4 border rounded-lg">
+                        <div className="space-y-1">
+                          <p className="text-sm font-medium text-foreground">Email Notifications</p>
+                          <p className="text-xs text-muted-foreground">
+                            Receive updates about your events via email
+                          </p>
+                        </div>
+                        <Badge variant="secondary">Coming Soon</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-4 border rounded-lg">
+                        <div className="space-y-1">
+                          <p className="text-sm font-medium text-foreground">Event Reminders</p>
+                          <p className="text-xs text-muted-foreground">
+                            Get reminded about upcoming events
+                          </p>
+                        </div>
+                        <Badge variant="secondary">Coming Soon</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Privacy Settings */}
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <h3 className="text-lg font-medium text-foreground">Privacy</h3>
+                      <p className="text-sm text-muted-foreground">
+                        Control your privacy and data preferences
+                      </p>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-4 border rounded-lg">
+                        <div className="space-y-1">
+                          <p className="text-sm font-medium text-foreground">Profile Visibility</p>
+                          <p className="text-xs text-muted-foreground">
+                            Control who can see your profile information
+                          </p>
+                        </div>
+                        <Badge variant="secondary">Coming Soon</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-4 border rounded-lg">
+                        <div className="space-y-1">
+                          <p className="text-sm font-medium text-foreground">Data Export</p>
+                          <p className="text-xs text-muted-foreground">
+                            Download your account data
+                          </p>
+                        </div>
+                        <Badge variant="secondary">Coming Soon</Badge>
+                      </div>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
