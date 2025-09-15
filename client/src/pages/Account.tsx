@@ -18,21 +18,70 @@ import {
   Users,
   Settings,
   Eye,
-  EyeOff
+  EyeOff,
+  Trash2,
+  AlertTriangle
 } from 'lucide-react';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import ChangePasswordDialog from '@/components/ChangePasswordDialog';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { useToast } from '@/hooks/use-toast';
+import { apiRequest } from '@/lib/queryClient';
+import { useLocation } from 'wouter';
 
 export default function Account() {
   const { user, logoutMutation } = useAuth();
   const { theme, setTheme } = useTheme();
   const [activeTab, setActiveTab] = useState('profile');
   const [showChangePasswordDialog, setShowChangePasswordDialog] = useState(false);
+  const [showDeleteAccountDialog, setShowDeleteAccountDialog] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const { toast } = useToast();
+  const [, setLocation] = useLocation();
 
   const handleToggleTheme = () => {
     const newTheme = theme === 'dark' ? 'light' : 'dark';
     setTheme(newTheme);
+  };
+
+  const handleDeleteAccount = async () => {
+    setIsDeleting(true);
+    try {
+      const response = await apiRequest('DELETE', '/api/delete-account');
+      
+      if (response.ok) {
+        toast({
+          title: 'Account Deleted',
+          description: 'Your account has been permanently deleted.',
+        });
+        
+        // Logout and redirect to home page
+        await logoutMutation.mutateAsync();
+        setLocation('/');
+      } else {
+        const error = await response.json();
+        throw new Error(error.error || 'Failed to delete account');
+      }
+    } catch (error) {
+      toast({
+        title: 'Error',
+        description: error instanceof Error ? error.message : 'Failed to delete account. Please try again.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsDeleting(false);
+      setShowDeleteAccountDialog(false);
+    }
   };
 
   if (!user) {
@@ -283,6 +332,37 @@ export default function Account() {
                       </div>
                     </div>
                   </div>
+
+                  {/* Account Settings */}
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <h3 className="text-lg font-medium text-foreground">Account</h3>
+                      <p className="text-sm text-muted-foreground">
+                        Manage your account and data
+                      </p>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-4 border border-destructive/20 rounded-lg bg-destructive/5">
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2">
+                            <AlertTriangle className="h-4 w-4 text-destructive" />
+                            <p className="text-sm font-medium text-foreground">Delete Account</p>
+                          </div>
+                          <p className="text-xs text-muted-foreground">
+                            Permanently delete your account and all associated data
+                          </p>
+                        </div>
+                        <Button
+                          variant="destructive"
+                          onClick={() => setShowDeleteAccountDialog(true)}
+                          data-testid="button-delete-account"
+                        >
+                          <Trash2 className="h-4 w-4 mr-2" />
+                          Delete Account
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
             </TabsContent>
@@ -339,6 +419,45 @@ export default function Account() {
         isOpen={showChangePasswordDialog}
         onClose={() => setShowChangePasswordDialog(false)}
       />
+
+      {/* Delete Account Confirmation Dialog */}
+      <AlertDialog open={showDeleteAccountDialog} onOpenChange={setShowDeleteAccountDialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="flex items-center gap-2">
+              <AlertTriangle className="h-5 w-5 text-destructive" />
+              Delete Account
+            </AlertDialogTitle>
+            <AlertDialogDescription className="space-y-2">
+              <p>
+                Are you sure you want to delete your account? This action is permanent and cannot be undone.
+              </p>
+              <p className="font-medium">
+                This will permanently delete:
+              </p>
+              <ul className="list-disc list-inside text-sm space-y-1 ml-4">
+                <li>Your account and profile information</li>
+                <li>All your events and event data</li>
+                <li>Your photos and shared content</li>
+                <li>Your billing history and subscriptions</li>
+              </ul>
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel data-testid="button-cancel-delete">
+              Cancel
+            </AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleDeleteAccount}
+              disabled={isDeleting}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              data-testid="button-confirm-delete"
+            >
+              {isDeleting ? 'Deleting...' : 'Delete Account'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       
       {/* Footer */}
       <Footer hideCTA={true} />

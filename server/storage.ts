@@ -17,6 +17,7 @@ export interface IStorage {
   getUserByEmail(email: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
   updateUserPassword(userId: string, hashedPassword: string): Promise<void>;
+  deleteUser(userId: string): Promise<void>;
   createPasswordResetToken(token: InsertPasswordResetToken): Promise<PasswordResetToken>;
   getPasswordResetToken(token: string): Promise<PasswordResetToken | undefined>;
   deletePasswordResetToken(token: string): Promise<void>;
@@ -62,6 +63,13 @@ export class DatabaseStorage implements IStorage {
     await db
       .update(users)
       .set({ password: hashedPassword })
+      .where(eq(users.id, userId));
+  }
+
+  async deleteUser(userId: string): Promise<void> {
+    // Note: This will cascade delete related records due to foreign key constraints
+    await db
+      .delete(users)
       .where(eq(users.id, userId));
   }
 
@@ -193,6 +201,21 @@ export class MemStorage implements IStorage {
       user.password = hashedPassword;
       this.users.set(userId, user);
     }
+  }
+
+  async deleteUser(userId: string): Promise<void> {
+    // Delete user and all related data
+    this.users.delete(userId);
+    // Also delete user's events
+    const userEvents = Array.from(this.events.entries())
+      .filter(([, event]) => event.userId === userId)
+      .map(([id]) => id);
+    userEvents.forEach(eventId => this.events.delete(eventId));
+    // Delete user's password reset tokens
+    const userTokens = Array.from(this.passwordResetTokens.entries())
+      .filter(([, token]) => token.userId === userId)
+      .map(([tokenKey]) => tokenKey);
+    userTokens.forEach(tokenKey => this.passwordResetTokens.delete(tokenKey));
   }
 
   async createPasswordResetToken(insertToken: InsertPasswordResetToken): Promise<PasswordResetToken> {

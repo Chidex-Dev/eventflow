@@ -121,6 +121,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Delete user account
+  app.delete("/api/delete-account", async (req, res) => {
+    try {
+      // Check if user is authenticated
+      if (!req.isAuthenticated()) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const user = req.user!;
+      
+      // Delete the user account and all associated data
+      await storage.deleteUser(user.id);
+      
+      // Destroy the session
+      req.session.destroy((err) => {
+        if (err) {
+          console.error('Session destruction error:', err);
+        }
+      });
+      
+      res.status(200).json({ message: "Account deleted successfully" });
+    } catch (error) {
+      console.error('Delete account error:', error);
+      res.status(500).json({ error: "Failed to delete account" });
+    }
+  });
+
   // Stripe payment routes for EventFlow pricing plans
   
   // Create subscription for paid plans (Dream Event, Grand Celebration)
