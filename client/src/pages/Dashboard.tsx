@@ -16,11 +16,16 @@ import {
 } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { useState } from 'react';
+import { useTheme } from '@/components/ThemeProvider';
 
 export default function Dashboard() {
   const { user } = useAuth();
-  const [isDark, setIsDark] = useState(false);
+  const { theme, setTheme } = useTheme();
+  
+  const handleToggleTheme = () => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+  };
 
   if (!user) {
     return <div>Loading...</div>; // This should be handled by ProtectedRoute, but provide fallback
@@ -121,7 +126,10 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header isDark={isDark} onToggleTheme={() => setIsDark(!isDark)} />
+      <Header 
+        isDark={theme === 'dark'} 
+        onToggleTheme={handleToggleTheme} 
+      />
       
       {/* Main Content */}
       <div className="container mx-auto px-6 py-8 max-w-6xl">
