@@ -329,9 +329,14 @@ export default function Dashboard() {
           {/* Recent Activity */}
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-2xl font-semibold tracking-tight text-foreground" data-testid="text-recent-activity-title">
-                Recent Activity
-              </h2>
+              <div className="space-y-1">
+                <h2 className="text-2xl font-semibold tracking-tight text-foreground" data-testid="text-recent-activity-title">
+                  Recent Activity
+                </h2>
+                <p className="text-muted-foreground" data-testid="text-recent-activity-subtitle">
+                  Latest updates from your events
+                </p>
+              </div>
               <Badge variant="outline" data-testid="badge-activity-count">
                 {recentActivity.length} notifications
               </Badge>
