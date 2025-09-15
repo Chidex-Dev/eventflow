@@ -4,6 +4,7 @@ import Stripe from "stripe";
 import { z } from "zod";
 import { storage } from "./storage";
 import { setupAuth } from "./auth";
+import { insertEventSchema } from "@shared/schema";
 
 // Initialize Stripe lazily to avoid startup crashes in demo mode
 let stripe: Stripe | null = null;
@@ -68,6 +69,57 @@ const createPaymentIntentSchema = z.object({
 export async function registerRoutes(app: Express): Promise<Server> {
   // Setup authentication routes: /api/register, /api/login, /api/logout, /api/user
   setupAuth(app);
+
+  // Event management routes
+  
+  // Create a new event
+  app.post("/api/events", async (req, res) => {
+    try {
+      // Check if user is authenticated
+      if (!req.isAuthenticated()) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const validationResult = insertEventSchema.safeParse(req.body);
+      if (!validationResult.success) {
+        return res.status(400).json({ 
+          error: "Invalid event data",
+          details: validationResult.error.errors
+        });
+      }
+
+      const eventData = validationResult.data;
+      const user = req.user!;
+      
+      const event = await storage.createEvent({
+        ...eventData,
+        userId: user.id
+      });
+      
+      res.status(201).json(event);
+    } catch (error) {
+      console.error('Create event error:', error);
+      res.status(500).json({ error: "Failed to create event" });
+    }
+  });
+
+  // Get user's events
+  app.get("/api/events", async (req, res) => {
+    try {
+      // Check if user is authenticated
+      if (!req.isAuthenticated()) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const user = req.user!;
+      const events = await storage.getUserEvents(user.id);
+      
+      res.json(events);
+    } catch (error) {
+      console.error('Get events error:', error);
+      res.status(500).json({ error: "Failed to fetch events" });
+    }
+  });
 
   // Stripe payment routes for EventFlow pricing plans
   

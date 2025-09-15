@@ -16,6 +16,21 @@ export const passwordResetTokens = pgTable("password_reset_tokens", {
   expiresAt: timestamp("expires_at").notNull(),
 });
 
+export const events = pgTable("events", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  title: text("title").notNull(),
+  description: text("description"),
+  eventDate: timestamp("event_date").notNull(),
+  eventTime: text("event_time").notNull(),
+  location: text("location").notNull(),
+  expectedGuests: varchar("expected_guests").notNull(),
+  eventType: text("event_type").notNull(),
+  status: text("status").notNull().default("planning"),
+  createdAt: timestamp("created_at").notNull().default(sql`now()`),
+  updatedAt: timestamp("updated_at").notNull().default(sql`now()`),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   email: true,
   password: true,
@@ -49,10 +64,30 @@ export const changePasswordSchema = z.object({
   newPassword: z.string().min(6, "New password must be at least 6 characters"),
 });
 
+export const insertEventSchema = createInsertSchema(events).pick({
+  title: true,
+  description: true,
+  eventDate: true,
+  eventTime: true,
+  location: true,
+  expectedGuests: true,
+  eventType: true,
+}).extend({
+  title: z.string().min(1, "Event title is required").max(100, "Title must be less than 100 characters"),
+  description: z.string().optional(),
+  eventDate: z.string().min(1, "Event date is required"),
+  eventTime: z.string().min(1, "Event time is required"),
+  location: z.string().min(1, "Location is required").max(200, "Location must be less than 200 characters"),
+  expectedGuests: z.string().min(1, "Expected guests is required"),
+  eventType: z.string().min(1, "Event type is required"),
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 export type InsertPasswordResetToken = z.infer<typeof insertPasswordResetTokenSchema>;
 export type PasswordResetToken = typeof passwordResetTokens.$inferSelect;
+export type Event = typeof events.$inferSelect;
+export type InsertEvent = z.infer<typeof insertEventSchema>;
 export type ForgotPasswordData = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordData = z.infer<typeof resetPasswordSchema>;
 export type ChangePasswordData = z.infer<typeof changePasswordSchema>;

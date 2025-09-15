@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -16,15 +17,26 @@ import {
 } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import CreateEventDialog from '@/components/CreateEventDialog';
 import { useTheme } from '@/components/ThemeProvider';
 
 export default function Dashboard() {
   const { user } = useAuth();
   const { theme, setTheme } = useTheme();
+  const [showCreateEventDialog, setShowCreateEventDialog] = useState(false);
   
   const handleToggleTheme = () => {
     const newTheme = theme === 'dark' ? 'light' : 'dark';
     setTheme(newTheme);
+  };
+
+  const handleCreateEvent = () => {
+    setShowCreateEventDialog(true);
+  };
+
+  const handleEventCreated = () => {
+    // Event successfully created - could refresh data here if needed
+    console.log('Event created successfully!');
   };
 
   if (!user) {
@@ -60,7 +72,11 @@ export default function Dashboard() {
                 Manage your events and create unforgettable memories
               </p>
             </div>
-            <Button data-testid="button-create-event" className="flex items-center gap-2">
+            <Button 
+              onClick={handleCreateEvent}
+              data-testid="button-create-event" 
+              className="flex items-center gap-2"
+            >
               <Plus className="h-4 w-4" />
               Create New Event
             </Button>
@@ -174,7 +190,10 @@ export default function Dashboard() {
                       <p className="text-sm text-muted-foreground text-center mb-4">
                         You don't have any upcoming events yet. Create your first event to get started!
                       </p>
-                      <Button data-testid="button-create-first-upcoming-event">
+                      <Button 
+                        onClick={handleCreateEvent}
+                        data-testid="button-create-first-upcoming-event"
+                      >
                         <Plus className="h-4 w-4 mr-2" />
                         Create Your First Event
                       </Button>
@@ -253,7 +272,10 @@ export default function Dashboard() {
                       <p className="text-sm text-muted-foreground text-center mb-4">
                         Your completed events will appear here once you've hosted your celebrations.
                       </p>
-                      <Button data-testid="button-create-first-completed-event">
+                      <Button 
+                        onClick={handleCreateEvent}
+                        data-testid="button-create-first-completed-event"
+                      >
                         <Plus className="h-4 w-4 mr-2" />
                         Create Your First Event
                       </Button>
@@ -275,7 +297,10 @@ export default function Dashboard() {
                     <p className="text-sm text-muted-foreground text-center mb-4">
                       Start planning your next celebration
                     </p>
-                    <Button data-testid="button-create-new-event">
+                    <Button 
+                      onClick={handleCreateEvent}
+                      data-testid="button-create-new-event"
+                    >
                       Get Started
                     </Button>
                   </CardContent>
@@ -345,7 +370,11 @@ export default function Dashboard() {
                     <p className="text-sm text-muted-foreground text-center mb-4">
                       Guest activity like photo uploads will appear here once your events start happening.
                     </p>
-                    <Button variant="outline" data-testid="button-create-event-for-activity">
+                    <Button 
+                      variant="outline" 
+                      onClick={handleCreateEvent}
+                      data-testid="button-create-event-for-activity"
+                    >
                       <Plus className="h-4 w-4 mr-2" />
                       Create an Event
                     </Button>
@@ -370,6 +399,13 @@ export default function Dashboard() {
       </div>
 
       <Footer hideCTA={true} />
+      
+      {/* Create Event Dialog */}
+      <CreateEventDialog 
+        isOpen={showCreateEventDialog}
+        onClose={() => setShowCreateEventDialog(false)}
+        onEventCreated={handleEventCreated}
+      />
     </div>
   );
 }
