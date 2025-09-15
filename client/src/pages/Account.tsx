@@ -20,6 +20,7 @@ import {
   EyeOff
 } from 'lucide-react';
 import ForgotPasswordDialog from '@/components/ForgotPasswordDialog';
+import Footer from '@/components/Footer';
 
 export default function Account() {
   const { user, logoutMutation } = useAuth();
@@ -275,6 +276,9 @@ export default function Account() {
         isOpen={showPasswordDialog}
         onClose={() => setShowPasswordDialog(false)}
       />
+      
+      {/* Footer */}
+      <Footer />
     </div>
   );
 }
