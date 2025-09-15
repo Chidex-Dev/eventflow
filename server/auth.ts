@@ -5,7 +5,7 @@ import session from "express-session";
 import { scrypt, randomBytes, timingSafeEqual } from "crypto";
 import { promisify } from "util";
 import { storage } from "./storage";
-import { User as SelectUser, insertUserSchema, forgotPasswordSchema, resetPasswordSchema } from "@shared/schema";
+import { User as SelectUser, insertUserSchema, forgotPasswordSchema, resetPasswordSchema, changePasswordSchema } from "@shared/schema";
 import { sendEmail, generatePasswordResetEmail } from "./email";
 
 declare global {
@@ -218,6 +218,50 @@ export function setupAuth(app: Express) {
     } catch (error) {
       console.error('Reset password error:', error);
       res.status(500).json({ error: "Password reset failed" });
+    }
+  });
+
+  // Change password endpoint for authenticated users
+  app.post("/api/change-password", async (req, res) => {
+    try {
+      // Check if user is authenticated
+      if (!req.isAuthenticated()) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const validationResult = changePasswordSchema.safeParse(req.body);
+      if (!validationResult.success) {
+        return res.status(400).json({ 
+          error: "Invalid request data",
+          details: validationResult.error.errors
+        });
+      }
+
+      const { currentPassword, newPassword } = validationResult.data;
+      const user = req.user!;
+      
+      // Get current user from database to verify current password
+      const dbUser = await storage.getUserByEmail(user.email);
+      if (!dbUser) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      // Verify current password
+      const isCurrentPasswordValid = await comparePasswords(currentPassword, dbUser.password);
+      if (!isCurrentPasswordValid) {
+        return res.status(400).json({ error: "Current password is incorrect" });
+      }
+
+      // Hash new password
+      const hashedNewPassword = await hashPassword(newPassword);
+      
+      // Update user password
+      await storage.updateUserPassword(user.id, hashedNewPassword);
+      
+      res.status(200).json({ message: "Password changed successfully" });
+    } catch (error) {
+      console.error('Change password error:', error);
+      res.status(500).json({ error: "Password change failed" });
     }
   });
 }

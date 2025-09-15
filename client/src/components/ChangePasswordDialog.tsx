@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
+import { apiRequest } from '@/lib/queryClient';
 import { Eye, EyeOff, Shield } from 'lucide-react';
 
 interface ChangePasswordDialogProps {
@@ -60,23 +61,30 @@ export default function ChangePasswordDialog({ isOpen, onClose }: ChangePassword
 
     setIsLoading(true);
     try {
-      // Mock API call - in real app this would call the backend
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      toast({
-        title: "Password Changed",
-        description: "Your password has been successfully updated",
+      const response = await apiRequest("POST", "/api/change-password", {
+        currentPassword,
+        newPassword
       });
       
-      // Reset form and close dialog
-      setCurrentPassword('');
-      setNewPassword('');
-      setConfirmPassword('');
-      onClose();
+      if (response.ok) {
+        toast({
+          title: "Password Changed",
+          description: "Your password has been successfully updated",
+        });
+        
+        // Reset form and close dialog
+        setCurrentPassword('');
+        setNewPassword('');
+        setConfirmPassword('');
+        onClose();
+      } else {
+        const error = await response.json();
+        throw new Error(error.error || "Failed to change password");
+      }
     } catch (error) {
       toast({
         title: "Error",
-        description: "Failed to change password. Please try again.",
+        description: error instanceof Error ? error.message : "Failed to change password. Please try again.",
         variant: "destructive"
       });
     } finally {
