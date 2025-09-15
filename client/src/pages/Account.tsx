@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useAuth } from '@/hooks/use-auth';
+import { useTheme } from '@/components/ThemeProvider';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -25,8 +26,14 @@ import Footer from '@/components/Footer';
 
 export default function Account() {
   const { user, logoutMutation } = useAuth();
+  const { theme, setTheme } = useTheme();
   const [activeTab, setActiveTab] = useState('profile');
   const [showPasswordDialog, setShowPasswordDialog] = useState(false);
+
+  const handleToggleTheme = () => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+  };
 
   if (!user) {
     return <div>Loading...</div>; // This should be handled by ProtectedRoute, but provide fallback
@@ -34,7 +41,10 @@ export default function Account() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      <Header 
+        isDark={theme === 'dark'} 
+        onToggleTheme={handleToggleTheme} 
+      />
 
       {/* Content */}
       <div className="container mx-auto px-6 py-8 max-w-6xl">

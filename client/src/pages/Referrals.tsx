@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/hooks/use-auth';
 import { useToast } from '@/hooks/use-toast';
+import { useTheme } from '@/components/ThemeProvider';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Send, Users, DollarSign, Wallet, Gift, UserPlus, Award, CreditCard } from 'lucide-react';
@@ -13,8 +14,14 @@ import { Send, Users, DollarSign, Wallet, Gift, UserPlus, Award, CreditCard } fr
 export default function Referrals() {
   const { user } = useAuth();
   const { toast } = useToast();
+  const { theme, setTheme } = useTheme();
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+
+  const handleToggleTheme = () => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+  };
 
   // Mock referral data - in real app this would come from API
   const referralStats = {
@@ -86,7 +93,10 @@ export default function Referrals() {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      <Header 
+        isDark={theme === 'dark'} 
+        onToggleTheme={handleToggleTheme} 
+      />
       
       <div className="container mx-auto px-4 py-16">
         {/* Header Section */}
