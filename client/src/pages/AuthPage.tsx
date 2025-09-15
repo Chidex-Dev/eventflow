@@ -11,6 +11,7 @@ import { insertUserSchema, type InsertUser } from "@shared/schema";
 import { useAuth } from "@/hooks/use-auth";
 import { Redirect, useLocation } from "wouter";
 import { Sparkles, Users, Camera, Calendar, Gift, Eye, EyeOff } from "lucide-react";
+import ForgotPasswordDialog from "@/components/ForgotPasswordDialog";
 
 const loginSchema = insertUserSchema.pick({ email: true, password: true });
 type LoginData = typeof loginSchema._output;
@@ -21,6 +22,7 @@ export default function AuthPage() {
   const [activeTab, setActiveTab] = useState("login");
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [showRegisterPassword, setShowRegisterPassword] = useState(false);
+  const [showForgotPasswordDialog, setShowForgotPasswordDialog] = useState(false);
 
   // Set initial tab based on URL parameter
   useEffect(() => {
@@ -176,6 +178,7 @@ export default function AuthPage() {
                     <button
                       type="button"
                       className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      onClick={() => setShowForgotPasswordDialog(true)}
                       data-testid="button-forgot-password"
                     >
                       Forgot your password?
@@ -323,6 +326,12 @@ export default function AuthPage() {
           </div>
         </div>
       </div>
+
+      {/* Forgot Password Dialog */}
+      <ForgotPasswordDialog 
+        isOpen={showForgotPasswordDialog}
+        onClose={() => setShowForgotPasswordDialog(false)}
+      />
     </div>
   );
 }
