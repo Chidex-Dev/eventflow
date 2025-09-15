@@ -17,7 +17,13 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
   const [isFAQActive, setIsFAQActive] = useState(false);
   const { user, logoutMutation } = useAuth();
 
-  const navigation = [
+  // Different navigation items based on authentication state
+  const navigation = user ? [
+    { name: 'Home', href: '/' },
+    { name: 'Dashboard', href: '/dashboard' },
+    { name: 'Referrals', href: '/#testimonials' }, // Reusing testimonials section for referrals
+    { name: 'Pricing', href: '/pricing' }
+  ] : [
     { name: 'Home', href: '/' },
     { name: 'How It Works', href: '/#how-it-works' },
     { name: 'Testimonials', href: '/#testimonials' },
@@ -178,7 +184,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
                 >
                   {item.name}
                 </button>
-              ) : item.name === 'Testimonials' ? (
+              ) : (item.name === 'Testimonials' || item.name === 'Referrals') ? (
                 <button
                   key={item.name}
                   onClick={handleTestimonialsClick}
@@ -322,7 +328,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
                   >
                     {item.name}
                   </button>
-                ) : item.name === 'Testimonials' ? (
+                ) : (item.name === 'Testimonials' || item.name === 'Referrals') ? (
                   <button
                     key={item.name}
                     onClick={handleTestimonialsClick}
