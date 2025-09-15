@@ -278,7 +278,7 @@ export default function Account() {
       />
       
       {/* Footer */}
-      <Footer />
+      <Footer hideCTA={true} />
     </div>
   );
 }

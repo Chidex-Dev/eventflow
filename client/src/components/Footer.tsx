@@ -14,7 +14,11 @@ import {
 } from 'lucide-react';
 import { SiPinterest } from 'react-icons/si';
 
-export default function Footer() {
+interface FooterProps {
+  hideCTA?: boolean;
+}
+
+export default function Footer({ hideCTA = false }: FooterProps) {
   const footerLinks = {
     planning: [
       { name: 'Wedding Planning', href: '/weddings' },
@@ -51,7 +55,8 @@ export default function Footer() {
   return (
     <footer className="bg-card/50 border-t border-card-border">
       {/* CTA Section */}
-      <div className="border-b border-card-border">
+      {!hideCTA && (
+        <div className="border-b border-card-border">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <div className="max-w-4xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -109,7 +114,8 @@ export default function Footer() {
             </div>
           </div>
         </div>
-      </div>
+        </div>
+      )}
 
       {/* Main Footer */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
