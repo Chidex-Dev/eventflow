@@ -199,11 +199,11 @@ export default function Dashboard() {
             </div>
           </div>
 
-          {/* Recent Events */}
+          {/* Completed Events */}
           <div className="space-y-4">
             <div>
-              <h2 className="text-2xl font-semibold tracking-tight text-foreground" data-testid="text-recent-events-title">
-                Your Events
+              <h2 className="text-2xl font-semibold tracking-tight text-foreground" data-testid="text-completed-events-title">
+                Completed Events
               </h2>
             </div>
 
