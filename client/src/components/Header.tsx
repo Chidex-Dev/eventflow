@@ -313,6 +313,20 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
               </Button>
             )}
 
+            {/* Mobile My Account Button - Only show if logged in */}
+            {user && (
+              <Button
+                variant="default"
+                size="sm"
+                data-testid="button-mobile-account"
+                className="md:hidden font-medium"
+                onClick={() => setLocation('/account')}
+              >
+                <User className="w-4 h-4 mr-2" />
+                My Account
+              </Button>
+            )}
+
             {/* Mobile Menu Toggle */}
             <Button
               variant="ghost"
