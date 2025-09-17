@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { useAuth } from '@/hooks/use-auth';
+import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Event } from '@shared/schema';
 import { 
   Sparkles, 
   Camera, 
@@ -43,13 +45,41 @@ export default function Dashboard() {
     return <div>Loading...</div>; // This should be handled by ProtectedRoute, but provide fallback
   }
 
-  // Mock event data for the dashboard - temporarily empty to show empty states
-  const events: any[] = [];
+  // Fetch events from database using React Query
+  const { data: events = [], isLoading, error } = useQuery<Event[]>({
+    queryKey: ['/api/events'],
+    enabled: !!user, // Only fetch when user is authenticated
+  });
 
-  // Upcoming events data - temporarily empty to show empty states
-  const upcomingEvents: any[] = [];
+  // Helper function to combine date and time into a Date object
+  const combineDateTime = (eventDate: Date, eventTime: string): Date => {
+    const date = new Date(eventDate);
+    const [hours, minutes] = eventTime.split(':').map(Number);
+    date.setHours(hours, minutes, 0, 0);
+    return date;
+  };
 
-  // Recent activity data - temporarily empty to show empty states
+  // Compute upcoming and completed events based on current date/time
+  const now = new Date();
+  const upcomingEvents = events.filter(event => {
+    const eventDateTime = combineDateTime(event.eventDate, event.eventTime);
+    return eventDateTime >= now;
+  }).sort((a, b) => {
+    const aDateTime = combineDateTime(a.eventDate, a.eventTime);
+    const bDateTime = combineDateTime(b.eventDate, b.eventTime);
+    return aDateTime.getTime() - bDateTime.getTime();
+  });
+
+  const completedEvents = events.filter(event => {
+    const eventDateTime = combineDateTime(event.eventDate, event.eventTime);
+    return eventDateTime < now;
+  }).sort((a, b) => {
+    const aDateTime = combineDateTime(a.eventDate, a.eventTime);
+    const bDateTime = combineDateTime(b.eventDate, b.eventTime);
+    return bDateTime.getTime() - aDateTime.getTime(); // Most recent first
+  });
+
+  // Mock recent activity data - will be implemented later when photo/guest features are added
   const recentActivity: any[] = [];
 
   return (
@@ -104,7 +134,16 @@ export default function Dashboard() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold" data-testid="text-total-guests">
-                  {events.reduce((sum, event) => sum + event.guests, 0)}
+                  {events.reduce((sum, event) => {
+                    // Convert guest range to approximate number for display
+                    const guestRange = event.expectedGuests;
+                    if (guestRange === "500+") return sum + 500;
+                    const match = guestRange.match(/^(\d+)-(\d+)$/);
+                    if (match) {
+                      return sum + Math.ceil((parseInt(match[1]) + parseInt(match[2])) / 2);
+                    }
+                    return sum + 1; // fallback for "1-10" etc.
+                  }, 0)}
                 </div>
                 <p className="text-xs text-muted-foreground">
                   Across all events
@@ -119,7 +158,8 @@ export default function Dashboard() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold" data-testid="text-total-photos">
-                  {events.reduce((sum, event) => sum + event.photos, 0)}
+                  {/* Photos feature not implemented yet */}
+                  0
                 </div>
                 <p className="text-xs text-muted-foreground">
                   Memories captured
@@ -145,10 +185,10 @@ export default function Dashboard() {
                   <CardHeader className="pb-3">
                     <div className="flex items-center justify-between mb-2">
                       <Badge variant="secondary" className="text-xs" data-testid={`badge-days-until-${event.id}`}>
-                        {event.daysUntil} days
+                        {Math.ceil((combineDateTime(event.eventDate, event.eventTime).getTime() - now.getTime()) / (1000 * 60 * 60 * 24))} days
                       </Badge>
                       <span className="text-xs text-muted-foreground" data-testid={`text-event-time-${event.id}`}>
-                        {event.time}
+                        {event.eventTime}
                       </span>
                     </div>
                     <CardTitle className="text-base leading-tight" data-testid={`text-upcoming-event-title-${event.id}`}>
@@ -157,7 +197,7 @@ export default function Dashboard() {
                     <CardDescription className="text-sm">
                       <div className="flex items-center gap-1 mb-1" data-testid={`text-upcoming-event-date-${event.id}`}>
                         <Calendar className="h-3 w-3" />
-                        {new Date(event.date).toLocaleDateString()}
+                        {new Date(event.eventDate).toLocaleDateString()}
                       </div>
                       <div className="flex items-center gap-1" data-testid={`text-upcoming-event-location-${event.id}`}>
                         <MapPin className="h-3 w-3" />
@@ -169,7 +209,7 @@ export default function Dashboard() {
                     <div className="flex items-center justify-between text-sm text-muted-foreground mb-3">
                       <span className="flex items-center gap-1" data-testid={`text-upcoming-event-guests-${event.id}`}>
                         <Users className="h-3 w-3" />
-                        {event.guests} guests
+                        {event.expectedGuests} guests
                       </span>
                     </div>
                     <Button variant="outline" size="sm" className="w-full" data-testid={`button-view-upcoming-event-${event.id}`}>
@@ -211,12 +251,12 @@ export default function Dashboard() {
                 Completed Events
               </h2>
               <Badge variant="outline" data-testid="badge-completed-count">
-                {events.length} events
+                {completedEvents.length} events
               </Badge>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {events.length > 0 ? events.map((event) => (
+              {completedEvents.length > 0 ? completedEvents.map((event) => (
                 <Card key={event.id} className="hover-elevate" data-testid={`card-event-${event.id}`}>
                   <CardHeader>
                     <div className="flex items-center justify-between">
@@ -233,7 +273,7 @@ export default function Dashboard() {
                     <CardDescription className="flex items-center gap-4 text-sm">
                       <span className="flex items-center gap-1" data-testid={`text-event-date-${event.id}`}>
                         <Clock className="h-3 w-3" />
-                        {new Date(event.date).toLocaleDateString()}
+                        {new Date(event.eventDate).toLocaleDateString()}
                       </span>
                       <span className="flex items-center gap-1" data-testid={`text-event-location-${event.id}`}>
                         <MapPin className="h-3 w-3" />
@@ -245,11 +285,11 @@ export default function Dashboard() {
                     <div className="flex items-center justify-between text-sm text-muted-foreground">
                       <span className="flex items-center gap-1" data-testid={`text-event-guests-${event.id}`}>
                         <Users className="h-3 w-3" />
-                        {event.guests} guests
+                        {event.expectedGuests} guests
                       </span>
                       <span className="flex items-center gap-1" data-testid={`text-event-photos-${event.id}`}>
                         <CameraIcon className="h-3 w-3" />
-                        {event.photos} photos
+                        0 photos
                       </span>
                     </div>
                     <div className="mt-4">
@@ -285,7 +325,7 @@ export default function Dashboard() {
               )}
               
               {/* Create New Event Card - Only show when there are events */}
-              {events.length > 0 && (
+              {completedEvents.length > 0 && (
                 <Card className="hover-elevate border-dashed" data-testid="card-create-new-event">
                   <CardContent className="flex flex-col items-center justify-center py-12">
                     <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
