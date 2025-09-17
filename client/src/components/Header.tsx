@@ -303,7 +303,7 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
             {/* Mobile Login Button - Only show if not logged in */}
             {!user && (
               <Button
-                variant="ghost"
+                variant="default"
                 size="sm"
                 data-testid="button-mobile-signin"
                 className="md:hidden font-medium"
