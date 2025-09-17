@@ -76,7 +76,7 @@ export const insertEventSchema = createInsertSchema(events).pick({
   title: z.string().min(1, "Event title is required").max(100, "Title must be less than 100 characters"),
   description: z.string().optional(),
   eventDate: z.string().min(1, "Event date is required"),
-  eventTime: z.string().min(1, "Event time is required"),
+  eventTime: z.string().regex(/^\d{2}:\d{2}$/, "Event time must be in HH:MM format (e.g., 14:30)"),
   location: z.string().min(1, "Location is required").max(200, "Location must be less than 200 characters"),
   expectedGuests: z.string().min(1, "Expected guests is required"),
   eventType: z.string().min(1, "Event type is required"),
