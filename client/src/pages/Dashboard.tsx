@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { useToast } from '@/hooks/use-toast';
 import { Event } from '@shared/schema';
 import { 
   Sparkles, 
@@ -21,11 +24,13 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CreateEventDialog from '@/components/CreateEventDialog';
 import { useTheme } from '@/components/ThemeProvider';
+import { AlertCircle } from 'lucide-react';
 
 export default function Dashboard() {
   const { user } = useAuth();
   const { theme, setTheme } = useTheme();
   const [showCreateEventDialog, setShowCreateEventDialog] = useState(false);
+  const { toast } = useToast();
   
   const handleToggleTheme = () => {
     const newTheme = theme === 'dark' ? 'light' : 'dark';
@@ -50,6 +55,17 @@ export default function Dashboard() {
     queryKey: ['/api/events'],
     enabled: !!user, // Only fetch when user is authenticated
   });
+
+  // Show error toast when query fails
+  React.useEffect(() => {
+    if (error) {
+      toast({
+        title: "Failed to load events",
+        description: "There was an error loading your events. Please try again.",
+        variant: "destructive",
+      });
+    }
+  }, [error, toast]);
 
   // Helper function to combine date and time into a Date object
   const combineDateTime = (eventDate: Date, eventTime: string): Date => {
@@ -81,6 +97,36 @@ export default function Dashboard() {
 
   // Mock recent activity data - will be implemented later when photo/guest features are added
   const recentActivity: any[] = [];
+
+  // Loading skeleton components
+  const StatsCardSkeleton = () => (
+    <Card className="hover-elevate">
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+        <Skeleton className="h-4 w-24" />
+        <Skeleton className="h-4 w-4" />
+      </CardHeader>
+      <CardContent>
+        <Skeleton className="h-8 w-16 mb-2" />
+        <Skeleton className="h-3 w-32" />
+      </CardContent>
+    </Card>
+  );
+
+  const EventCardSkeleton = () => (
+    <Card className="hover-elevate">
+      <CardHeader className="pb-3">
+        <div className="flex items-center justify-between mb-2">
+          <Skeleton className="h-5 w-16" />
+          <Skeleton className="h-4 w-12" />
+        </div>
+        <Skeleton className="h-5 w-32 mb-2" />
+        <div className="space-y-1">
+          <Skeleton className="h-4 w-24" />
+          <Skeleton className="h-4 w-20" />
+        </div>
+      </CardHeader>
+    </Card>
+  );
 
   return (
     <div className="min-h-screen bg-background">
@@ -114,58 +160,68 @@ export default function Dashboard() {
 
           {/* Quick Stats */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card className="hover-elevate" data-testid="card-total-events">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Events</CardTitle>
-                <Calendar className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold" data-testid="text-total-events">{events.length}</div>
-                <p className="text-xs text-muted-foreground">
-                  Active celebrations
-                </p>
-              </CardContent>
-            </Card>
-            
-            <Card className="hover-elevate" data-testid="card-total-guests">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Guests</CardTitle>
-                <Users className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold" data-testid="text-total-guests">
-                  {events.reduce((sum, event) => {
-                    // Convert guest range to approximate number for display
-                    const guestRange = event.expectedGuests;
-                    if (guestRange === "500+") return sum + 500;
-                    const match = guestRange.match(/^(\d+)-(\d+)$/);
-                    if (match) {
-                      return sum + Math.ceil((parseInt(match[1]) + parseInt(match[2])) / 2);
-                    }
-                    return sum + 1; // fallback for "1-10" etc.
-                  }, 0)}
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  Across all events
-                </p>
-              </CardContent>
-            </Card>
-            
-            <Card className="hover-elevate" data-testid="card-total-photos">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Photos Shared</CardTitle>
-                <CameraIcon className="h-4 w-4 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold" data-testid="text-total-photos">
-                  {/* Photos feature not implemented yet */}
-                  0
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  Memories captured
-                </p>
-              </CardContent>
-            </Card>
+            {isLoading ? (
+              <>
+                <StatsCardSkeleton />
+                <StatsCardSkeleton />
+                <StatsCardSkeleton />
+              </>
+            ) : (
+              <>
+                <Card className="hover-elevate" data-testid="card-total-events">
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Total Events</CardTitle>
+                    <Calendar className="h-4 w-4 text-muted-foreground" />
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold" data-testid="text-total-events">{events.length}</div>
+                    <p className="text-xs text-muted-foreground">
+                      Active celebrations
+                    </p>
+                  </CardContent>
+                </Card>
+                
+                <Card className="hover-elevate" data-testid="card-total-guests">
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Total Guests</CardTitle>
+                    <Users className="h-4 w-4 text-muted-foreground" />
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold" data-testid="text-total-guests">
+                      {events.reduce((sum, event) => {
+                        // Convert guest range to approximate number for display
+                        const guestRange = event.expectedGuests;
+                        if (guestRange === "500+") return sum + 500;
+                        const match = guestRange.match(/^(\d+)-(\d+)$/);
+                        if (match) {
+                          return sum + Math.ceil((parseInt(match[1]) + parseInt(match[2])) / 2);
+                        }
+                        return sum + 1; // fallback for "1-10" etc.
+                      }, 0)}
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Across all events
+                    </p>
+                  </CardContent>
+                </Card>
+                
+                <Card className="hover-elevate" data-testid="card-total-photos">
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Photos Shared</CardTitle>
+                    <CameraIcon className="h-4 w-4 text-muted-foreground" />
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold" data-testid="text-total-photos">
+                      {/* Photos feature not implemented yet */}
+                      0
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Memories captured
+                    </p>
+                  </CardContent>
+                </Card>
+              </>
+            )}
           </div>
 
           {/* Upcoming Events */}
@@ -174,13 +230,23 @@ export default function Dashboard() {
               <h2 className="text-2xl font-semibold tracking-tight text-foreground" data-testid="text-upcoming-events-title">
                 Upcoming Events
               </h2>
-              <Badge variant="outline" data-testid="badge-upcoming-count">
-                {upcomingEvents.length} events
-              </Badge>
+              {isLoading ? (
+                <Skeleton className="h-5 w-20" />
+              ) : (
+                <Badge variant="outline" data-testid="badge-upcoming-count">
+                  {upcomingEvents.length} events
+                </Badge>
+              )}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {upcomingEvents.length > 0 ? upcomingEvents.map((event) => (
+              {isLoading ? (
+                <>
+                  <EventCardSkeleton />
+                  <EventCardSkeleton />
+                  <EventCardSkeleton />
+                </>
+              ) : upcomingEvents.length > 0 ? upcomingEvents.map((event) => (
                 <Card key={event.id} className="hover-elevate" data-testid={`card-upcoming-event-${event.id}`}>
                   <CardHeader className="pb-3">
                     <div className="flex items-center justify-between mb-2">
@@ -250,13 +316,22 @@ export default function Dashboard() {
               <h2 className="text-2xl font-semibold tracking-tight text-foreground" data-testid="text-completed-events-title">
                 Completed Events
               </h2>
-              <Badge variant="outline" data-testid="badge-completed-count">
-                {completedEvents.length} events
-              </Badge>
+              {isLoading ? (
+                <Skeleton className="h-5 w-20" />
+              ) : (
+                <Badge variant="outline" data-testid="badge-completed-count">
+                  {completedEvents.length} events
+                </Badge>
+              )}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {completedEvents.length > 0 ? completedEvents.map((event) => (
+              {isLoading ? (
+                <>
+                  <EventCardSkeleton />
+                  <EventCardSkeleton />
+                </>
+              ) : completedEvents.length > 0 ? completedEvents.map((event) => (
                 <Card key={event.id} className="hover-elevate" data-testid={`card-event-${event.id}`}>
                   <CardHeader>
                     <div className="flex items-center justify-between">
