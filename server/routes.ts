@@ -121,6 +121,112 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get specific event by ID
+  app.get("/api/events/:id", async (req, res) => {
+    try {
+      // Check if user is authenticated
+      if (!req.isAuthenticated()) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const { id } = req.params;
+      const user = req.user!;
+      
+      const event = await storage.getEvent(id);
+      
+      if (!event) {
+        return res.status(404).json({ error: "Event not found" });
+      }
+      
+      // Check ownership
+      if (event.userId !== user.id) {
+        return res.status(403).json({ error: "Access denied" });
+      }
+      
+      res.json(event);
+    } catch (error) {
+      console.error('Get event by ID error:', error);
+      res.status(500).json({ error: "Failed to fetch event" });
+    }
+  });
+
+  // Update specific event by ID
+  app.patch("/api/events/:id", async (req, res) => {
+    try {
+      // Check if user is authenticated
+      if (!req.isAuthenticated()) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const { id } = req.params;
+      const user = req.user!;
+      
+      // First check if event exists and user owns it
+      const existingEvent = await storage.getEvent(id);
+      
+      if (!existingEvent) {
+        return res.status(404).json({ error: "Event not found" });
+      }
+      
+      // Check ownership
+      if (existingEvent.userId !== user.id) {
+        return res.status(403).json({ error: "Access denied" });
+      }
+      
+      // Validate request body using partial schema
+      const validationResult = insertEventSchema.partial().safeParse(req.body);
+      if (!validationResult.success) {
+        return res.status(400).json({ 
+          error: "Invalid event data",
+          details: validationResult.error.errors
+        });
+      }
+
+      const updatedEvent = await storage.updateEvent(id, validationResult.data);
+      
+      if (!updatedEvent) {
+        return res.status(500).json({ error: "Failed to update event" });
+      }
+      
+      res.json(updatedEvent);
+    } catch (error) {
+      console.error('Update event error:', error);
+      res.status(500).json({ error: "Failed to update event" });
+    }
+  });
+
+  // Delete specific event by ID
+  app.delete("/api/events/:id", async (req, res) => {
+    try {
+      // Check if user is authenticated
+      if (!req.isAuthenticated()) {
+        return res.status(401).json({ error: "Authentication required" });
+      }
+
+      const { id } = req.params;
+      const user = req.user!;
+      
+      // First check if event exists and user owns it
+      const existingEvent = await storage.getEvent(id);
+      
+      if (!existingEvent) {
+        return res.status(404).json({ error: "Event not found" });
+      }
+      
+      // Check ownership
+      if (existingEvent.userId !== user.id) {
+        return res.status(403).json({ error: "Access denied" });
+      }
+      
+      await storage.deleteEvent(id);
+      
+      res.status(204).send(); // No content response for successful deletion
+    } catch (error) {
+      console.error('Delete event error:', error);
+      res.status(500).json({ error: "Failed to delete event" });
+    }
+  });
+
   // Delete user account
   app.delete("/api/delete-account", async (req, res) => {
     try {
