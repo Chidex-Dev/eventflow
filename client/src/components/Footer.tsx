@@ -116,7 +116,6 @@ export default function Footer({ hideCTA = false }: FooterProps) {
         </div>
         </div>
       )}
-
       {/* Main Footer */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
@@ -228,16 +227,13 @@ export default function Footer({ hideCTA = false }: FooterProps) {
           </div>
         </div>
       </div>
-
       {/* Bottom Footer */}
       <div className="border-t border-card-border bg-muted/30">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             {/* Copyright & Trust Badge */}
             <div className="flex items-center space-x-4">
-              <div className="text-sm text-muted-foreground font-display">
-                © 2024 EventFlow. Made with ❤️ for celebrations everywhere.
-              </div>
+              <div className="text-sm text-muted-foreground font-display">© 2025 EventFlow. Made with ❤️ for celebrations everywhere.</div>
               <Badge variant="outline" className="font-display text-xs">
                 Trusted Partner
               </Badge>
