@@ -289,6 +289,30 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
               </>
             )}
 
+            {/* Mobile Theme Toggle */}
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onToggleTheme}
+              data-testid="button-mobile-theme-toggle"
+              className="md:hidden"
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </Button>
+
+            {/* Mobile Login Button - Only show if not logged in */}
+            {!user && (
+              <Button
+                variant="ghost"
+                size="sm"
+                data-testid="button-mobile-signin"
+                className="md:hidden font-medium"
+                onClick={() => setLocation('/auth?tab=login')}
+              >
+                Login
+              </Button>
+            )}
+
             {/* Mobile Menu Toggle */}
             <Button
               variant="ghost"
