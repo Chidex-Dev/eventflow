@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Menu, X, Moon, Sun, Sparkles, Camera, User, LogOut } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 import { useAuth } from '@/hooks/use-auth';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface HeaderProps {
   isDark?: boolean;
@@ -302,9 +303,16 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
         </div>
 
         {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden border-t bg-background">
-            <div className="px-2 pt-2 pb-3 space-y-1">
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div 
+              className="md:hidden border-t bg-background overflow-hidden"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+            >
+              <div className="px-2 pt-2 pb-3 space-y-1">
               {navigation.map((item) => (
                 item.name === 'Home' ? (
                   <button
@@ -431,9 +439,10 @@ export default function Header({ isDark = false, onToggleTheme }: HeaderProps) {
                   </>
                 )}
               </div>
-            </div>
-          </div>
-        )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </header>
   );
