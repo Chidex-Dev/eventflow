@@ -65,26 +65,26 @@ export default function AuthPage() {
 
   return (
     <div className="min-h-screen flex">
-      {/* Left Column - Forms */}
-      <div className="flex-1 flex items-center justify-center p-8">
-        <div className="w-full max-w-md space-y-6">
+      {/* Forms Section - Full width on mobile, left column on desktop */}
+      <div className="flex-1 flex items-center justify-center p-4 sm:p-6 md:p-8">
+        <div className="w-full max-w-md space-y-4 sm:space-y-6">
           {/* Logo and Header */}
           <div className="text-center space-y-2">
-            <div className="flex items-center justify-center space-x-3 mb-4">
+            <div className="flex items-center justify-center space-x-3 mb-3 sm:mb-4">
               <div className="relative flex items-center">
-                <div className="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center">
-                  <Sparkles className="w-5 h-5 text-primary-foreground" />
+                <div className="w-7 h-7 sm:w-8 sm:h-8 bg-gradient-to-br from-primary to-accent rounded-xl flex items-center justify-center">
+                  <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-primary-foreground" />
                 </div>
-                <div className="absolute -top-1 -right-1 w-3 h-3">
-                  <Camera className="w-3 h-3 text-chart-2" />
+                <div className="absolute -top-1 -right-1 w-2.5 h-2.5 sm:w-3 sm:h-3">
+                  <Camera className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-chart-2" />
                 </div>
               </div>
-              <span className="text-2xl font-bold text-foreground">EventFlow</span>
+              <span className="text-xl sm:text-2xl font-bold text-foreground">EventFlow</span>
             </div>
-            <h1 className="text-2xl font-bold text-foreground">
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground">
               {activeTab === "login" ? "Welcome back" : "Create your account"}
             </h1>
-            <p className="text-muted-foreground">
+            <p className="text-sm sm:text-base text-muted-foreground px-2">
               {activeTab === "login" 
                 ? "Sign in to your EventFlow account to continue planning amazing events."
                 : "Join EventFlow to start creating unforgettable celebrations."}
@@ -99,14 +99,14 @@ export default function AuthPage() {
             </TabsList>
 
             <TabsContent value="login">
-              <Card>
-                <CardHeader className="space-y-1">
-                  <CardTitle>Sign in</CardTitle>
-                  <CardDescription>
+              <Card className="border-0 shadow-sm sm:border sm:shadow-md">
+                <CardHeader className="space-y-1 px-4 sm:px-6">
+                  <CardTitle className="text-lg sm:text-xl">Sign in</CardTitle>
+                  <CardDescription className="text-sm">
                     Enter your credentials to access your account
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-4 px-4 sm:px-6">
                   <Form {...loginForm}>
                     <form onSubmit={loginForm.handleSubmit(onLogin)} className="space-y-4">
                       <FormField
@@ -163,7 +163,7 @@ export default function AuthPage() {
                       />
                       <Button 
                         type="submit" 
-                        className="w-full" 
+                        className="w-full h-11" 
                         disabled={loginMutation.isPending}
                         data-testid="button-login-submit"
                       >
@@ -200,14 +200,14 @@ export default function AuthPage() {
             </TabsContent>
 
             <TabsContent value="register">
-              <Card>
-                <CardHeader className="space-y-1">
-                  <CardTitle>Create account</CardTitle>
-                  <CardDescription>
+              <Card className="border-0 shadow-sm sm:border sm:shadow-md">
+                <CardHeader className="space-y-1 px-4 sm:px-6">
+                  <CardTitle className="text-lg sm:text-xl">Create account</CardTitle>
+                  <CardDescription className="text-sm">
                     Enter your details to create a new account
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-4 px-4 sm:px-6">
                   <Form {...registerForm}>
                     <form onSubmit={registerForm.handleSubmit(onRegister)} className="space-y-4">
                       <FormField
@@ -264,7 +264,7 @@ export default function AuthPage() {
                       />
                       <Button 
                         type="submit" 
-                        className="w-full" 
+                        className="w-full h-11" 
                         disabled={registerMutation.isPending}
                         data-testid="button-register-submit"
                       >
@@ -294,8 +294,8 @@ export default function AuthPage() {
         </div>
       </div>
 
-      {/* Right Column - Hero Section */}
-      <div className="flex-1 bg-gradient-to-br from-primary/10 via-accent/5 to-chart-3/10 flex items-center justify-center p-8">
+      {/* Right Column - Hero Section - Hidden on mobile, visible on md+ screens */}
+      <div className="hidden md:flex flex-1 bg-gradient-to-br from-primary/10 via-accent/5 to-chart-3/10 items-center justify-center p-8">
         <div className="max-w-md text-center space-y-8">
           <div className="space-y-4">
             <h2 className="text-3xl font-bold text-foreground">
