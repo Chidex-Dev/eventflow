@@ -63,7 +63,7 @@ export default function Dashboard() {
       <div className="container mx-auto px-6 py-8 max-w-6xl">
         <div className="space-y-8">
           {/* Welcome Header */}
-          <div className="flex items-center justify-between">
+          <div className="space-y-4">
             <div className="space-y-2">
               <h1 className="text-3xl font-bold tracking-tight text-foreground" data-testid="text-dashboard-title">
                 Welcome back, {user.email.split('@')[0]}!
@@ -75,7 +75,7 @@ export default function Dashboard() {
             <Button 
               onClick={handleCreateEvent}
               data-testid="button-create-event" 
-              className="flex items-center gap-2"
+              className="flex items-center gap-2 w-fit"
             >
               <Plus className="h-4 w-4" />
               Create New Event
