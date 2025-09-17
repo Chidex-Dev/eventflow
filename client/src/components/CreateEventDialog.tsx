@@ -30,7 +30,7 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
-import { apiRequest } from '@/lib/queryClient';
+import { apiRequest, queryClient } from '@/lib/queryClient';
 import { Calendar, Clock, MapPin, Users, Sparkles } from 'lucide-react';
 
 interface CreateEventDialogProps {
@@ -91,6 +91,9 @@ export default function CreateEventDialog({ isOpen, onClose, onEventCreated }: C
           title: "Event Created!",
           description: `${data.title} has been successfully created.`,
         });
+        
+        // Invalidate React Query cache to refresh the events list
+        queryClient.invalidateQueries({ queryKey: ['/api/events'] });
         
         form.reset();
         onClose();
